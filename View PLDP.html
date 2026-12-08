@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator Poster Monitoring PLDP — Site MIFA</title>
+  <title>HC Monitoring Portal — AMM Jobsite MIFA</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -18,207 +18,508 @@
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-900 py-5 px-3 sm:px-6">
+<body class="min-h-screen text-slate-900">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-lg transition-opacity">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl">
     <span id="toastText">Siap!</span>
   </div>
 
-  <!-- Control Toolbar (Not included in PNG export) -->
-  <div class="max-w-6xl mx-auto mb-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div>
-        <h2 class="text-base font-bold text-slate-900">Generator Poster Monitoring PLDP</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Upload file Excel (<code class="bg-slate-100 px-1.5 py-0.5 rounded">Data_PLDP</code>) atau edit langsung di bawah, lalu klik Download PNG untuk share ke WhatsApp.</p>
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LOGIN SCREEN                                                   -->
+  <!-- ===================================================================== -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-slate-900 text-white px-6 py-5 border-b-4 border-red-700">
+        <div class="text-xs font-bold uppercase tracking-widest text-blue-300">PT Antareja Mahada Makmur</div>
+        <h1 class="text-xl font-extrabold mt-1">HC Monitoring Portal — MIFA</h1>
+        <p class="text-xs text-slate-300 mt-1">Database &amp; Dashboard Monitoring PLDP dan MPP</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-300 transition">
-          <span>Upload Excel (.xlsx / .csv)</span>
-          <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
-        </label>
-        <button id="toggleEditorBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold border border-blue-200 transition">
-          Edit Data Peserta
-        </button>
-        <button id="resetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold border border-slate-300 transition">
-          Reset Awal
-        </button>
-        <button id="downloadBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-          Download PNG (HD)
-        </button>
-      </div>
-    </div>
 
-    <!-- Header & Date Customization -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-3 border-t border-slate-100">
-      <div>
-        <label for="inputTitle" class="block text-xs font-semibold text-slate-600 mb-1">Judul Poster</label>
-        <input id="inputTitle" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — PLDP" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
-      <div>
-        <label for="inputSubtitle" class="block text-xs font-semibold text-slate-600 mb-1">Subjudul / Perusahaan</label>
-        <input id="inputSubtitle" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
-      <div>
-        <label for="inputDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Update</label>
-        <input id="inputDate" type="text" value="Update: 8 Desember 2026" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      </div>
-    </div>
+      <div class="p-6 space-y-4">
+        <form id="loginForm" class="space-y-3.5">
+          <div>
+            <label for="loginEmail" class="block text-xs font-bold text-slate-700 mb-1">Email Akun</label>
+            <input id="loginEmail" type="email" placeholder="admin.hc@amm-mifa.co.id" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" required />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input id="loginPassword" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" required />
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow-sm transition">
+            Masuk dengan Akun Supabase
+          </button>
+        </form>
 
-    <!-- Collapsible Quick Data Editor -->
-    <div id="editorPanel" class="hidden mt-4 pt-4 border-t border-slate-200">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-        <h3 class="text-sm font-bold text-slate-800">Daftar Peserta (Perubahan langsung tampil di poster)</h3>
-        <button id="addRowBtn" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-          + Tambah Peserta
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="flex-shrink mx-3 text-[11px] font-semibold text-slate-400 uppercase">Atau</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <button id="demoLoginBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+          Masuk Mode Demo (Preview &amp; Test Langsung)
         </button>
-      </div>
-      <div class="overflow-x-auto max-h-72 border border-slate-200 rounded-xl">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-100 text-slate-700 sticky top-0">
-            <tr>
-              <th class="py-2 px-3 font-bold">Nama Peserta</th>
-              <th class="py-2 px-3 font-bold">Departemen</th>
-              <th class="py-2 px-3 font-bold">Status PJO</th>
-              <th class="py-2 px-3 font-bold">Status BOD</th>
-              <th class="py-2 px-3 font-bold">Tindak Lanjut / Catatan</th>
-              <th class="py-2 px-3 font-bold text-center">Hapus</th>
-            </tr>
-          </thead>
-          <tbody id="editorTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
-        </table>
+
+        <div class="pt-2 border-t border-slate-100">
+          <button id="toggleConfigBtn" type="button" class="w-full text-left text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center justify-between">
+            <span>Pengaturan Koneksi Supabase (URL &amp; Anon Key)</span>
+            <span id="configArrow">+</span>
+          </button>
+          <div id="configPanel" class="hidden mt-3 space-y-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div>
+              <label for="cfgUrl" class="block text-[11px] font-bold text-slate-600 mb-1">Supabase Project URL</label>
+              <input id="cfgUrl" type="url" placeholder="https://xxxxxx.supabase.co" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            </div>
+            <div>
+              <label for="cfgKey" class="block text-[11px] font-bold text-slate-600 mb-1">Supabase Anon Public Key</label>
+              <input id="cfgKey" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            </div>
+            <button id="saveConfigBtn" type="button" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+              Simpan Koneksi Supabase
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Poster Capture Container (Compact 1060px proportions matching reference) -->
-  <div class="max-w-6xl mx-auto overflow-x-auto pb-2">
-    <div id="posterCapture" class="w-[1060px] mx-auto bg-slate-100 p-4 rounded-2xl">
-      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 poster-shadow">
-
-        <!-- Header Banner -->
-        <div class="bg-gradient-to-r from-blue-950 to-blue-900 text-white px-6 py-4 border-b-4 border-red-700 flex items-center justify-between gap-3">
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AUTHENTICATED PORTAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="appView" class="hidden min-h-screen pb-10">
+    <!-- Top Navbar -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center justify-between">
           <div>
-            <h1 id="posterTitle" class="text-xl font-extrabold tracking-wide">MONITORING PRESENTASI PJO &amp; BOD — PLDP</h1>
-            <p id="posterSubtitle" class="text-xs text-slate-300 mt-0.5">PT Antareja Mahada Makmur • Site MIFA Bersaudara</p>
-          </div>
-          <div class="flex flex-col items-end gap-1.5">
-            <div class="rounded-full bg-green-900/70 border border-green-400 px-3.5 py-1 text-xs font-bold text-green-100 whitespace-nowrap">
-              <span id="pjoBadgeText">Presentasi PJO : 13/13 Selesai (100%)</span>
-            </div>
-            <div class="rounded-full bg-blue-800/80 border border-blue-400 px-3.5 py-1 text-xs font-bold text-blue-100 whitespace-nowrap">
-              <span id="bodBadgeText">Presentasi BOD : 3/13 Selesai (23%)</span>
+            <div class="text-sm font-extrabold tracking-wide">HC MONITORING PORTAL — MIFA</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="connStatus" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">Mode Demo (Lokal)</span>
+              <span id="userEmailBadge" class="text-[11px] text-slate-400">demo@amm-mifa.co.id</span>
             </div>
           </div>
         </div>
 
-        <div class="p-5 space-y-4">
-
-          <!-- KPI Row -->
-          <div class="grid grid-cols-4 gap-3">
-            <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dijadwalkan BOD</div>
-                <div id="kpiSubJadwal" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (46%)</div>
-              </div>
-              <div id="kpiValJadwal" class="text-2xl sm:text-3xl font-extrabold text-blue-700">6</div>
-            </div>
-
-            <div class="rounded-xl border border-slate-200 border-l-4 border-l-green-600 bg-green-50 px-4 py-3 flex items-center justify-between">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Selesai</div>
-                <div id="kpiSubSelesai" class="text-xs text-slate-500 mt-0.5">Pengajuan SK GL (23%)</div>
-              </div>
-              <div id="kpiValSelesai" class="text-2xl sm:text-3xl font-extrabold text-green-700">3</div>
-            </div>
-
-            <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas</div>
-                <div id="kpiSubWaiting" class="text-xs text-slate-500 mt-0.5">Pendaftaran BOD (23%)</div>
-              </div>
-              <div id="kpiValWaiting" class="text-2xl sm:text-3xl font-extrabold text-amber-700">3</div>
-            </div>
-
-            <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Ulang</div>
-                <div id="kpiSubUlang" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (8%)</div>
-              </div>
-              <div id="kpiValUlang" class="text-2xl sm:text-3xl font-extrabold text-red-700">1</div>
-            </div>
-          </div>
-
-          <!-- Charts Row -->
-          <div class="grid grid-cols-2 gap-3.5">
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
-              <h3 class="text-xs font-bold text-slate-900 mb-1.5">Proporsi Status BOD</h3>
-              <div class="relative h-48">
-                <canvas id="donutChart"></canvas>
-              </div>
-            </div>
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
-              <h3 class="text-xs font-bold text-slate-900 mb-1.5">Status Peserta per Departemen</h3>
-              <div class="relative h-48">
-                <canvas id="deptChart"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- Grouped Participant Cards -->
-          <div class="grid grid-cols-2 gap-3.5">
-            <!-- Left: Menunggu Jadwal BOD -->
-            <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
-              <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
-                <span class="text-xs font-bold">Menunggu Jadwal BOD</span>
-                <span id="countJadwal" class="text-[11px] font-bold bg-blue-800/70 px-2 py-0.5 rounded-full">6 Peserta</span>
-              </div>
-              <div id="listJadwal" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
-            </div>
-
-            <!-- Right Column: BOD Selesai + BOD Ulang -->
-            <div class="space-y-3.5">
-              <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                <div class="bg-green-700 text-white px-3.5 py-2 flex items-center justify-between">
-                  <span class="text-xs font-bold">BOD Selesai — Pengajuan SK GL</span>
-                  <span id="countSelesai" class="text-[11px] font-bold bg-green-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
-                </div>
-                <div id="listSelesai" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
-              </div>
-
-              <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                <div class="bg-red-700 text-white px-3.5 py-2 flex items-center justify-between">
-                  <span class="text-xs font-bold">BOD Ulang — Menunggu Jadwal</span>
-                  <span id="countUlang" class="text-[11px] font-bold bg-red-800/70 px-2 py-0.5 rounded-full">1 Peserta</span>
-                </div>
-                <div id="listUlang" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
-              </div>
-            </div>
-
-            <!-- Full Width Bottom: Waiting Berkas -->
-            <div class="col-span-2 rounded-xl border border-slate-200 overflow-hidden bg-white">
-              <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
-                <span class="text-xs font-bold">Waiting Berkas / Pendaftaran BOD</span>
-                <span id="countWaiting" class="text-[11px] font-bold bg-amber-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
-              </div>
-              <div id="listWaiting" class="p-3 grid grid-cols-3 gap-2.5"></div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Footer -->
-        <div class="bg-slate-50 border-t border-slate-200 px-6 py-2.5 flex items-center justify-between text-[11px] text-slate-500 font-medium">
-          <span id="footerTotal">Total Peserta: 13 Orang (PLDP) • Seluruh peserta telah menyelesaikan tahap PJO</span>
-          <span id="footerDate">Update: 8 Desember 2026</span>
-        </div>
-
+        <nav class="flex flex-wrap items-center gap-2">
+          <button id="tabPldp" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">
+            Dashboard PLDP
+          </button>
+          <button id="tabMpp" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+            Dashboard MPP
+          </button>
+          <button id="tabDb" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+            Input &amp; Kelola Database
+          </button>
+          <button id="logoutBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-700/80 hover:bg-red-700 text-white transition">
+            Keluar
+          </button>
+        </nav>
       </div>
-    </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: DASHBOARD PLDP                                             -->
+      <!-- ================================================================= -->
+      <section id="viewPldp" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
+            <div>
+              <label for="pldpTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul Poster PLDP</label>
+              <input id="pldpTitleIn" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — PLDP" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="pldpSubIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Subjudul</label>
+              <input id="pldpSubIn" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="pldpDateIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Tanggal Update</label>
+              <input id="pldpDateIn" type="text" value="Update: 8 Desember 2026" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+          <button id="downloadPldpBtn" type="button" class="self-start lg:self-end px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap transition">
+            Download PNG PLDP (HD)
+          </button>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div id="posterPldp" class="w-[1060px] mx-auto bg-slate-100 p-4 rounded-2xl">
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 poster-shadow">
+              <div class="bg-gradient-to-r from-blue-950 to-blue-900 text-white px-6 py-4 border-b-4 border-red-700 flex items-center justify-between gap-3">
+                <div>
+                  <h1 id="pldpTitleOut" class="text-xl font-extrabold tracking-wide">MONITORING PRESENTASI PJO &amp; BOD — PLDP</h1>
+                  <p id="pldpSubOut" class="text-xs text-slate-300 mt-0.5">PT Antareja Mahada Makmur • Site MIFA Bersaudara</p>
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  <div class="rounded-full bg-green-900/70 border border-green-400 px-3.5 py-1 text-xs font-bold text-green-100 whitespace-nowrap">
+                    <span id="pldpPjoBadge">Presentasi PJO : 13/13 Selesai (100%)</span>
+                  </div>
+                  <div class="rounded-full bg-blue-800/80 border border-blue-400 px-3.5 py-1 text-xs font-bold text-blue-100 whitespace-nowrap">
+                    <span id="pldpBodBadge">Presentasi BOD : 3/13 Selesai (23%)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <div class="grid grid-cols-4 gap-3">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dijadwalkan BOD</div>
+                      <div id="pldpSubJ" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (46%)</div>
+                    </div>
+                    <div id="pldpValJ" class="text-3xl font-extrabold text-blue-700">6</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-green-600 bg-green-50 px-4 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Selesai</div>
+                      <div id="pldpSubS" class="text-xs text-slate-500 mt-0.5">Pengajuan SK GL (23%)</div>
+                    </div>
+                    <div id="pldpValS" class="text-3xl font-extrabold text-green-700">3</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas</div>
+                      <div id="pldpSubW" class="text-xs text-slate-500 mt-0.5">Pendaftaran BOD (23%)</div>
+                    </div>
+                    <div id="pldpValW" class="text-3xl font-extrabold text-amber-700">3</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Ulang</div>
+                      <div id="pldpSubU" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (8%)</div>
+                    </div>
+                    <div id="pldpValU" class="text-3xl font-extrabold text-red-700">1</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                  <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Proporsi Status BOD</h3>
+                    <div class="relative h-48">
+                      <canvas id="pldpDonutChart"></canvas>
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Status Peserta per Departemen</h3>
+                    <div class="relative h-48">
+                      <canvas id="pldpDeptChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                  <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Menunggu Jadwal BOD</span>
+                      <span id="pldpCntJ" class="text-[11px] font-bold bg-blue-800/70 px-2 py-0.5 rounded-full">6 Peserta</span>
+                    </div>
+                    <div id="pldpListJ" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                  </div>
+
+                  <div class="space-y-3.5">
+                    <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                      <div class="bg-green-700 text-white px-3.5 py-2 flex items-center justify-between">
+                        <span class="text-xs font-bold">BOD Selesai — Pengajuan SK GL</span>
+                        <span id="pldpCntS" class="text-[11px] font-bold bg-green-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
+                      </div>
+                      <div id="pldpListS" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                      <div class="bg-red-700 text-white px-3.5 py-2 flex items-center justify-between">
+                        <span class="text-xs font-bold">BOD Ulang — Menunggu Jadwal</span>
+                        <span id="pldpCntU" class="text-[11px] font-bold bg-red-800/70 px-2 py-0.5 rounded-full">1 Peserta</span>
+                      </div>
+                      <div id="pldpListU" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                    </div>
+                  </div>
+
+                  <div class="col-span-2 rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Waiting Berkas / Pendaftaran BOD</span>
+                      <span id="pldpCntW" class="text-[11px] font-bold bg-amber-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
+                    </div>
+                    <div id="pldpListW" class="p-3 grid grid-cols-3 gap-2.5"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border-t border-slate-200 px-6 py-2.5 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                <span id="pldpFooterTotal">Total Peserta: 13 Orang (PLDP) • Seluruh peserta telah menyelesaikan tahap PJO</span>
+                <span id="pldpDateOut">Update: 8 Desember 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: DASHBOARD MPP                                              -->
+      <!-- ================================================================= -->
+      <section id="viewMpp" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 flex-1">
+            <div>
+              <label for="mppTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul Poster MPP</label>
+              <input id="mppTitleIn" type="text" value="MONITORING MANPOWER PLANNING (MPP) — SITE MIFA" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="mppSubIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Subjudul</label>
+              <input id="mppSubIn" type="text" value="Perbandingan Aktual MP vs Plan 2026" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="mppSrcIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Sumber</label>
+              <input id="mppSrcIn" type="text" value="Sumber: Recruitment &amp; People Development HC AMM Jobsite MIFA" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label for="mppDateIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Tanggal Update</label>
+              <input id="mppDateIn" type="text" value="Update: 8 Desember 2026" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+          <button id="downloadMppBtn" type="button" class="self-start lg:self-end px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap transition">
+            Download PNG MPP (HD)
+          </button>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div id="posterMpp" class="w-[1060px] mx-auto bg-slate-100 p-4 rounded-2xl">
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 poster-shadow">
+              <div class="bg-slate-900 text-white px-6 py-4 border-b-4 border-blue-600 flex items-center justify-between gap-3">
+                <div>
+                  <h1 id="mppTitleOut" class="text-xl font-extrabold tracking-wide">MONITORING MANPOWER PLANNING (MPP) — SITE MIFA</h1>
+                  <p id="mppSubOut" class="text-xs text-slate-300 mt-0.5">Perbandingan Aktual MP vs Plan 2026</p>
+                </div>
+                <div class="rounded-full bg-blue-900/90 border border-blue-400 px-4 py-1.5 text-xs font-bold text-blue-50 whitespace-nowrap">
+                  <span id="mppBadgeAch">Achievement MP: 95,3%</span>
+                </div>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <div class="grid grid-cols-4 gap-3">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-3.5 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">AKTUAL MP</div>
+                      <div id="mppKpiSubA" class="text-[11px] text-slate-500 mt-1">Staff 342 | Non-Staff 1.398</div>
+                    </div>
+                    <div id="mppKpiValA" class="text-2xl font-extrabold text-blue-700">1.740</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-slate-900 bg-slate-50 px-3.5 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">PLAN 2026</div>
+                      <div id="mppKpiSubP" class="text-[11px] text-slate-500 mt-1">Staff 392 | Non-Staff 1.433</div>
+                    </div>
+                    <div id="mppKpiValP" class="text-2xl font-extrabold text-slate-900">1.825</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-3.5 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">SELISIH (AKTUAL-PLAN)</div>
+                      <div id="mppKpiSubS" class="text-[11px] text-slate-500 mt-1">Staff -50 | Non-Staff -35</div>
+                    </div>
+                    <div id="mppKpiValS" class="text-2xl font-extrabold text-red-700">-85</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-3.5 py-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">DEFISIT DEPT TERBESAR</div>
+                      <div id="mppKpiSubD" class="text-[11px] text-slate-500 mt-1">Production (-44) &amp; Plant (-12)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                  <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Perbandingan Aktual vs Plan per Kategori</h3>
+                    <div class="relative h-56">
+                      <canvas id="mppCatChart"></canvas>
+                    </div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Selisih MP per Departemen: Staff vs Non Staff</h3>
+                    <div class="relative h-56">
+                      <canvas id="mppDeptChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-300 overflow-hidden bg-white">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="bg-slate-800 text-white">
+                        <th class="py-2.5 px-3 font-bold">DEPARTEMEN</th>
+                        <th class="py-2.5 px-2 font-bold leading-tight">STAFF UP<br><span class="text-slate-300 font-semibold text-[10px]">(AKT / PLAN)</span></th>
+                        <th class="py-2.5 px-2 font-bold leading-tight">SELISIH<br><span class="text-slate-300 font-semibold text-[10px]">STAFF</span></th>
+                        <th class="py-2.5 px-2 font-bold leading-tight">NON STAFF<br><span class="text-slate-300 font-semibold text-[10px]">(AKT / PLAN)</span></th>
+                        <th class="py-2.5 px-2 font-bold leading-tight">SELISIH<br><span class="text-slate-300 font-semibold text-[10px]">NON STAFF</span></th>
+                        <th class="py-2.5 px-2 font-bold">AKTUAL</th>
+                        <th class="py-2.5 px-2 font-bold">PLAN</th>
+                        <th class="py-2.5 px-2 font-bold leading-tight">TOTAL<br><span class="text-slate-300 font-semibold text-[10px]">SELISIH</span></th>
+                        <th class="py-2.5 px-3 font-bold leading-tight">%<br><span class="text-slate-300 font-semibold text-[10px]">ACHIEVEMENT</span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="mppTableBody" class="divide-y divide-slate-200"></tbody>
+                    <tfoot id="mppTableFoot"></tfoot>
+                  </table>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border-t border-slate-200 px-6 py-2.5 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                <span id="mppSrcOut">Sumber: Recruitment &amp; People Development HC AMM Jobsite MIFA</span>
+                <span id="mppDateOut">Update: 8 Desember 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: INPUT & KELOLA DATABASE                                    -->
+      <!-- ================================================================= -->
+      <section id="viewDb" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div class="flex flex-wrap gap-2">
+              <button id="subTabPldp" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">
+                Database PLDP
+              </button>
+              <button id="subTabMpp" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+                Database MPP
+              </button>
+              <button id="subTabSql" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+                Setup Supabase (SQL &amp; Panduan)
+              </button>
+            </div>
+            <button id="resetAllDataBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-600 hover:bg-slate-50">
+              Reset Data Awal
+            </button>
+          </div>
+
+          <!-- Sub-view: Database PLDP -->
+          <div id="dbPldpPanel" class="mt-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="pldpSearch" type="text" placeholder="Cari nama / departemen..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs w-52" />
+                <select id="pldpFilterStatus" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                  <option value="ALL">Semua Status BOD</option>
+                  <option value="DIJADWALKAN">DIJADWALKAN</option>
+                  <option value="SELESAI">SELESAI</option>
+                  <option value="WAITING BERKAS">WAITING BERKAS</option>
+                  <option value="BOD ULANG">BOD ULANG</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="addPldpBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+                  + Tambah Peserta
+                </button>
+                <button id="savePldpDbBtn" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                  Simpan Database PLDP
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="py-2 px-3 font-bold">Nama Peserta</th>
+                    <th class="py-2 px-3 font-bold">Departemen</th>
+                    <th class="py-2 px-3 font-bold">Status PJO</th>
+                    <th class="py-2 px-3 font-bold">Status BOD</th>
+                    <th class="py-2 px-3 font-bold">Tindak Lanjut / Catatan</th>
+                    <th class="py-2 px-3 font-bold text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="dbPldpBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-view: Database MPP -->
+          <div id="dbMppPanel" class="hidden mt-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <p class="text-xs text-slate-600">Ubah angka Aktual atau Plan per departemen di bawah ini, lalu klik <strong>Simpan Database MPP</strong>.</p>
+              <button id="saveMppDbBtn" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                Simpan Database MPP
+              </button>
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="py-2 px-3 font-bold">Departemen</th>
+                    <th class="py-2 px-3 font-bold">Staff Aktual</th>
+                    <th class="py-2 px-3 font-bold">Staff Plan</th>
+                    <th class="py-2 px-3 font-bold">Non-Staff Aktual</th>
+                    <th class="py-2 px-3 font-bold">Non-Staff Plan</th>
+                    <th class="py-2 px-3 font-bold">Total Selisih</th>
+                  </tr>
+                </thead>
+                <tbody id="dbMppBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-view: Setup Supabase SQL -->
+          <div id="dbSqlPanel" class="hidden mt-4 space-y-3">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-950 space-y-1.5">
+              <div class="font-bold text-sm">Langkah Cepat Aktifkan Database Online (Gratis):</div>
+              <p>1. Buat proyek gratis di <strong>supabase.com</strong>, lalu buka menu <strong>SQL Editor</strong> &gt; <strong>New Query</strong>, salin kode SQL di bawah ini dan klik <strong>Run</strong>.</p>
+              <p>2. Buka menu <strong>Authentication</strong> &gt; <strong>Users</strong> &gt; <strong>Add User</strong> untuk membuat 1 akun email &amp; password Anda.</p>
+              <p>3. Buka <strong>Project Settings</strong> &gt; <strong>API</strong>, salin <strong>Project URL</strong> dan <strong>anon public key</strong> ke halaman Login aplikasi ini, lalu unggah file HTML ini ke <strong>Vercel</strong> atau <strong>Netlify Drop</strong>.</p>
+            </div>
+            <div class="flex justify-end">
+              <button id="copySqlBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+                Salin SQL Setup
+              </button>
+            </div>
+            <pre id="sqlCode" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-[11px] overflow-x-auto leading-relaxed">CREATE TABLE IF NOT EXISTS pldp_peserta (
+  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  nama TEXT NOT NULL,
+  dept TEXT NOT NULL,
+  pjo TEXT NOT NULL DEFAULT 'SELESAI',
+  bod TEXT NOT NULL DEFAULT 'DIJADWALKAN',
+  note TEXT DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS mpp_departemen (
+  id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  dept TEXT UNIQUE NOT NULL,
+  staff_akt INT NOT NULL DEFAULT 0,
+  staff_plan INT NOT NULL DEFAULT 0,
+  ns_akt INT NOT NULL DEFAULT 0,
+  ns_plan INT NOT NULL DEFAULT 0
+);
+
+ALTER TABLE pldp_peserta ENABLE ROW LEVEL SECURITY;
+ALTER TABLE mpp_departemen ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Akses user login PLDP" ON pldp_peserta
+  FOR ALL TO authenticated USING (true) WITH CHECK (true);
+
+CREATE POLICY "Akses user login MPP" ON mpp_departemen
+  FOR ALL TO authenticated USING (true) WITH CHECK (true);
+
+INSERT INTO mpp_departemen (dept, staff_akt, staff_plan, ns_akt, ns_plan) VALUES
+  ('Production', 147, 165, 978, 1004),
+  ('Plant', 89, 96, 345, 350),
+  ('Engineering', 37, 38, 13, 17),
+  ('SCM', 12, 18, 33, 31),
+  ('SHE', 25, 33, 15, 17),
+  ('HCGA', 20, 24, 3, 5),
+  ('ICT MD', 3, 6, 8, 7),
+  ('FATW', 8, 10, 3, 2),
+  ('Management', 1, 2, 0, 0)
+ON CONFLICT (dept) DO NOTHING;</pre>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
   </div>
 
   <script>
-    const DEFAULT_DATA = [
+    const DEFAULT_PLDP = [
       { id: 1,  nama: "Muhammad Surya Perdana",     dept: "ENGINEERING", pjo: "SELESAI", bod: "WAITING BERKAS", note: "Waiting dokumen pendaftaran BOD" },
       { id: 2,  nama: "Oktana Sinar Harapan Putra", dept: "SHE",         pjo: "SELESAI", bod: "WAITING BERKAS", note: "Waiting dokumen pendaftaran BOD" },
       { id: 3,  nama: "Syahrul Ramadhan",           dept: "PLANT",       pjo: "SELESAI", bod: "WAITING BERKAS", note: "Belum pendaftaran mandiri ke BOD" },
@@ -234,10 +535,31 @@
       { id: 13, nama: "Fathan Mumtaz Yunadi",       dept: "ENGINEERING", pjo: "SELESAI", bod: "BOD ULANG",      note: "Menunggu jadwal BOD" }
     ];
 
-    let participants = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    let nextId = 14;
-    let donutChartInstance = null;
-    let deptChartInstance = null;
+    const DEFAULT_MPP = [
+      { dept: "Production",  staffAkt: 147, staffPlan: 165, nsAkt: 978, nsPlan: 1004 },
+      { dept: "Plant",       staffAkt: 89,  staffPlan: 96,  nsAkt: 345, nsPlan: 350 },
+      { dept: "Engineering", staffAkt: 37,  staffPlan: 38,  nsAkt: 13,  nsPlan: 17 },
+      { dept: "SCM",         staffAkt: 12,  staffPlan: 18,  nsAkt: 33,  nsPlan: 31 },
+      { dept: "SHE",         staffAkt: 25,  staffPlan: 33,  nsAkt: 15,  nsPlan: 17 },
+      { dept: "HCGA",        staffAkt: 20,  staffPlan: 24,  nsAkt: 3,   nsPlan: 5 },
+      { dept: "ICT MD",      staffAkt: 3,   staffPlan: 6,   nsAkt: 8,   nsPlan: 7 },
+      { dept: "FATW",        staffAkt: 8,   staffPlan: 10,  nsAkt: 3,   nsPlan: 2 },
+      { dept: "Management",  staffAkt: 1,   staffPlan: 2,   nsAkt: 0,   nsPlan: 0 }
+    ];
+
+    const STORAGE_DATA_KEY = "hc_mifa_portal_data_v1";
+    const STORAGE_CFG_KEY = "hc_mifa_supabase_cfg_v1";
+
+    let pldpData = JSON.parse(JSON.stringify(DEFAULT_PLDP));
+    let mppData = JSON.parse(JSON.stringify(DEFAULT_MPP));
+    let nextPldpId = 14;
+    let isCloudMode = false;
+    let sbClient = null;
+
+    let pldpDonutInst = null;
+    let pldpDeptInst = null;
+    let mppCatInst = null;
+    let mppDeptInst = null;
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -247,18 +569,137 @@
       setTimeout(() => {
         toast.classList.add("hidden");
         toast.classList.remove("flex");
-      }, 2800);
+      }, 3000);
     }
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function normalizeDeptForChart(dept) {
+    function fmtNum(n) { return Number(n || 0).toLocaleString("id-ID"); }
+    function fmtSigned(n) { const v = Number(n || 0); return v > 0 ? `+${fmtNum(v)}` : `${fmtNum(v)}`; }
+    function fmtPct(a, p) { return p ? ((a / p) * 100).toFixed(1).replace(".", ",") + "%" : "0,0%"; }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify({ pldpData, mppData }));
+      } catch (e) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DATA_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.pldpData) && parsed.pldpData.length) {
+          pldpData = parsed.pldpData;
+          nextPldpId = Math.max(...pldpData.map(x => Number(x.id) || 0), 13) + 1;
+        }
+        if (Array.isArray(parsed.mppData) && parsed.mppData.length) {
+          mppData = parsed.mppData;
+        }
+      } catch (e) {}
+    }
+
+    function getSupabaseConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CFG_KEY);
+        return raw ? JSON.parse(raw) : { url: "", key: "" };
+      } catch (e) {
+        return { url: "", key: "" };
+      }
+    }
+
+    function initSupabaseClient() {
+      const cfg = getSupabaseConfig();
+      if (cfg.url && cfg.key && window.supabase && typeof window.supabase.createClient === "function") {
+        sbClient = window.supabase.createClient(cfg.url, cfg.key);
+        return true;
+      }
+      sbClient = null;
+      return false;
+    }
+
+    function enterApp(email, cloud) {
+      isCloudMode = cloud;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("userEmailBadge").textContent = email;
+      const badge = document.getElementById("connStatus");
+      if (cloud) {
+        badge.textContent = "Terhubung ke Supabase Cloud";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+      } else {
+        badge.textContent = "Mode Demo (Lokal)";
+        badge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40";
+      }
+      renderAll();
+    }
+
+    async function loadFromSupabase() {
+      if (!sbClient) return;
+      try {
+        const [resPldp, resMpp] = await Promise.all([
+          sbClient.from("pldp_peserta").select("*").order("id", { ascending: true }),
+          sbClient.from("mpp_departemen").select("*").order("id", { ascending: true })
+        ]);
+        if (resPldp.data && resPldp.data.length) {
+          pldpData = resPldp.data;
+          nextPldpId = Math.max(...pldpData.map(x => Number(x.id) || 0), 13) + 1;
+        }
+        if (resMpp.data && resMpp.data.length) {
+          mppData = resMpp.data.map(r => ({
+            dept: r.dept, staffAkt: r.staff_akt, staffPlan: r.staff_plan, nsAkt: r.ns_akt, nsPlan: r.ns_plan
+          }));
+        }
+        renderAll();
+      } catch (e) {
+        showToast("Gagal memuat data dari Supabase. Menampilkan data lokal.");
+      }
+    }
+
+    function switchMainTab(tab) {
+      ["viewPldp", "viewMpp", "viewDb"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      ["tabPldp", "tabMpp", "tabDb"].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition";
+      });
+      if (tab === "pldp") {
+        document.getElementById("viewPldp").classList.remove("hidden");
+        document.getElementById("tabPldp").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
+        renderPldp();
+      } else if (tab === "mpp") {
+        document.getElementById("viewMpp").classList.remove("hidden");
+        document.getElementById("tabMpp").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
+        renderMpp();
+      } else {
+        document.getElementById("viewDb").classList.remove("hidden");
+        document.getElementById("tabDb").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition";
+        renderDbTables();
+      }
+    }
+
+    function switchSubTab(sub) {
+      ["dbPldpPanel", "dbMppPanel", "dbSqlPanel"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      ["subTabPldp", "subTabMpp", "subTabSql"].forEach(id => {
+        document.getElementById(id).className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700";
+      });
+      if (sub === "pldp") {
+        document.getElementById("dbPldpPanel").classList.remove("hidden");
+        document.getElementById("subTabPldp").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
+      } else if (sub === "mpp") {
+        document.getElementById("dbMppPanel").classList.remove("hidden");
+        document.getElementById("subTabMpp").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
+      } else {
+        document.getElementById("dbSqlPanel").classList.remove("hidden");
+        document.getElementById("subTabSql").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
+      }
+    }
+
+    // =========================================================================
+    // RENDER PLDP DASHBOARD
+    // =========================================================================
+    function normDeptChart(dept) {
       const d = (dept || "").toUpperCase();
       if (d.includes("PRODUCTION")) return "Production";
       if (d.includes("ENG") || d.includes("COE")) return "Engineering";
@@ -269,7 +710,7 @@
       return dept || "Lainnya";
     }
 
-    function normalizeBodStatus(val) {
+    function normBod(val) {
       const s = (val || "").toUpperCase().trim();
       if (s.includes("SELESAI")) return "SELESAI";
       if (s.includes("WAITING") || s.includes("BERKAS")) return "WAITING BERKAS";
@@ -277,156 +718,245 @@
       return "DIJADWALKAN";
     }
 
-    function renderAll() {
-      const total = participants.length || 1;
-      const pjoDone = participants.filter(p => (p.pjo || "").toUpperCase().includes("SELESAI")).length;
+    function renderPldp() {
+      const total = pldpData.length || 1;
+      const pjoDone = pldpData.filter(p => (p.pjo || "").toUpperCase().includes("SELESAI")).length;
       const pjoPct = Math.round((pjoDone / total) * 100);
-      document.getElementById("pjoBadgeText").textContent = `Presentasi PJO : ${pjoDone}/${participants.length} Selesai (${pjoPct}%)`;
+      document.getElementById("pldpPjoBadge").textContent = `Presentasi PJO : ${pjoDone}/${pldpData.length} Selesai (${pjoPct}%)`;
 
-      const listJ = participants.filter(p => normalizeBodStatus(p.bod) === "DIJADWALKAN");
-      const listS = participants.filter(p => normalizeBodStatus(p.bod) === "SELESAI");
-      const listW = participants.filter(p => normalizeBodStatus(p.bod) === "WAITING BERKAS");
-      const listU = participants.filter(p => normalizeBodStatus(p.bod) === "BOD ULANG");
+      const listJ = pldpData.filter(p => normBod(p.bod) === "DIJADWALKAN");
+      const listS = pldpData.filter(p => normBod(p.bod) === "SELESAI");
+      const listW = pldpData.filter(p => normBod(p.bod) === "WAITING BERKAS");
+      const listU = pldpData.filter(p => normBod(p.bod) === "BOD ULANG");
 
       const bodPct = Math.round((listS.length / total) * 100);
-      document.getElementById("bodBadgeText").textContent = `Presentasi BOD : ${listS.length}/${participants.length} Selesai (${bodPct}%)`;
+      document.getElementById("pldpBodBadge").textContent = `Presentasi BOD : ${listS.length}/${pldpData.length} Selesai (${bodPct}%)`;
 
-      const pct = n => participants.length ? Math.round((n / participants.length) * 100) : 0;
+      const pct = n => pldpData.length ? Math.round((n / pldpData.length) * 100) : 0;
+      document.getElementById("pldpValJ").textContent = listJ.length;
+      document.getElementById("pldpSubJ").textContent = `Menunggu jadwal (${pct(listJ.length)}%)`;
+      document.getElementById("pldpValS").textContent = listS.length;
+      document.getElementById("pldpSubS").textContent = `Pengajuan SK GL (${pct(listS.length)}%)`;
+      document.getElementById("pldpValW").textContent = listW.length;
+      document.getElementById("pldpSubW").textContent = `Pendaftaran BOD (${pct(listW.length)}%)`;
+      document.getElementById("pldpValU").textContent = listU.length;
+      document.getElementById("pldpSubU").textContent = `Menunggu jadwal (${pct(listU.length)}%)`;
 
-      document.getElementById("kpiValJadwal").textContent = listJ.length;
-      document.getElementById("kpiSubJadwal").textContent = `Menunggu jadwal (${pct(listJ.length)}%)`;
-      document.getElementById("kpiValSelesai").textContent = listS.length;
-      document.getElementById("kpiSubSelesai").textContent = `Pengajuan SK GL (${pct(listS.length)}%)`;
-      document.getElementById("kpiValWaiting").textContent = listW.length;
-      document.getElementById("kpiSubWaiting").textContent = `Pendaftaran BOD (${pct(listW.length)}%)`;
-      document.getElementById("kpiValUlang").textContent = listU.length;
-      document.getElementById("kpiSubUlang").textContent = `Menunggu jadwal (${pct(listU.length)}%)`;
+      document.getElementById("pldpCntJ").textContent = `${listJ.length} Peserta`;
+      document.getElementById("pldpCntS").textContent = `${listS.length} Peserta`;
+      document.getElementById("pldpCntW").textContent = `${listW.length} Peserta`;
+      document.getElementById("pldpCntU").textContent = `${listU.length} Peserta`;
 
-      document.getElementById("countJadwal").textContent = `${listJ.length} Peserta`;
-      document.getElementById("countSelesai").textContent = `${listS.length} Peserta`;
-      document.getElementById("countWaiting").textContent = `${listW.length} Peserta`;
-      document.getElementById("countUlang").textContent = `${listU.length} Peserta`;
-
-      const renderStandardList = (elId, arr) => {
-        const el = document.getElementById(elId);
-        if (!arr.length) {
-          el.innerHTML = '<div class="py-3 text-xs text-slate-400 italic">Tidak ada peserta</div>';
-          return;
-        }
-        el.innerHTML = arr.map((p, idx) => `
+      const fillRows = (id, arr) => {
+        const el = document.getElementById(id);
+        el.innerHTML = arr.length ? arr.map((p, i) => `
           <div class="py-1.5 flex items-center justify-between gap-2 text-xs">
-            <span class="font-semibold text-slate-900">${idx + 1}. ${escapeHtml(p.nama)}</span>
+            <span class="font-semibold text-slate-900">${i + 1}. ${escapeHtml(p.nama)}</span>
             <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md whitespace-nowrap">${escapeHtml(p.dept)}</span>
           </div>
-        `).join("");
+        `).join("") : '<div class="py-2.5 text-xs text-slate-400 italic">Tidak ada peserta</div>';
       };
+      fillRows("pldpListJ", listJ);
+      fillRows("pldpListS", listS);
+      fillRows("pldpListU", listU);
 
-      renderStandardList("listJadwal", listJ);
-      renderStandardList("listSelesai", listS);
-      renderStandardList("listUlang", listU);
-
-      const waitEl = document.getElementById("listWaiting");
-      if (!listW.length) {
-        waitEl.innerHTML = '<div class="text-xs text-slate-400 italic">Tidak ada peserta waiting berkas</div>';
-      } else {
-        waitEl.innerHTML = listW.map((p, idx) => `
-          <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2.5 flex items-start justify-between gap-2">
-            <div>
-              <div class="text-xs sm:text-sm font-bold text-slate-900">${idx + 1}. ${escapeHtml(p.nama)}</div>
-              <div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(p.note || "Waiting dokumen pendaftaran BOD")}</div>
-            </div>
-            <span class="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded whitespace-nowrap">${escapeHtml(p.dept)}</span>
+      document.getElementById("pldpListW").innerHTML = listW.length ? listW.map((p, i) => `
+        <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-slate-900">${i + 1}. ${escapeHtml(p.nama)}</div>
+            <div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(p.note || "Waiting dokumen pendaftaran BOD")}</div>
           </div>
-        `).join("");
-      }
+          <span class="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded whitespace-nowrap">${escapeHtml(p.dept)}</span>
+        </div>
+      `).join("") : '<div class="text-xs text-slate-400 italic">Tidak ada peserta waiting berkas</div>';
 
-      const pjoNote = pjoDone === participants.length
-        ? "Seluruh peserta telah menyelesaikan tahap PJO"
-        : `${pjoDone} dari ${participants.length} peserta selesai PJO`;
-      document.getElementById("footerTotal").textContent = `Total Peserta: ${participants.length} Orang (PLDP) • ${pjoNote}`;
+      const pjoNote = pjoDone === pldpData.length ? "Seluruh peserta telah menyelesaikan tahap PJO" : `${pjoDone} dari ${pldpData.length} peserta selesai PJO`;
+      document.getElementById("pldpFooterTotal").textContent = `Total Peserta: ${pldpData.length} Orang (PLDP) • ${pjoNote}`;
 
-      renderCharts(listJ.length, listS.length, listW.length, listU.length);
-      renderEditorTable();
-    }
-
-    function renderCharts(nJ, nS, nW, nU) {
-      const ctxDonut = document.getElementById("donutChart").getContext("2d");
-      if (donutChartInstance) donutChartInstance.destroy();
-      donutChartInstance = new Chart(ctxDonut, {
+      // Donut Chart
+      const ctxD = document.getElementById("pldpDonutChart").getContext("2d");
+      if (pldpDonutInst) pldpDonutInst.destroy();
+      pldpDonutInst = new Chart(ctxD, {
         type: "doughnut",
         data: {
-          labels: [
-            `Menunggu Jadwal BOD (${nJ})`,
-            `BOD Selesai (${nS})`,
-            `Waiting Berkas (${nW})`,
-            `BOD Ulang (${nU})`
-          ],
-          datasets: [{
-            data: [nJ, nS, nW, nU],
-            backgroundColor: ["#2563eb", "#16a34a", "#d97706", "#dc2626"],
-            borderColor: "#ffffff",
-            borderWidth: 3
-          }]
+          labels: [`Menunggu Jadwal (${listJ.length})`, `BOD Selesai (${listS.length})`, `Waiting Berkas (${listW.length})`, `BOD Ulang (${listU.length})`],
+          datasets: [{ data: [listJ.length, listS.length, listW.length, listU.length], backgroundColor: ["#2563eb", "#16a34a", "#d97706", "#dc2626"], borderColor: "#fff", borderWidth: 3 }]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: "60%",
-          plugins: {
-            legend: {
-              position: "right",
-              labels: { boxWidth: 12, padding: 12, font: { size: 12, weight: "600" } }
-            }
-          }
-        }
+        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } } } } }
       });
 
-      const deptMap = {};
-      participants.forEach(p => {
-        const d = normalizeDeptForChart(p.dept);
-        if (!deptMap[d]) deptMap[d] = { DIJADWALKAN: 0, SELESAI: 0, "WAITING BERKAS": 0, "BOD ULANG": 0 };
-        deptMap[d][normalizeBodStatus(p.bod)] += 1;
+      // Dept Chart
+      const dm = {};
+      pldpData.forEach(p => {
+        const d = normDeptChart(p.dept);
+        if (!dm[d]) dm[d] = { DIJADWALKAN: 0, SELESAI: 0, "WAITING BERKAS": 0, "BOD ULANG": 0 };
+        dm[d][normBod(p.bod)] += 1;
       });
-      const deptLabels = Object.keys(deptMap).sort((a, b) => {
-        const totA = Object.values(deptMap[a]).reduce((s, v) => s + v, 0);
-        const totB = Object.values(deptMap[b]).reduce((s, v) => s + v, 0);
-        return totB - totA;
-      });
-
-      const ctxDept = document.getElementById("deptChart").getContext("2d");
-      if (deptChartInstance) deptChartInstance.destroy();
-      deptChartInstance = new Chart(ctxDept, {
+      const dLabels = Object.keys(dm).sort((a, b) => Object.values(dm[b]).reduce((x, y) => x + y, 0) - Object.values(dm[a]).reduce((x, y) => x + y, 0));
+      const ctxB = document.getElementById("pldpDeptChart").getContext("2d");
+      if (pldpDeptInst) pldpDeptInst.destroy();
+      pldpDeptInst = new Chart(ctxB, {
         type: "bar",
         data: {
-          labels: deptLabels,
+          labels: dLabels,
           datasets: [
-            { label: "Menunggu Jadwal", data: deptLabels.map(d => deptMap[d].DIJADWALKAN), backgroundColor: "#2563eb" },
-            { label: "BOD Selesai",     data: deptLabels.map(d => deptMap[d].SELESAI),     backgroundColor: "#16a34a" },
-            { label: "Waiting Berkas",  data: deptLabels.map(d => deptMap[d]["WAITING BERKAS"]), backgroundColor: "#d97706" },
-            { label: "BOD Ulang",       data: deptLabels.map(d => deptMap[d]["BOD ULANG"]), backgroundColor: "#dc2626" }
+            { label: "Menunggu Jadwal", data: dLabels.map(d => dm[d].DIJADWALKAN), backgroundColor: "#2563eb" },
+            { label: "BOD Selesai", data: dLabels.map(d => dm[d].SELESAI), backgroundColor: "#16a34a" },
+            { label: "Waiting Berkas", data: dLabels.map(d => dm[d]["WAITING BERKAS"]), backgroundColor: "#d97706" },
+            { label: "BOD Ulang", data: dLabels.map(d => dm[d]["BOD ULANG"]), backgroundColor: "#dc2626" }
           ]
         },
         options: {
-          indexAxis: "y",
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { stacked: true, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } },
-            y: { stacked: true, grid: { display: false } }
-          },
-          plugins: {
-            legend: {
-              position: "bottom",
-              labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } }
-            }
-          }
+          indexAxis: "y", responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: true, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } }, y: { stacked: true, grid: { display: false } } },
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 11, padding: 8, font: { size: 10, weight: "600" } } } }
         }
       });
     }
 
-    function renderEditorTable() {
-      const tbody = document.getElementById("editorTableBody");
-      tbody.innerHTML = participants.map(p => `
+    // =========================================================================
+    // RENDER MPP DASHBOARD
+    // =========================================================================
+    const mppLabelPlugin = {
+      id: "mppLabels",
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        ctx.save();
+        ctx.font = "bold 10px Inter, sans-serif";
+        const isHoriz = chart.config.options.indexAxis === "y";
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          chart.getDatasetMeta(dsIdx).data.forEach((bar, idx) => {
+            const val = ds.data[idx];
+            if (val === 0 && isHoriz) return;
+            if (isHoriz) {
+              const txt = val > 0 ? `+${val}` : `${val}`;
+              ctx.fillStyle = val > 0 ? "#15803d" : (dsIdx === 0 ? "#c2410c" : "#1e3a8a");
+              ctx.textAlign = val < 0 ? "right" : "left";
+              ctx.textBaseline = "middle";
+              ctx.fillText(txt, val < 0 ? bar.x - 4 : bar.x + 4, bar.y);
+            } else {
+              ctx.fillStyle = dsIdx === 0 ? "#1d4ed8" : "#0f172a";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "bottom";
+              ctx.fillText(fmtNum(val), bar.x, bar.y - 3);
+            }
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    function renderMpp() {
+      let sA = 0, sP = 0, nA = 0, nP = 0;
+      const comp = mppData.map(r => {
+        const sa = Number(r.staffAkt || 0), sp = Number(r.staffPlan || 0);
+        const na = Number(r.nsAkt || 0), np = Number(r.nsPlan || 0);
+        sA += sa; sP += sp; nA += na; nP += np;
+        return { dept: r.dept, sa, sp, ss: sa - sp, na, np, ns: na - np, ta: sa + na, tp: sp + np, ts: (sa + na) - (sp + np) };
+      });
+
+      const tA = sA + nA, tP = sP + nP, tS = tA - tP;
+      document.getElementById("mppBadgeAch").textContent = `Achievement MP: ${fmtPct(tA, tP)}`;
+      document.getElementById("mppKpiValA").textContent = fmtNum(tA);
+      document.getElementById("mppKpiSubA").textContent = `Staff ${fmtNum(sA)} | Non-Staff ${fmtNum(nA)}`;
+      document.getElementById("mppKpiValP").textContent = fmtNum(tP);
+      document.getElementById("mppKpiSubP").textContent = `Staff ${fmtNum(sP)} | Non-Staff ${fmtNum(nP)}`;
+      document.getElementById("mppKpiValS").textContent = fmtSigned(tS);
+      document.getElementById("mppKpiSubS").textContent = `Staff ${fmtSigned(sA - sP)} | Non-Staff ${fmtSigned(nA - nP)}`;
+
+      const sorted = [...comp].sort((a, b) => a.ts - b.ts);
+      if (sorted[0] && sorted[1]) {
+        document.getElementById("mppKpiSubD").textContent = `${sorted[0].dept} (${fmtSigned(sorted[0].ts)}) & ${sorted[1].dept} (${fmtSigned(sorted[1].ts)})`;
+      }
+
+      document.getElementById("mppTableBody").innerHTML = comp.map((r, idx) => {
+        const bg = idx % 2 === 1 ? "bg-slate-50" : "bg-white";
+        const sc = (v, isTot) => v > 0 ? "text-green-700" : (v === 0 ? "text-slate-400" : (!isTot ? "text-red-600" : (v <= -12 ? "text-red-700" : (v <= -6 ? "text-amber-700" : "text-blue-700"))));
+        const nsStr = (r.na === 0 && r.np === 0) ? "—" : `${fmtNum(r.na)} / ${fmtNum(r.np)}`;
+        const nsSel = (r.na === 0 && r.np === 0) ? "—" : fmtSigned(r.ns);
+        return `
+          <tr class="${bg}">
+            <td class="py-2 px-3 font-bold text-slate-900">${r.dept}</td>
+            <td class="py-2 px-2 text-slate-700">${fmtNum(r.sa)} / ${fmtNum(r.sp)}</td>
+            <td class="py-2 px-2 font-bold ${sc(r.ss, false)}">${fmtSigned(r.ss)}</td>
+            <td class="py-2 px-2 text-slate-700">${nsStr}</td>
+            <td class="py-2 px-2 font-bold ${sc(r.ns, false)}">${nsSel}</td>
+            <td class="py-2 px-2 font-bold text-slate-900">${fmtNum(r.ta)}</td>
+            <td class="py-2 px-2 font-bold text-slate-900">${fmtNum(r.tp)}</td>
+            <td class="py-2 px-2 font-bold ${sc(r.ts, true)}">${fmtSigned(r.ts)}</td>
+            <td class="py-2 px-3 text-slate-800">${fmtPct(r.ta, r.tp)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("mppTableFoot").innerHTML = `
+        <tr class="bg-blue-50 font-bold text-blue-950 border-t border-slate-300">
+          <td class="py-2 px-3">TOTAL MPP</td>
+          <td class="py-2 px-2">${fmtNum(sA)} / ${fmtNum(sP)}</td>
+          <td class="py-2 px-2 text-red-700">${fmtSigned(sA - sP)}</td>
+          <td class="py-2 px-2">${fmtNum(nA)} / ${fmtNum(nP)}</td>
+          <td class="py-2 px-2 text-red-700">${fmtSigned(nA - nP)}</td>
+          <td class="py-2 px-2">${fmtNum(tA)}</td>
+          <td class="py-2 px-2">${fmtNum(tP)}</td>
+          <td class="py-2 px-2 text-red-700">${fmtSigned(tS)}</td>
+          <td class="py-2 px-3">${fmtPct(tA, tP)}</td>
+        </tr>
+      `;
+
+      const ctx1 = document.getElementById("mppCatChart").getContext("2d");
+      if (mppCatInst) mppCatInst.destroy();
+      mppCatInst = new Chart(ctx1, {
+        type: "bar",
+        plugins: [mppLabelPlugin],
+        data: {
+          labels: [["Staff Up s/d", "Management"], "Non Staff", "TOTAL MPP"],
+          datasets: [
+            { label: "Aktual", data: [sA, nA, tA], backgroundColor: "#2563eb", borderRadius: 4 },
+            { label: "Plan 2026", data: [sP, nP, tP], backgroundColor: "#0f172a", borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, suggestedMax: Math.ceil(Math.max(tP, tA, 100) * 1.18), grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 } } }, x: { grid: { display: false }, ticks: { font: { size: 10, weight: "bold" } } } },
+          plugins: { legend: { position: "top", align: "start", labels: { boxWidth: 12, font: { size: 11, weight: "600" } } } }
+        }
+      });
+
+      const ctx2 = document.getElementById("mppDeptChart").getContext("2d");
+      if (mppDeptInst) mppDeptInst.destroy();
+      const minV = Math.min(...sorted.map(d => Math.min(d.ss, d.ns)), -10);
+      const maxV = Math.max(...sorted.map(d => Math.max(d.ss, d.ns)), 3);
+      mppDeptInst = new Chart(ctx2, {
+        type: "bar",
+        plugins: [mppLabelPlugin],
+        data: {
+          labels: sorted.map(d => d.dept),
+          datasets: [
+            { label: "Staff Up", data: sorted.map(d => d.ss), backgroundColor: "#f97316", borderRadius: 3 },
+            { label: "Non Staff", data: sorted.map(d => d.ns), backgroundColor: "#1e3a8a", borderRadius: 3 }
+          ]
+        },
+        options: {
+          indexAxis: "y", responsive: true, maintainAspectRatio: false,
+          scales: { x: { min: Math.floor(minV * 1.22), max: Math.ceil(maxV * 1.45), grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 } } }, y: { grid: { display: false }, ticks: { font: { size: 10, weight: "bold" } } } },
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11, weight: "600" } } } }
+        }
+      });
+    }
+
+    // =========================================================================
+    // RENDER DATABASE TABLES (TAB 3)
+    // =========================================================================
+    function renderDbTables() {
+      const q = (document.getElementById("pldpSearch").value || "").toLowerCase();
+      const st = document.getElementById("pldpFilterStatus").value;
+      const filtered = pldpData.filter(p => {
+        const matchQ = !q || p.nama.toLowerCase().includes(q) || p.dept.toLowerCase().includes(q);
+        const matchS = st === "ALL" || normBod(p.bod) === st;
+        return matchQ && matchS;
+      });
+
+      document.getElementById("dbPldpBody").innerHTML = filtered.map(p => `
         <tr data-id="${p.id}">
           <td class="py-1.5 px-3"><input type="text" data-field="nama" value="${escapeHtml(p.nama)}" class="w-full border border-slate-200 rounded px-2 py-1 text-xs" /></td>
           <td class="py-1.5 px-3"><input type="text" data-field="dept" value="${escapeHtml(p.dept)}" class="w-28 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
@@ -438,143 +968,239 @@
           </td>
           <td class="py-1.5 px-3">
             <select data-field="bod" class="border border-slate-200 rounded px-2 py-1 text-xs">
-              <option value="DIJADWALKAN" ${normalizeBodStatus(p.bod) === "DIJADWALKAN" ? "selected" : ""}>DIJADWALKAN</option>
-              <option value="SELESAI" ${normalizeBodStatus(p.bod) === "SELESAI" ? "selected" : ""}>SELESAI</option>
-              <option value="WAITING BERKAS" ${normalizeBodStatus(p.bod) === "WAITING BERKAS" ? "selected" : ""}>WAITING BERKAS</option>
-              <option value="BOD ULANG" ${normalizeBodStatus(p.bod) === "BOD ULANG" ? "selected" : ""}>BOD ULANG</option>
+              <option value="DIJADWALKAN" ${normBod(p.bod) === "DIJADWALKAN" ? "selected" : ""}>DIJADWALKAN</option>
+              <option value="SELESAI" ${normBod(p.bod) === "SELESAI" ? "selected" : ""}>SELESAI</option>
+              <option value="WAITING BERKAS" ${normBod(p.bod) === "WAITING BERKAS" ? "selected" : ""}>WAITING BERKAS</option>
+              <option value="BOD ULANG" ${normBod(p.bod) === "BOD ULANG" ? "selected" : ""}>BOD ULANG</option>
             </select>
           </td>
           <td class="py-1.5 px-3"><input type="text" data-field="note" value="${escapeHtml(p.note)}" class="w-full border border-slate-200 rounded px-2 py-1 text-xs" /></td>
           <td class="py-1.5 px-3 text-center">
-            <button type="button" data-action="delete" class="text-red-600 hover:text-red-800 font-bold px-2 py-1">Hapus</button>
+            <button type="button" data-action="delete-pldp" class="text-red-600 hover:text-red-800 font-bold text-xs">Hapus</button>
           </td>
         </tr>
       `).join("");
+
+      document.getElementById("dbMppBody").innerHTML = mppData.map((r, i) => {
+        const totSel = (Number(r.staffAkt) + Number(r.nsAkt)) - (Number(r.staffPlan) + Number(r.nsPlan));
+        return `
+          <tr data-idx="${i}">
+            <td class="py-1.5 px-3 font-bold text-slate-800">${r.dept}</td>
+            <td class="py-1.5 px-3"><input type="number" data-field="staffAkt" value="${r.staffAkt}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3"><input type="number" data-field="staffPlan" value="${r.staffPlan}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3"><input type="number" data-field="nsAkt" value="${r.nsAkt}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3"><input type="number" data-field="nsPlan" value="${r.nsPlan}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3 font-bold ${totSel < 0 ? "text-red-600" : "text-green-700"}">${fmtSigned(totSel)}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    // Event Listeners
-    document.getElementById("inputTitle").addEventListener("input", e => {
-      document.getElementById("posterTitle").textContent = e.target.value;
-    });
-    document.getElementById("inputSubtitle").addEventListener("input", e => {
-      document.getElementById("posterSubtitle").textContent = e.target.value;
-    });
-    document.getElementById("inputDate").addEventListener("input", e => {
-      document.getElementById("footerDate").textContent = e.target.value;
-    });
+    function renderAll() {
+      renderPldp();
+      renderMpp();
+      renderDbTables();
+    }
 
-    document.getElementById("toggleEditorBtn").addEventListener("click", () => {
-      document.getElementById("editorPanel").classList.toggle("hidden");
-    });
-
-    document.getElementById("addRowBtn").addEventListener("click", () => {
-      participants.push({
-        id: nextId++,
-        nama: "Peserta Baru",
-        dept: "PRODUCTION",
-        pjo: "SELESAI",
-        bod: "DIJADWALKAN",
-        note: "Menunggu jadwal BOD"
-      });
-      renderAll();
-      showToast("Peserta baru ditambahkan.");
-    });
-
-    document.getElementById("editorTableBody").addEventListener("input", e => {
-      const tr = e.target.closest("tr");
-      if (!tr) return;
-      const id = Number(tr.dataset.id);
-      const field = e.target.dataset.field;
-      const item = participants.find(p => p.id === id);
-      if (item && field) {
-        item[field] = e.target.value;
-        renderAll();
-      }
-    });
-
-    document.getElementById("editorTableBody").addEventListener("click", e => {
-      if (e.target.dataset.action === "delete") {
-        const tr = e.target.closest("tr");
-        const id = Number(tr.dataset.id);
-        participants = participants.filter(p => p.id !== id);
-        renderAll();
-        showToast("Baris peserta dihapus.");
-      }
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      participants = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      renderAll();
-      showToast("Data dikembalikan ke kondisi awal.");
-    });
-
-    document.getElementById("excelInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = evt => {
-        try {
-          const data = new Uint8Array(evt.target.result);
-          const workbook = XLSX.read(data, { type: "array" });
-          const sheetName = workbook.SheetNames.find(n => n.toUpperCase().includes("DATA")) || workbook.SheetNames[0];
-          const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: "" });
-          const parsed = [];
-          rows.forEach(r => {
-            const norm = {};
-            Object.keys(r).forEach(k => { norm[k.toUpperCase().trim()] = r[k]; });
-            const nama = norm["NAMA PESERTA"] || norm["NAMA"] || "";
-            if (!String(nama).trim()) return;
-            parsed.push({
-              id: nextId++,
-              nama: String(nama).trim(),
-              dept: String(norm["DEPARTEMEN"] || norm["DEPT"] || "LAINNYA").trim(),
-              pjo: String(norm["STATUS PJO"] || "SELESAI").trim(),
-              bod: normalizeBodStatus(norm["STATUS BOD"] || "DIJADWALKAN"),
-              note: String(norm["TINDAK LANJUT"] || norm["CATATAN"] || "").trim()
-            });
-          });
-          if (!parsed.length) {
-            showToast("Kolom 'NAMA PESERTA' tidak ditemukan pada file.");
-            return;
-          }
-          participants = parsed;
-          renderAll();
-          showToast(`Berhasil memuat ${parsed.length} peserta dari ${file.name}`);
-        } catch (err) {
-          showToast("Gagal membaca file Excel. Pastikan format .xlsx/.csv valid.");
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    });
-
-    document.getElementById("downloadBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("downloadBtn");
-      const origText = btn.textContent;
-      btn.textContent = "Memproses PNG...";
-      btn.disabled = true;
+    async function exportPosterPng(elId, filename) {
       try {
-        const target = document.getElementById("posterCapture");
-        const canvas = await html2canvas(target, {
-          scale: 2,
-          useCORS: true,
-          width: target.scrollWidth,
-          windowWidth: 1200,
-          backgroundColor: "#f1f5f9"
-        });
+        const target = document.getElementById(elId);
+        const canvas = await html2canvas(target, { scale: 2, useCORS: true, width: target.scrollWidth, windowWidth: 1200, backgroundColor: "#f1f5f9" });
         const link = document.createElement("a");
-        link.download = "Monitoring_PLDP_Poster.png";
+        link.download = filename;
         link.href = canvas.toDataURL("image/png");
         link.click();
-        showToast("Poster PNG berhasil diunduh!");
+        showToast(`${filename} berhasil diunduh!`);
+      } catch (e) {
+        showToast("Gagal mengekspor PNG.");
+      }
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("toggleConfigBtn").addEventListener("click", () => {
+      const p = document.getElementById("configPanel");
+      p.classList.toggle("hidden");
+      document.getElementById("configArrow").textContent = p.classList.contains("hidden") ? "+" : "−";
+    });
+
+    document.getElementById("saveConfigBtn").addEventListener("click", () => {
+      const url = document.getElementById("cfgUrl").value.trim();
+      const key = document.getElementById("cfgKey").value.trim();
+      try {
+        localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify({ url, key }));
+        showToast("Koneksi Supabase disimpan!");
+      } catch (e) {
+        showToast("Gagal menyimpan konfigurasi di browser.");
+      }
+    });
+
+    document.getElementById("demoLoginBtn").addEventListener("click", () => {
+      enterApp("demo@amm-mifa.co.id", false);
+      showToast("Masuk Mode Demo! Semua fitur siap dicoba.");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!initSupabaseClient()) {
+        showToast("Isi dulu URL & Anon Key di Pengaturan Koneksi Supabase, atau klik Mode Demo.");
+        return;
+      }
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.textContent = "Memeriksa akun...";
+      btn.disabled = true;
+      try {
+        const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          showToast(`Login gagal: ${error.message}`);
+        } else {
+          enterApp(data.user.email, true);
+          await loadFromSupabase();
+          showToast("Login Supabase berhasil!");
+        }
       } catch (err) {
-        showToast("Gagal mengekspor PNG. Coba ulangi.");
+        showToast("Terjadi gangguan koneksi ke Supabase.");
       } finally {
-        btn.textContent = origText;
+        btn.textContent = "Masuk dengan Akun Supabase";
         btn.disabled = false;
       }
     });
 
-    window.addEventListener("DOMContentLoaded", renderAll);
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      if (sbClient && isCloudMode) {
+        try { await sbClient.auth.signOut(); } catch (e) {}
+      }
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    });
+
+    document.getElementById("tabPldp").addEventListener("click", () => switchMainTab("pldp"));
+    document.getElementById("tabMpp").addEventListener("click", () => switchMainTab("mpp"));
+    document.getElementById("tabDb").addEventListener("click", () => switchMainTab("db"));
+
+    document.getElementById("subTabPldp").addEventListener("click", () => switchSubTab("pldp"));
+    document.getElementById("subTabMpp").addEventListener("click", () => switchSubTab("mpp"));
+    document.getElementById("subTabSql").addEventListener("click", () => switchSubTab("sql"));
+
+    document.getElementById("pldpTitleIn").addEventListener("input", e => { document.getElementById("pldpTitleOut").textContent = e.target.value; });
+    document.getElementById("pldpSubIn").addEventListener("input", e => { document.getElementById("pldpSubOut").textContent = e.target.value; });
+    document.getElementById("pldpDateIn").addEventListener("input", e => { document.getElementById("pldpDateOut").textContent = e.target.value; });
+
+    document.getElementById("mppTitleIn").addEventListener("input", e => { document.getElementById("mppTitleOut").textContent = e.target.value; });
+    document.getElementById("mppSubIn").addEventListener("input", e => { document.getElementById("mppSubOut").textContent = e.target.value; });
+    document.getElementById("mppSrcIn").addEventListener("input", e => { document.getElementById("mppSrcOut").textContent = e.target.value; });
+    document.getElementById("mppDateIn").addEventListener("input", e => { document.getElementById("mppDateOut").textContent = e.target.value; });
+
+    document.getElementById("downloadPldpBtn").addEventListener("click", () => exportPosterPng("posterPldp", "Monitoring_PLDP_MIFA.png"));
+    document.getElementById("downloadMppBtn").addEventListener("click", () => exportPosterPng("posterMpp", "Monitoring_MPP_MIFA.png"));
+
+    document.getElementById("pldpSearch").addEventListener("input", renderDbTables);
+    document.getElementById("pldpFilterStatus").addEventListener("change", renderDbTables);
+
+    document.getElementById("addPldpBtn").addEventListener("click", () => {
+      pldpData.push({ id: nextPldpId++, nama: "Peserta Baru", dept: "PRODUCTION", pjo: "SELESAI", bod: "DIJADWALKAN", note: "Menunggu jadwal BOD" });
+      renderAll();
+      saveLocal();
+      showToast("Peserta baru ditambahkan.");
+    });
+
+    document.getElementById("dbPldpBody").addEventListener("input", e => {
+      const tr = e.target.closest("tr");
+      if (!tr) return;
+      const item = pldpData.find(p => p.id === Number(tr.dataset.id));
+      if (item && e.target.dataset.field) {
+        item[e.target.dataset.field] = e.target.value;
+        renderPldp();
+        saveLocal();
+      }
+    });
+
+    document.getElementById("dbPldpBody").addEventListener("click", e => {
+      if (e.target.dataset.action === "delete-pldp") {
+        const id = Number(e.target.closest("tr").dataset.id);
+        pldpData = pldpData.filter(p => p.id !== id);
+        renderAll();
+        saveLocal();
+        showToast("Peserta dihapus.");
+      }
+    });
+
+    document.getElementById("dbMppBody").addEventListener("input", e => {
+      const tr = e.target.closest("tr");
+      if (!tr) return;
+      const idx = Number(tr.dataset.idx);
+      if (mppData[idx] && e.target.dataset.field) {
+        mppData[idx][e.target.dataset.field] = Number(e.target.value || 0);
+        renderMpp();
+        saveLocal();
+      }
+    });
+
+    document.getElementById("savePldpDbBtn").addEventListener("click", async () => {
+      saveLocal();
+      if (sbClient && isCloudMode) {
+        try {
+          await sbClient.from("pldp_peserta").delete().neq("id", 0);
+          const rows = pldpData.map(p => ({ nama: p.nama, dept: p.dept, pjo: p.pjo, bod: p.bod, note: p.note }));
+          const { error } = await sbClient.from("pldp_peserta").insert(rows);
+          if (error) throw error;
+          showToast("Database PLDP berhasil disimpan ke Supabase Cloud!");
+        } catch (e) {
+          showToast("Gagal sinkron ke Supabase: data tersimpan di lokal.");
+        }
+      } else {
+        showToast("Database PLDP tersimpan!");
+      }
+    });
+
+    document.getElementById("saveMppDbBtn").addEventListener("click", async () => {
+      saveLocal();
+      if (sbClient && isCloudMode) {
+        try {
+          const rows = mppData.map(r => ({ dept: r.dept, staff_akt: r.staffAkt, staff_plan: r.staffPlan, ns_akt: r.nsAkt, ns_plan: r.nsPlan }));
+          const { error } = await sbClient.from("mpp_departemen").upsert(rows, { onConflict: "dept" });
+          if (error) throw error;
+          showToast("Database MPP berhasil disimpan ke Supabase Cloud!");
+        } catch (e) {
+          showToast("Gagal sinkron ke Supabase: data tersimpan di lokal.");
+        }
+      } else {
+        showToast("Database MPP tersimpan!");
+      }
+    });
+
+    document.getElementById("resetAllDataBtn").addEventListener("click", () => {
+      pldpData = JSON.parse(JSON.stringify(DEFAULT_PLDP));
+      mppData = JSON.parse(JSON.stringify(DEFAULT_MPP));
+      saveLocal();
+      renderAll();
+      showToast("Data dikembalikan ke kondisi awal.");
+    });
+
+    document.getElementById("copySqlBtn").addEventListener("click", () => {
+      const sql = document.getElementById("sqlCode").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sql).then(() => showToast("SQL berhasil disalin!")).catch(() => showToast("Silakan salin SQL secara manual."));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = sql;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("SQL berhasil disalin!");
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadLocal();
+      const cfg = getSupabaseConfig();
+      document.getElementById("cfgUrl").value = cfg.url || "";
+      document.getElementById("cfgKey").value = cfg.key || "";
+    });
   </script>
 </body>
 </html>
