@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Poster Monitoring PLDP — Site MIFA</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #e2e8f0;
+    }
+    .poster-shadow {
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 py-5 px-3 sm:px-6">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-lg transition-opacity">
+    <span id="toastText">Siap!</span>
+  </div>
+
+  <!-- Control Toolbar (Not included in PNG export) -->
+  <div class="max-w-6xl mx-auto mb-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Generator Poster Monitoring PLDP</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Upload file Excel (<code class="bg-slate-100 px-1.5 py-0.5 rounded">Data_PLDP</code>) atau edit langsung di bawah, lalu klik Download PNG untuk share ke WhatsApp.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-300 transition">
+          <span>Upload Excel (.xlsx / .csv)</span>
+          <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+        </label>
+        <button id="toggleEditorBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold border border-blue-200 transition">
+          Edit Data Peserta
+        </button>
+        <button id="resetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-600 text-xs sm:text-sm font-semibold border border-slate-300 transition">
+          Reset Awal
+        </button>
+        <button id="downloadBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          Download PNG (HD)
+        </button>
+      </div>
+    </div>
+
+    <!-- Header & Date Customization -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-3 border-t border-slate-100">
+      <div>
+        <label for="inputTitle" class="block text-xs font-semibold text-slate-600 mb-1">Judul Poster</label>
+        <input id="inputTitle" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — PLDP" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <div>
+        <label for="inputSubtitle" class="block text-xs font-semibold text-slate-600 mb-1">Subjudul / Perusahaan</label>
+        <input id="inputSubtitle" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <div>
+        <label for="inputDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Update</label>
+        <input id="inputDate" type="text" value="Update: 8 Desember 2026" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+    </div>
+
+    <!-- Collapsible Quick Data Editor -->
+    <div id="editorPanel" class="hidden mt-4 pt-4 border-t border-slate-200">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <h3 class="text-sm font-bold text-slate-800">Daftar Peserta (Perubahan langsung tampil di poster)</h3>
+        <button id="addRowBtn" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+          + Tambah Peserta
+        </button>
+      </div>
+      <div class="overflow-x-auto max-h-72 border border-slate-200 rounded-xl">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-100 text-slate-700 sticky top-0">
+            <tr>
+              <th class="py-2 px-3 font-bold">Nama Peserta</th>
+              <th class="py-2 px-3 font-bold">Departemen</th>
+              <th class="py-2 px-3 font-bold">Status PJO</th>
+              <th class="py-2 px-3 font-bold">Status BOD</th>
+              <th class="py-2 px-3 font-bold">Tindak Lanjut / Catatan</th>
+              <th class="py-2 px-3 font-bold text-center">Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="editorTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poster Capture Container (Compact 1060px proportions matching reference) -->
+  <div class="max-w-6xl mx-auto overflow-x-auto pb-2">
+    <div id="posterCapture" class="w-[1060px] mx-auto bg-slate-100 p-4 rounded-2xl">
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 poster-shadow">
+
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-r from-blue-950 to-blue-900 text-white px-6 py-4 border-b-4 border-red-700 flex items-center justify-between gap-3">
+          <div>
+            <h1 id="posterTitle" class="text-xl font-extrabold tracking-wide">MONITORING PRESENTASI PJO &amp; BOD — PLDP</h1>
+            <p id="posterSubtitle" class="text-xs text-slate-300 mt-0.5">PT Antareja Mahada Makmur • Site MIFA Bersaudara</p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5">
+            <div class="rounded-full bg-green-900/70 border border-green-400 px-3.5 py-1 text-xs font-bold text-green-100 whitespace-nowrap">
+              <span id="pjoBadgeText">Presentasi PJO : 13/13 Selesai (100%)</span>
+            </div>
+            <div class="rounded-full bg-blue-800/80 border border-blue-400 px-3.5 py-1 text-xs font-bold text-blue-100 whitespace-nowrap">
+              <span id="bodBadgeText">Presentasi BOD : 3/13 Selesai (23%)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 space-y-4">
+
+          <!-- KPI Row -->
+          <div class="grid grid-cols-4 gap-3">
+            <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dijadwalkan BOD</div>
+                <div id="kpiSubJadwal" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (46%)</div>
+              </div>
+              <div id="kpiValJadwal" class="text-2xl sm:text-3xl font-extrabold text-blue-700">6</div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 border-l-4 border-l-green-600 bg-green-50 px-4 py-3 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Selesai</div>
+                <div id="kpiSubSelesai" class="text-xs text-slate-500 mt-0.5">Pengajuan SK GL (23%)</div>
+              </div>
+              <div id="kpiValSelesai" class="text-2xl sm:text-3xl font-extrabold text-green-700">3</div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas</div>
+                <div id="kpiSubWaiting" class="text-xs text-slate-500 mt-0.5">Pendaftaran BOD (23%)</div>
+              </div>
+              <div id="kpiValWaiting" class="text-2xl sm:text-3xl font-extrabold text-amber-700">3</div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Ulang</div>
+                <div id="kpiSubUlang" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (8%)</div>
+              </div>
+              <div id="kpiValUlang" class="text-2xl sm:text-3xl font-extrabold text-red-700">1</div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-1.5">Proporsi Status BOD</h3>
+              <div class="relative h-48">
+                <canvas id="donutChart"></canvas>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+              <h3 class="text-xs font-bold text-slate-900 mb-1.5">Status Peserta per Departemen</h3>
+              <div class="relative h-48">
+                <canvas id="deptChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grouped Participant Cards -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <!-- Left: Menunggu Jadwal BOD -->
+            <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+              <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
+                <span class="text-xs font-bold">Menunggu Jadwal BOD</span>
+                <span id="countJadwal" class="text-[11px] font-bold bg-blue-800/70 px-2 py-0.5 rounded-full">6 Peserta</span>
+              </div>
+              <div id="listJadwal" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+            </div>
+
+            <!-- Right Column: BOD Selesai + BOD Ulang -->
+            <div class="space-y-3.5">
+              <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                <div class="bg-green-700 text-white px-3.5 py-2 flex items-center justify-between">
+                  <span class="text-xs font-bold">BOD Selesai — Pengajuan SK GL</span>
+                  <span id="countSelesai" class="text-[11px] font-bold bg-green-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
+                </div>
+                <div id="listSelesai" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                <div class="bg-red-700 text-white px-3.5 py-2 flex items-center justify-between">
+                  <span class="text-xs font-bold">BOD Ulang — Menunggu Jadwal</span>
+                  <span id="countUlang" class="text-[11px] font-bold bg-red-800/70 px-2 py-0.5 rounded-full">1 Peserta</span>
+                </div>
+                <div id="listUlang" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+              </div>
+            </div>
+
+            <!-- Full Width Bottom: Waiting Berkas -->
+            <div class="col-span-2 rounded-xl border border-slate-200 overflow-hidden bg-white">
+              <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
+                <span class="text-xs font-bold">Waiting Berkas / Pendaftaran BOD</span>
+                <span id="countWaiting" class="text-[11px] font-bold bg-amber-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
+              </div>
+              <div id="listWaiting" class="p-3 grid grid-cols-3 gap-2.5"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-slate-50 border-t border-slate-200 px-6 py-2.5 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+          <span id="footerTotal">Total Peserta: 13 Orang (PLDP) • Seluruh peserta telah menyelesaikan tahap PJO</span>
+          <span id="footerDate">Update: 8 Desember 2026</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = [
+      { id: 1,  nama: "Muhammad Surya Perdana",     dept: "ENGINEERING", pjo: "SELESAI", bod: "WAITING BERKAS", note: "Waiting dokumen pendaftaran BOD" },
+      { id: 2,  nama: "Oktana Sinar Harapan Putra", dept: "SHE",         pjo: "SELESAI", bod: "WAITING BERKAS", note: "Waiting dokumen pendaftaran BOD" },
+      { id: 3,  nama: "Syahrul Ramadhan",           dept: "PLANT",       pjo: "SELESAI", bod: "WAITING BERKAS", note: "Belum pendaftaran mandiri ke BOD" },
+      { id: 4,  nama: "Johan Chrisna Bintoro",      dept: "SCM",         pjo: "SELESAI", bod: "SELESAI",        note: "Sudah pengajuan SK GL" },
+      { id: 5,  nama: "Andre Septian Nolza",        dept: "PLANT",       pjo: "SELESAI", bod: "SELESAI",        note: "Sudah pengajuan SK GL" },
+      { id: 6,  nama: "Muhammad Rafii Narendra",    dept: "SCM",         pjo: "SELESAI", bod: "SELESAI",        note: "Sudah pengajuan SK GL" },
+      { id: 7,  nama: "Abdi Zil Ikram",             dept: "PRODUCTION",  pjo: "SELESAI", bod: "DIJADWALKAN",    note: "Menunggu jadwal BOD" },
+      { id: 8,  nama: "Achmad Aisyar",              dept: "PRODUCTION",  pjo: "SELESAI", bod: "DIJADWALKAN",    note: "Menunggu jadwal BOD" },
+      { id: 9,  nama: "Ananda Muhammad Akbar",      dept: "HCGA",        pjo: "SELESAI", bod: "DIJADWALKAN",    note: "Menunggu jadwal BOD" },
+      { id: 10, nama: "Ash Shiddiq Mahmudy",        dept: "PRODUCTION",  pjo: "SELESAI", bod: "DIJADWALKAN",    note: "Menunggu jadwal BOD" },
+      { id: 11, nama: "Hisyam Maulana Hadi",        dept: "COE / ENG",   pjo: "SELESAI", bod: "DIJADWALKAN",    note: "Menunggu jadwal BOD" },
+      { id: 12, nama: "Muhammad Aziz Roesdy",       dept: "PRODUCTION",  pjo: "SELESAI", bod: "DIJADWALKAN",    note: "Menunggu jadwal BOD" },
+      { id: 13, nama: "Fathan Mumtaz Yunadi",       dept: "ENGINEERING", pjo: "SELESAI", bod: "BOD ULANG",      note: "Menunggu jadwal BOD" }
+    ];
+
+    let participants = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let nextId = 14;
+    let donutChartInstance = null;
+    let deptChartInstance = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizeDeptForChart(dept) {
+      const d = (dept || "").toUpperCase();
+      if (d.includes("PRODUCTION")) return "Production";
+      if (d.includes("ENG") || d.includes("COE")) return "Engineering";
+      if (d.includes("PLANT")) return "Plant";
+      if (d.includes("SCM")) return "SCM";
+      if (d.includes("HCGA")) return "HCGA";
+      if (d.includes("SHE")) return "SHE";
+      return dept || "Lainnya";
+    }
+
+    function normalizeBodStatus(val) {
+      const s = (val || "").toUpperCase().trim();
+      if (s.includes("SELESAI")) return "SELESAI";
+      if (s.includes("WAITING") || s.includes("BERKAS")) return "WAITING BERKAS";
+      if (s.includes("ULANG")) return "BOD ULANG";
+      return "DIJADWALKAN";
+    }
+
+    function renderAll() {
+      const total = participants.length || 1;
+      const pjoDone = participants.filter(p => (p.pjo || "").toUpperCase().includes("SELESAI")).length;
+      const pjoPct = Math.round((pjoDone / total) * 100);
+      document.getElementById("pjoBadgeText").textContent = `Presentasi PJO : ${pjoDone}/${participants.length} Selesai (${pjoPct}%)`;
+
+      const listJ = participants.filter(p => normalizeBodStatus(p.bod) === "DIJADWALKAN");
+      const listS = participants.filter(p => normalizeBodStatus(p.bod) === "SELESAI");
+      const listW = participants.filter(p => normalizeBodStatus(p.bod) === "WAITING BERKAS");
+      const listU = participants.filter(p => normalizeBodStatus(p.bod) === "BOD ULANG");
+
+      const bodPct = Math.round((listS.length / total) * 100);
+      document.getElementById("bodBadgeText").textContent = `Presentasi BOD : ${listS.length}/${participants.length} Selesai (${bodPct}%)`;
+
+      const pct = n => participants.length ? Math.round((n / participants.length) * 100) : 0;
+
+      document.getElementById("kpiValJadwal").textContent = listJ.length;
+      document.getElementById("kpiSubJadwal").textContent = `Menunggu jadwal (${pct(listJ.length)}%)`;
+      document.getElementById("kpiValSelesai").textContent = listS.length;
+      document.getElementById("kpiSubSelesai").textContent = `Pengajuan SK GL (${pct(listS.length)}%)`;
+      document.getElementById("kpiValWaiting").textContent = listW.length;
+      document.getElementById("kpiSubWaiting").textContent = `Pendaftaran BOD (${pct(listW.length)}%)`;
+      document.getElementById("kpiValUlang").textContent = listU.length;
+      document.getElementById("kpiSubUlang").textContent = `Menunggu jadwal (${pct(listU.length)}%)`;
+
+      document.getElementById("countJadwal").textContent = `${listJ.length} Peserta`;
+      document.getElementById("countSelesai").textContent = `${listS.length} Peserta`;
+      document.getElementById("countWaiting").textContent = `${listW.length} Peserta`;
+      document.getElementById("countUlang").textContent = `${listU.length} Peserta`;
+
+      const renderStandardList = (elId, arr) => {
+        const el = document.getElementById(elId);
+        if (!arr.length) {
+          el.innerHTML = '<div class="py-3 text-xs text-slate-400 italic">Tidak ada peserta</div>';
+          return;
+        }
+        el.innerHTML = arr.map((p, idx) => `
+          <div class="py-1.5 flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-slate-900">${idx + 1}. ${escapeHtml(p.nama)}</span>
+            <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md whitespace-nowrap">${escapeHtml(p.dept)}</span>
+          </div>
+        `).join("");
+      };
+
+      renderStandardList("listJadwal", listJ);
+      renderStandardList("listSelesai", listS);
+      renderStandardList("listUlang", listU);
+
+      const waitEl = document.getElementById("listWaiting");
+      if (!listW.length) {
+        waitEl.innerHTML = '<div class="text-xs text-slate-400 italic">Tidak ada peserta waiting berkas</div>';
+      } else {
+        waitEl.innerHTML = listW.map((p, idx) => `
+          <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2.5 flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900">${idx + 1}. ${escapeHtml(p.nama)}</div>
+              <div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(p.note || "Waiting dokumen pendaftaran BOD")}</div>
+            </div>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded whitespace-nowrap">${escapeHtml(p.dept)}</span>
+          </div>
+        `).join("");
+      }
+
+      const pjoNote = pjoDone === participants.length
+        ? "Seluruh peserta telah menyelesaikan tahap PJO"
+        : `${pjoDone} dari ${participants.length} peserta selesai PJO`;
+      document.getElementById("footerTotal").textContent = `Total Peserta: ${participants.length} Orang (PLDP) • ${pjoNote}`;
+
+      renderCharts(listJ.length, listS.length, listW.length, listU.length);
+      renderEditorTable();
+    }
+
+    function renderCharts(nJ, nS, nW, nU) {
+      const ctxDonut = document.getElementById("donutChart").getContext("2d");
+      if (donutChartInstance) donutChartInstance.destroy();
+      donutChartInstance = new Chart(ctxDonut, {
+        type: "doughnut",
+        data: {
+          labels: [
+            `Menunggu Jadwal BOD (${nJ})`,
+            `BOD Selesai (${nS})`,
+            `Waiting Berkas (${nW})`,
+            `BOD Ulang (${nU})`
+          ],
+          datasets: [{
+            data: [nJ, nS, nW, nU],
+            backgroundColor: ["#2563eb", "#16a34a", "#d97706", "#dc2626"],
+            borderColor: "#ffffff",
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "60%",
+          plugins: {
+            legend: {
+              position: "right",
+              labels: { boxWidth: 12, padding: 12, font: { size: 12, weight: "600" } }
+            }
+          }
+        }
+      });
+
+      const deptMap = {};
+      participants.forEach(p => {
+        const d = normalizeDeptForChart(p.dept);
+        if (!deptMap[d]) deptMap[d] = { DIJADWALKAN: 0, SELESAI: 0, "WAITING BERKAS": 0, "BOD ULANG": 0 };
+        deptMap[d][normalizeBodStatus(p.bod)] += 1;
+      });
+      const deptLabels = Object.keys(deptMap).sort((a, b) => {
+        const totA = Object.values(deptMap[a]).reduce((s, v) => s + v, 0);
+        const totB = Object.values(deptMap[b]).reduce((s, v) => s + v, 0);
+        return totB - totA;
+      });
+
+      const ctxDept = document.getElementById("deptChart").getContext("2d");
+      if (deptChartInstance) deptChartInstance.destroy();
+      deptChartInstance = new Chart(ctxDept, {
+        type: "bar",
+        data: {
+          labels: deptLabels,
+          datasets: [
+            { label: "Menunggu Jadwal", data: deptLabels.map(d => deptMap[d].DIJADWALKAN), backgroundColor: "#2563eb" },
+            { label: "BOD Selesai",     data: deptLabels.map(d => deptMap[d].SELESAI),     backgroundColor: "#16a34a" },
+            { label: "Waiting Berkas",  data: deptLabels.map(d => deptMap[d]["WAITING BERKAS"]), backgroundColor: "#d97706" },
+            { label: "BOD Ulang",       data: deptLabels.map(d => deptMap[d]["BOD ULANG"]), backgroundColor: "#dc2626" }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } },
+            y: { stacked: true, grid: { display: false } }
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderEditorTable() {
+      const tbody = document.getElementById("editorTableBody");
+      tbody.innerHTML = participants.map(p => `
+        <tr data-id="${p.id}">
+          <td class="py-1.5 px-3"><input type="text" data-field="nama" value="${escapeHtml(p.nama)}" class="w-full border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+          <td class="py-1.5 px-3"><input type="text" data-field="dept" value="${escapeHtml(p.dept)}" class="w-28 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+          <td class="py-1.5 px-3">
+            <select data-field="pjo" class="border border-slate-200 rounded px-2 py-1 text-xs">
+              <option value="SELESAI" ${p.pjo === "SELESAI" ? "selected" : ""}>SELESAI</option>
+              <option value="BELUM" ${p.pjo !== "SELESAI" ? "selected" : ""}>BELUM</option>
+            </select>
+          </td>
+          <td class="py-1.5 px-3">
+            <select data-field="bod" class="border border-slate-200 rounded px-2 py-1 text-xs">
+              <option value="DIJADWALKAN" ${normalizeBodStatus(p.bod) === "DIJADWALKAN" ? "selected" : ""}>DIJADWALKAN</option>
+              <option value="SELESAI" ${normalizeBodStatus(p.bod) === "SELESAI" ? "selected" : ""}>SELESAI</option>
+              <option value="WAITING BERKAS" ${normalizeBodStatus(p.bod) === "WAITING BERKAS" ? "selected" : ""}>WAITING BERKAS</option>
+              <option value="BOD ULANG" ${normalizeBodStatus(p.bod) === "BOD ULANG" ? "selected" : ""}>BOD ULANG</option>
+            </select>
+          </td>
+          <td class="py-1.5 px-3"><input type="text" data-field="note" value="${escapeHtml(p.note)}" class="w-full border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+          <td class="py-1.5 px-3 text-center">
+            <button type="button" data-action="delete" class="text-red-600 hover:text-red-800 font-bold px-2 py-1">Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Event Listeners
+    document.getElementById("inputTitle").addEventListener("input", e => {
+      document.getElementById("posterTitle").textContent = e.target.value;
+    });
+    document.getElementById("inputSubtitle").addEventListener("input", e => {
+      document.getElementById("posterSubtitle").textContent = e.target.value;
+    });
+    document.getElementById("inputDate").addEventListener("input", e => {
+      document.getElementById("footerDate").textContent = e.target.value;
+    });
+
+    document.getElementById("toggleEditorBtn").addEventListener("click", () => {
+      document.getElementById("editorPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("addRowBtn").addEventListener("click", () => {
+      participants.push({
+        id: nextId++,
+        nama: "Peserta Baru",
+        dept: "PRODUCTION",
+        pjo: "SELESAI",
+        bod: "DIJADWALKAN",
+        note: "Menunggu jadwal BOD"
+      });
+      renderAll();
+      showToast("Peserta baru ditambahkan.");
+    });
+
+    document.getElementById("editorTableBody").addEventListener("input", e => {
+      const tr = e.target.closest("tr");
+      if (!tr) return;
+      const id = Number(tr.dataset.id);
+      const field = e.target.dataset.field;
+      const item = participants.find(p => p.id === id);
+      if (item && field) {
+        item[field] = e.target.value;
+        renderAll();
+      }
+    });
+
+    document.getElementById("editorTableBody").addEventListener("click", e => {
+      if (e.target.dataset.action === "delete") {
+        const tr = e.target.closest("tr");
+        const id = Number(tr.dataset.id);
+        participants = participants.filter(p => p.id !== id);
+        renderAll();
+        showToast("Baris peserta dihapus.");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      participants = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      renderAll();
+      showToast("Data dikembalikan ke kondisi awal.");
+    });
+
+    document.getElementById("excelInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(data, { type: "array" });
+          const sheetName = workbook.SheetNames.find(n => n.toUpperCase().includes("DATA")) || workbook.SheetNames[0];
+          const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: "" });
+          const parsed = [];
+          rows.forEach(r => {
+            const norm = {};
+            Object.keys(r).forEach(k => { norm[k.toUpperCase().trim()] = r[k]; });
+            const nama = norm["NAMA PESERTA"] || norm["NAMA"] || "";
+            if (!String(nama).trim()) return;
+            parsed.push({
+              id: nextId++,
+              nama: String(nama).trim(),
+              dept: String(norm["DEPARTEMEN"] || norm["DEPT"] || "LAINNYA").trim(),
+              pjo: String(norm["STATUS PJO"] || "SELESAI").trim(),
+              bod: normalizeBodStatus(norm["STATUS BOD"] || "DIJADWALKAN"),
+              note: String(norm["TINDAK LANJUT"] || norm["CATATAN"] || "").trim()
+            });
+          });
+          if (!parsed.length) {
+            showToast("Kolom 'NAMA PESERTA' tidak ditemukan pada file.");
+            return;
+          }
+          participants = parsed;
+          renderAll();
+          showToast(`Berhasil memuat ${parsed.length} peserta dari ${file.name}`);
+        } catch (err) {
+          showToast("Gagal membaca file Excel. Pastikan format .xlsx/.csv valid.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("downloadBtn");
+      const origText = btn.textContent;
+      btn.textContent = "Memproses PNG...";
+      btn.disabled = true;
+      try {
+        const target = document.getElementById("posterCapture");
+        const canvas = await html2canvas(target, {
+          scale: 2,
+          useCORS: true,
+          width: target.scrollWidth,
+          windowWidth: 1200,
+          backgroundColor: "#f1f5f9"
+        });
+        const link = document.createElement("a");
+        link.download = "Monitoring_PLDP_Poster.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        showToast("Poster PNG berhasil diunduh!");
+      } catch (err) {
+        showToast("Gagal mengekspor PNG. Coba ulangi.");
+      } finally {
+        btn.textContent = origText;
+        btn.disabled = false;
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", renderAll);
+  </script>
+</body>
+</html>
