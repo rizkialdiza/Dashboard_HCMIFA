@@ -756,15 +756,7 @@
     }
 
     function getSupabaseConfig() {
-      try {
-        const raw = localStorage.getItem(STORAGE_CFG_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.url && parsed.key) {
-            return { url: cleanSupabaseUrl(parsed.url), key: String(parsed.key).trim() };
-          }
-        }
-      } catch (e) {}
+      try { localStorage.removeItem(STORAGE_CFG_KEY); } catch (e) {}
       return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_KEY };
     }
 
@@ -1658,14 +1650,17 @@
       saveLocal();
       if (sbClient && isCloudMode) {
         try {
-          await sbClient.from("pldp_peserta").delete().neq("id", 0);
+          const { error: delErr } = await sbClient.from("pldp_peserta").delete().not("id", "is", null);
+          if (delErr) throw delErr;
           const rows = pldpData.map(p => ({ nama: p.nama, dept: p.dept, pjo: p.pjo, bod: p.bod, note: p.note }));
           const { error } = await sbClient.from("pldp_peserta").insert(rows);
           if (error) throw error;
           refreshUpdateDates("pldp", false);
           showToast("Database PLDP berhasil disimpan ke Supabase Cloud!");
         } catch (e) {
-          showToast("Gagal sinkron ke Supabase: data tersimpan di lokal.");
+          console.error("Supabase PLDP save error:", e);
+          const msg = e && (e.message || e.details || e.hint) ? (e.message || e.details || e.hint) : "Cek tabel/RLS Supabase";
+          showToast(`Gagal ke Supabase (${msg}) — tersimpan lokal.`);
         }
       } else {
         showToast("Database PLDP tersimpan!");
@@ -1682,7 +1677,9 @@
           refreshUpdateDates("mpp", false);
           showToast("Database MPP berhasil disimpan ke Supabase Cloud!");
         } catch (e) {
-          showToast("Gagal sinkron ke Supabase: data tersimpan di lokal.");
+          console.error("Supabase MPP save error:", e);
+          const msg = e && (e.message || e.details || e.hint) ? (e.message || e.details || e.hint) : "Cek tabel/RLS Supabase";
+          showToast(`Gagal ke Supabase (${msg}) — tersimpan lokal.`);
         }
       } else {
         showToast("Database MPP tersimpan!");
