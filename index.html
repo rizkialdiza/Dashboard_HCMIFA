@@ -41,6 +41,30 @@
     }
     .gold-sparkle-delay-1 { animation-delay: 0.5s; }
     .gold-sparkle-delay-2 { animation-delay: 1.0s; }
+
+    /* Force exact desktop poster layout (1024px) during PNG export regardless of mobile viewport */
+    .poster-desktop-force {
+      width: 1024px !important;
+      max-width: 1024px !important;
+      min-width: 1024px !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .poster-desktop-force .sm\:flex-row { flex-direction: row !important; }
+    .poster-desktop-force .sm\:items-center { align-items: center !important; }
+    .poster-desktop-force .sm\:items-end { align-items: flex-end !important; }
+    .poster-desktop-force .sm\:justify-between { justify-content: space-between !important; }
+    .poster-desktop-force .sm\:gap-3 { gap: 0.75rem !important; }
+    .poster-desktop-force .sm\:p-4 { padding: 1rem !important; }
+    .poster-desktop-force .sm\:p-5 { padding: 1.25rem !important; }
+    .poster-desktop-force .sm\:px-6 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+    .poster-desktop-force .sm\:text-xl { font-size: 1.25rem !important; line-height: 1.75rem !important; }
+    .poster-desktop-force .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .poster-desktop-force .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .poster-desktop-force .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .poster-desktop-force .lg\:col-span-2 { grid-column: span 2 / span 2 !important; }
+    .poster-desktop-force .overflow-x-auto { overflow-x: visible !important; }
+    .poster-desktop-force table { width: 100% !important; min-width: 0 !important; }
   </style>
 </head>
 <body class="min-h-screen text-slate-900 overflow-x-hidden">
@@ -1204,31 +1228,53 @@
 
     async function exportPosterPng(elId, filename) {
       const target = document.getElementById(elId);
-      const origW = target.style.width;
-      const origMaxW = target.style.maxWidth;
+      if (!target || !target.parentNode) return;
+
+      const placeholder = document.createComment("poster-export-placeholder");
+      const stage = document.createElement("div");
+      stage.id = "posterCaptureStage";
+      stage.style.cssText = "position:fixed; left:-12000px; top:0; width:1024px; pointer-events:none; z-index:-1;";
+
+      const resizeCharts = () => {
+        if (elId === "posterPldp") {
+          if (pldpDonutInst) { pldpDonutInst.resize(); pldpDonutInst.update("none"); }
+          if (pldpDeptInst) { pldpDeptInst.resize(); pldpDeptInst.update("none"); }
+        } else {
+          if (mppCatInst) { mppCatInst.resize(); mppCatInst.update("none"); }
+          if (mppDeptInst) { mppDeptInst.resize(); mppDeptInst.update("none"); }
+        }
+      };
+
       try {
         showToast("Menyiapkan poster HD...");
-        target.style.width = "1060px";
-        target.style.maxWidth = "1060px";
-        if (elId === "posterPldp") {
-          if (pldpDonutInst) pldpDonutInst.resize();
-          if (pldpDeptInst) pldpDeptInst.resize();
-        } else {
-          if (mppCatInst) mppCatInst.resize();
-          if (mppDeptInst) mppDeptInst.resize();
-        }
-        await new Promise(r => setTimeout(r, 150));
+        target.parentNode.insertBefore(placeholder, target);
+        stage.appendChild(target);
+        document.body.appendChild(stage);
+        target.classList.add("poster-desktop-force");
+
+        // Tunggu layout desktop 1024px diterapkan lalu resize Chart.js
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        resizeCharts();
+        await new Promise(r => setTimeout(r, 260));
+
         const canvas = await html2canvas(target, {
           scale: 2,
           useCORS: true,
-          width: 1060,
+          width: 1024,
+          height: target.scrollHeight,
           windowWidth: 1280,
+          scrollX: 0,
+          scrollY: 0,
           backgroundColor: "#f1f5f9",
           onclone: clonedDoc => {
+            const clonedStage = clonedDoc.getElementById("posterCaptureStage");
+            if (clonedStage) {
+              clonedStage.style.left = "0px";
+              clonedStage.style.top = "0px";
+            }
             const ct = clonedDoc.getElementById(elId);
             if (ct) {
-              ct.style.width = "1060px";
-              ct.style.maxWidth = "1060px";
+              ct.classList.add("poster-desktop-force");
             }
           }
         });
@@ -1240,15 +1286,16 @@
       } catch (e) {
         showToast("Gagal mengekspor PNG.");
       } finally {
-        target.style.width = origW;
-        target.style.maxWidth = origMaxW;
-        if (elId === "posterPldp") {
-          if (pldpDonutInst) pldpDonutInst.resize();
-          if (pldpDeptInst) pldpDeptInst.resize();
-        } else {
-          if (mppCatInst) mppCatInst.resize();
-          if (mppDeptInst) mppDeptInst.resize();
+        target.classList.remove("poster-desktop-force");
+        if (placeholder.parentNode) {
+          placeholder.parentNode.insertBefore(target, placeholder);
+          placeholder.parentNode.removeChild(placeholder);
         }
+        if (stage.parentNode) {
+          stage.parentNode.removeChild(stage);
+        }
+        await new Promise(r => requestAnimationFrame(r));
+        resizeCharts();
       }
     }
 
