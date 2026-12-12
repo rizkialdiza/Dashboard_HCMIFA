@@ -305,18 +305,20 @@
       <!-- ================================================================= -->
       <section id="viewPldp" class="space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-          <div id="pldpEditControls" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
-            <div>
+          <div class="flex flex-col sm:flex-row sm:items-end gap-2.5 flex-1">
+            <div class="sm:w-44 shrink-0">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Batch PLDP</label>
               <select id="pldpDashBatchSelect" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
             </div>
-            <div>
-              <label for="pldpTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul</label>
-              <input id="pldpTitleIn" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — PLDP" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
-            </div>
-            <div>
-              <label for="pldpSubIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Subjudul</label>
-              <input id="pldpSubIn" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <div id="pldpEditControls" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+              <div>
+                <label for="pldpTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul</label>
+                <input id="pldpTitleIn" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — PLDP" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
+              <div>
+                <label for="pldpSubIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Subjudul</label>
+                <input id="pldpSubIn" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -445,18 +447,20 @@
       <!-- ================================================================= -->
       <section id="viewMpp" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-          <div id="mppEditControls" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
-            <div>
+          <div class="flex flex-col sm:flex-row sm:items-end gap-2.5 flex-1">
+            <div class="sm:w-44 shrink-0">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Tahun / Periode MPP</label>
               <select id="mppDashBatchSelect" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
             </div>
-            <div>
-              <label for="mppTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul</label>
-              <input id="mppTitleIn" type="text" value="MONITORING MANPOWER PLANNING (MPP) — SITE MIFA" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
-            </div>
-            <div>
-              <label for="mppSubIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Subjudul</label>
-              <input id="mppSubIn" type="text" value="Perbandingan Aktual MP vs Plan 2026" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            <div id="mppEditControls" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+              <div>
+                <label for="mppTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul</label>
+                <input id="mppTitleIn" type="text" value="MONITORING MANPOWER PLANNING (MPP) — SITE MIFA" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
+              <div>
+                <label for="mppSubIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Subjudul</label>
+                <input id="mppSubIn" type="text" value="Perbandingan Aktual MP vs Plan 2026" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -563,18 +567,20 @@
       <!-- ================================================================= -->
       <section id="viewAgl" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-          <div id="aglEditControls" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
-            <div>
+          <div class="flex flex-col sm:flex-row sm:items-end gap-2.5 flex-1">
+            <div class="sm:w-44 shrink-0">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Termin Acting GL</label>
               <select id="aglDashBatchSelect" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
             </div>
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Judul</label>
-              <input id="aglTitleIn" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — ACTING GL" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Sub Judul</label>
-              <input id="aglSubIn" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800" />
+            <div id="aglEditControls" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Judul</label>
+                <input id="aglTitleIn" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — ACTING GL" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Sub Judul</label>
+                <input id="aglSubIn" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800" />
+              </div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1232,6 +1238,88 @@
     // =========================================================================
     // RENDER PLDP DASHBOARD
     // =========================================================================
+    const deptBarLabelPlugin = {
+      id: "deptBarLabels",
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        ctx.save();
+        const metas = chart.data.datasets.map((_, i) => chart.getDatasetMeta(i));
+        const len = (chart.data.labels || []).length;
+        for (let idx = 0; idx < len; idx++) {
+          let total = 0;
+          let maxX = null;
+          let barY = null;
+          chart.data.datasets.forEach((ds, dsIdx) => {
+            const val = Number(ds.data[idx] || 0);
+            const bar = metas[dsIdx] && metas[dsIdx].data[idx];
+            if (!bar) return;
+            barY = bar.y;
+            if (val > 0) {
+              total += val;
+              if (maxX === null || bar.x > maxX) maxX = bar.x;
+              const segW = Math.abs(bar.x - bar.base);
+              if (segW >= 18) {
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 10px Inter, sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(String(val), (bar.x + bar.base) / 2, bar.y);
+              }
+            }
+          });
+          if (total > 0 && maxX !== null && barY !== null) {
+            const labelTxt = `${total}`;
+            ctx.font = "bold 10px Inter, sans-serif";
+            const tw = ctx.measureText(labelTxt).width;
+            const pw = Math.max(20, tw + 10), ph = 16;
+            const px = maxX + 6, py = barY - ph / 2;
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 8);
+            else ctx.rect(px, py, pw, ph);
+            ctx.fillStyle = "#0f172a";
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(labelTxt, px + pw / 2, barY + 0.5);
+          }
+        }
+        ctx.restore();
+      }
+    };
+
+    function buildDeptChartConfig(dLabels, dm) {
+      const totals = dLabels.map(d => (dm[d].DIJADWALKAN + dm[d].SELESAI + dm[d]["WAITING BERKAS"] + dm[d]["BOD ULANG"]));
+      const maxTot = Math.max(...totals, 2);
+      const commonDs = { maxBarThickness: 28, borderRadius: 6, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2 };
+      return {
+        type: "bar",
+        plugins: [deptBarLabelPlugin],
+        data: {
+          labels: dLabels,
+          datasets: [
+            { ...commonDs, label: "Menunggu Jadwal", data: dLabels.map(d => dm[d].DIJADWALKAN), backgroundColor: "#2563eb" },
+            { ...commonDs, label: "BOD Selesai", data: dLabels.map(d => dm[d].SELESAI), backgroundColor: "#16a34a" },
+            { ...commonDs, label: "Waiting Berkas", data: dLabels.map(d => dm[d]["WAITING BERKAS"]), backgroundColor: "#d97706" },
+            { ...commonDs, label: "BOD Ulang", data: dLabels.map(d => dm[d]["BOD ULANG"]), backgroundColor: "#dc2626" }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 24 } },
+          scales: {
+            x: { stacked: true, beginAtZero: true, suggestedMax: maxTot + Math.max(1, Math.ceil(maxTot * 0.25)), ticks: { stepSize: 1, font: { size: 10 }, color: "#64748b" }, grid: { color: "#e2e8f0", borderDash: [3, 3] } },
+            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: "bold" }, color: "#1e293b" } }
+          },
+          plugins: {
+            legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, padding: 12, font: { size: 10, weight: "600" } } }
+          }
+        }
+      };
+    }
+
     function normDeptChart(dept) {
       const d = (dept || "").toUpperCase();
       if (d.includes("PRODUCTION")) return "Production";
@@ -1335,23 +1423,7 @@
       const dLabels = Object.keys(dm).sort((a, b) => Object.values(dm[b]).reduce((x, y) => x + y, 0) - Object.values(dm[a]).reduce((x, y) => x + y, 0));
       const ctxB = document.getElementById("pldpDeptChart").getContext("2d");
       if (pldpDeptInst) pldpDeptInst.destroy();
-      pldpDeptInst = new Chart(ctxB, {
-        type: "bar",
-        data: {
-          labels: dLabels,
-          datasets: [
-            { label: "Menunggu Jadwal", data: dLabels.map(d => dm[d].DIJADWALKAN), backgroundColor: "#2563eb" },
-            { label: "BOD Selesai", data: dLabels.map(d => dm[d].SELESAI), backgroundColor: "#16a34a" },
-            { label: "Waiting Berkas", data: dLabels.map(d => dm[d]["WAITING BERKAS"]), backgroundColor: "#d97706" },
-            { label: "BOD Ulang", data: dLabels.map(d => dm[d]["BOD ULANG"]), backgroundColor: "#dc2626" }
-          ]
-        },
-        options: {
-          indexAxis: "y", responsive: true, maintainAspectRatio: false,
-          scales: { x: { stacked: true, ticks: { stepSize: 1 }, grid: { color: "#f1f5f9" } }, y: { stacked: true, grid: { display: false } } },
-          plugins: { legend: { position: "bottom", labels: { boxWidth: 11, padding: 8, font: { size: 10, weight: "600" } } } }
-        }
-      });
+      pldpDeptInst = new Chart(ctxB, buildDeptChartConfig(dLabels, dm));
     }
 
     // =========================================================================
@@ -1617,23 +1689,7 @@
       const dLabels = Object.keys(dm).sort((a, b) => Object.values(dm[b]).reduce((x, y) => x + y, 0) - Object.values(dm[a]).reduce((x, y) => x + y, 0));
       const ctxB = document.getElementById("aglDeptChart").getContext("2d");
       if (aglDeptInst) aglDeptInst.destroy();
-      aglDeptInst = new Chart(ctxB, {
-        type: "bar",
-        data: {
-          labels: dLabels,
-          datasets: [
-            { label: "Menunggu Jadwal", data: dLabels.map(d => dm[d].DIJADWALKAN), backgroundColor: "#2563eb" },
-            { label: "BOD Selesai", data: dLabels.map(d => dm[d].SELESAI), backgroundColor: "#16a34a" },
-            { label: "Waiting Berkas", data: dLabels.map(d => dm[d]["WAITING BERKAS"]), backgroundColor: "#d97706" },
-            { label: "BOD Ulang", data: dLabels.map(d => dm[d]["BOD ULANG"]), backgroundColor: "#dc2626" }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          scales: { x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: "bold" } } }, y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } } } },
-          plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10, weight: "600" } } } }
-        }
-      });
+      aglDeptInst = new Chart(ctxB, buildDeptChartConfig(dLabels, dm));
     }
 
     // =========================================================================
