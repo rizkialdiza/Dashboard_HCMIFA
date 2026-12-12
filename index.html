@@ -221,9 +221,13 @@
               <button id="navPldp" type="button" class="w-full text-left px-3 py-2 rounded-lg font-bold bg-blue-600 text-white transition">
                 PLDP
               </button>
-              <button id="navAgl" type="button" class="w-full text-left px-3 py-2 rounded-lg font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition">
-                Acting Group Leader
-              </button>
+              <div id="navAglGroup" class="group relative">
+                <button id="navAgl" type="button" class="w-full flex items-center justify-between text-left px-3 py-2 rounded-lg font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition">
+                  <span>Acting Group Leader</span>
+                  <span class="text-[10px] text-slate-400 group-hover:text-white transition">▾</span>
+                </button>
+                <div id="sidebarAglTermins" class="hidden group-hover:block pl-3 ml-2 border-l border-white/15 space-y-0.5 max-h-36 overflow-y-auto py-1"></div>
+              </div>
             </div>
           </div>
 
@@ -365,12 +369,12 @@
                     </div>
                     <div id="pldpValS" class="text-3xl font-extrabold text-green-700">3</div>
                   </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-teal-600 bg-teal-50/80 px-4 py-3 flex items-center justify-between">
                     <div>
                       <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas Presentasi BOD</div>
                       <div id="pldpSubW" class="text-xs text-slate-500 mt-0.5">Pendaftaran BOD (23%)</div>
                     </div>
-                    <div id="pldpValW" class="text-3xl font-extrabold text-amber-700">3</div>
+                    <div id="pldpValW" class="text-3xl font-extrabold text-teal-700">3</div>
                   </div>
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
                     <div>
@@ -404,8 +408,8 @@
                   <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
                     <div class="p-3">
                       <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Waiting Berkas Presentasi kepada PJO</span>
-                        <span id="pldpCntPjoW" class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">0</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">Waiting Berkas Presentasi kepada PJO</span>
+                        <span id="pldpCntPjoW" class="text-[10px] font-bold text-teal-700 bg-teal-50/70 border border-teal-200 px-2 py-0.5 rounded-full">0</span>
                       </div>
                       <div id="pldpListPjoW" class="divide-y divide-dashed divide-slate-200"></div>
                     </div>
@@ -447,9 +451,9 @@
                   </div>
 
                   <div class="lg:col-span-2 rounded-xl border border-slate-200 overflow-hidden bg-white">
-                    <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
+                    <div class="bg-teal-600 text-white px-3.5 py-2 flex items-center justify-between">
                       <span class="text-xs font-bold">Waiting Berkas Presentasi BOD</span>
-                      <span id="pldpCntW" class="text-[11px] font-bold bg-amber-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
+                      <span id="pldpCntW" class="text-[11px] font-bold bg-teal-800/60 px-2 py-0.5 rounded-full">3 Peserta</span>
                     </div>
                     <div id="pldpListW" class="p-3 grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
                   </div>
@@ -532,7 +536,7 @@
                     </div>
                     <div id="mppKpiValS" class="text-2xl font-extrabold text-red-700">-85</div>
                   </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-teal-600 bg-teal-50/80 px-4 py-3">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Rincian Kekurangan</div>
                     <div id="mppKpiSubS" class="text-xs font-bold text-amber-800 mt-1.5 leading-snug">Staff: -50 • Non Staff: -35</div>
                   </div>
@@ -669,9 +673,9 @@
                 <div id="aglListsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                   <div id="aglPjoCol" class="space-y-3.5">
                     <div id="aglCardPjoW" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
-                      <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <div class="bg-teal-600 text-white px-3.5 py-2 flex items-center justify-between">
                         <span class="text-xs font-bold">Waiting Berkas Presentasi kepada PJO</span>
-                        <span id="aglCntPjoW" class="text-[11px] font-bold bg-amber-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
+                        <span id="aglCntPjoW" class="text-[11px] font-bold bg-teal-800/60 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListPjoW" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                     </div>
@@ -700,9 +704,9 @@
                       <div id="aglListS" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                     </div>
                     <div id="aglCardBodW" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
-                      <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <div class="bg-teal-600 text-white px-3.5 py-2 flex items-center justify-between">
                         <span class="text-xs font-bold">Waiting Berkas Presentasi BOD</span>
-                        <span id="aglCntW" class="text-[11px] font-bold bg-amber-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
+                        <span id="aglCntW" class="text-[11px] font-bold bg-teal-800/60 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListW" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                     </div>
@@ -787,7 +791,7 @@
                 </select>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="injectPldpBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+                <button id="injectPldpBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-teal-600 text-white text-xs font-bold">
                   Inject Excel
                 </button>
                 <button id="addPldpBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
@@ -833,7 +837,7 @@
                 </select>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="injectAglBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+                <button id="injectAglBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-teal-600 text-white text-xs font-bold">
                   Inject Excel
                 </button>
                 <button id="addAglBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
@@ -870,7 +874,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-xs text-slate-600">Inject file Excel MPP atau isi manual angka Aktual &amp; Plan per departemen di bawah ini.</p>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="injectMppBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+                <button id="injectMppBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-teal-600 text-white text-xs font-bold">
                   Inject Excel
                 </button>
                 <button id="addMppDeptBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
@@ -1191,6 +1195,13 @@
       if (aSel) {
         aSel.innerHTML = dbStore.agl.batches.map(b => `<option value="${escapeHtml(b)}" ${b === dbStore.agl.active ? "selected" : ""}>${escapeHtml(b)}</option>`).join("");
       }
+      const sideAgl = document.getElementById("sidebarAglTermins");
+      if (sideAgl) {
+        sideAgl.innerHTML = dbStore.agl.batches.map(b => {
+          const act = b === dbStore.agl.active;
+          return `<button type="button" data-side-agl="${escapeHtml(b)}" class="w-full text-left px-2.5 py-1 rounded-md text-[11px] ${act ? "font-bold bg-blue-600/80 text-white" : "font-medium text-slate-300 hover:bg-white/10 hover:text-white"} transition truncate">${escapeHtml(b)}</button>`;
+        }).join("");
+      }
       const mSel = document.getElementById("mppDashBatchSelect");
       if (mSel) {
         mSel.innerHTML = dbStore.mpp.batches.map(b => `<option value="${escapeHtml(b)}" ${b === dbStore.mpp.active ? "selected" : ""}>${escapeHtml(b)}</option>`).join("");
@@ -1254,11 +1265,11 @@
     // RENDER PLDP DASHBOARD
     // =========================================================================
     const STAGE_META = [
-      { key: "PJO_W", label: "Waiting Berkas Presentasi kepada PJO", color: "#d97706" },
+      { key: "PJO_W", label: "Waiting Berkas Presentasi kepada PJO", color: "#0d9488" },
       { key: "PJO_J", label: "Dijadwalkan Presentasi kepada PJO",    color: "#2563eb" },
       { key: "BOD_J", label: "Dijadwalkan Presentasi BOD",           color: "#2563eb" },
       { key: "BOD_S", label: "Presentasi BOD Selesai",               color: "#16a34a" },
-      { key: "BOD_W", label: "Waiting Berkas Presentasi BOD",        color: "#d97706" },
+      { key: "BOD_W", label: "Waiting Berkas Presentasi BOD",        color: "#0d9488" },
       { key: "BOD_U", label: "Presentasi BOD Ulang",                 color: "#dc2626" }
     ];
 
@@ -1368,7 +1379,7 @@
           labels: active.map(m => `${m.label} (${counts[m.key]})`),
           datasets: [{ data: active.map(m => counts[m.key]), backgroundColor: active.map(m => m.color), borderColor: "#fff", borderWidth: 3 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } } } } }
+        options: { responsive: true, maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "right", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, padding: 10, font: { size: 11, weight: "600" } } } } }
       };
     }
 
@@ -1464,12 +1475,12 @@
       fillRows("pldpListU", listU);
 
       document.getElementById("pldpListW").innerHTML = listW.length ? listW.map((p, i) => `
-        <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 flex items-start justify-between gap-2">
+        <div class="rounded-lg bg-teal-50/70 border border-teal-200 px-3 py-2 flex items-start justify-between gap-2">
           <div>
             <div class="text-xs font-bold text-slate-900">${i + 1}. ${escapeHtml(p.nama)}</div>
-            <div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(p.note || "Waiting dokumen pendaftaran BOD")}</div>
+            <div class="text-[11px] text-teal-800 mt-0.5">${escapeHtml(p.note || "Waiting dokumen pendaftaran BOD")}</div>
           </div>
-          <span class="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded whitespace-nowrap">${escapeHtml(p.dept)}</span>
+          <span class="text-[11px] font-bold text-teal-900 bg-teal-100 px-2 py-0.5 rounded whitespace-nowrap">${escapeHtml(p.dept)}</span>
         </div>
       `).join("") : '<div class="text-xs text-slate-400 italic">Tidak ada peserta waiting berkas</div>';
 
@@ -1584,7 +1595,7 @@
 
       document.getElementById("mppTableBody").innerHTML = comp.map((r, idx) => {
         const bg = idx % 2 === 1 ? "bg-slate-50" : "bg-white";
-        const sc = (v, isTot) => v > 0 ? "text-green-700" : (v === 0 ? "text-slate-400" : (!isTot ? "text-red-600" : (v <= -12 ? "text-red-700" : (v <= -6 ? "text-amber-700" : "text-blue-700"))));
+        const sc = (v, isTot) => v > 0 ? "text-green-700" : (v === 0 ? "text-slate-400" : (!isTot ? "text-red-600" : (v <= -12 ? "text-red-700" : (v <= -6 ? "text-teal-700" : "text-blue-700"))));
         const nsStr = (r.na === 0 && r.np === 0) ? "—" : `${fmtNum(r.na)} / ${fmtNum(r.np)}`;
         const nsSel = (r.na === 0 && r.np === 0) ? "—" : fmtSigned(r.ns);
         return `
@@ -1690,11 +1701,11 @@
 
       const pct = n => aglData.length ? Math.round((n / aglData.length) * 100) : 0;
       const kpiCards = [
-        { title: "Waiting Berkas Presentasi kepada PJO", sub: `Tahap PJO (${pct(pjoW.length)}%)`, val: pjoW.length, border: "border-l-amber-600", bg: "bg-amber-50", text: "text-amber-700" },
+        { title: "Waiting Berkas Presentasi kepada PJO", sub: `Tahap PJO (${pct(pjoW.length)}%)`, val: pjoW.length, border: "border-l-amber-600", bg: "bg-amber-50", text: "text-teal-700" },
         { title: "Dijadwalkan Presentasi kepada PJO", sub: `Menunggu jadwal PJO (${pct(pjoJ.length)}%)`, val: pjoJ.length, border: "border-l-blue-600", bg: "bg-blue-50", text: "text-blue-700" },
         { title: "Dijadwalkan Presentasi BOD", sub: `Menunggu jadwal (${pct(listJ.length)}%)`, val: listJ.length, border: "border-l-blue-600", bg: "bg-blue-50", text: "text-blue-700" },
         { title: "Presentasi BOD Selesai", sub: `Pengajuan SK GL (${pct(listS.length)}%)`, val: listS.length, border: "border-l-green-600", bg: "bg-green-50", text: "text-green-700" },
-        { title: "Waiting Berkas Presentasi BOD", sub: `Pendaftaran BOD (${pct(listW.length)}%)`, val: listW.length, border: "border-l-amber-600", bg: "bg-amber-50", text: "text-amber-700" },
+        { title: "Waiting Berkas Presentasi BOD", sub: `Pendaftaran BOD (${pct(listW.length)}%)`, val: listW.length, border: "border-l-amber-600", bg: "bg-amber-50", text: "text-teal-700" },
         { title: "Presentasi BOD Ulang", sub: `Menunggu jadwal (${pct(listU.length)}%)`, val: listU.length, border: "border-l-red-600", bg: "bg-red-50", text: "text-red-700" }
       ].filter(c => c.val > 0);
       const kpiGrid = document.getElementById("aglKpiGrid");
@@ -1761,7 +1772,7 @@
 
       const pjoSelesaiCnt = pjoDoneList.length;
       const pjoItems = [
-        { label: `Waiting Berkas Presentasi PJO (${pjoW.length})`, val: pjoW.length, color: "#d97706" },
+        { label: `Waiting Berkas Presentasi PJO (${pjoW.length})`, val: pjoW.length, color: "#0d9488" },
         { label: `Dijadwalkan Presentasi PJO (${pjoJ.length})`, val: pjoJ.length, color: "#2563eb" },
         { label: `Presentasi PJO Selesai (${pjoSelesaiCnt})`, val: pjoSelesaiCnt, color: "#16a34a" }
       ].filter(x => x.val > 0);
@@ -1773,13 +1784,13 @@
           labels: pjoItems.map(x => x.label),
           datasets: [{ data: pjoItems.map(x => x.val), backgroundColor: pjoItems.map(x => x.color), borderColor: "#fff", borderWidth: 3 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } } } } }
+        options: { responsive: true, maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "right", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, padding: 10, font: { size: 11, weight: "600" } } } } }
       });
 
       const bodItems = [
         { label: `Dijadwalkan Presentasi BOD (${listJ.length})`, val: listJ.length, color: "#2563eb" },
         { label: `Presentasi BOD Selesai (${listS.length})`, val: listS.length, color: "#16a34a" },
-        { label: `Waiting Berkas Presentasi BOD (${listW.length})`, val: listW.length, color: "#d97706" },
+        { label: `Waiting Berkas Presentasi BOD (${listW.length})`, val: listW.length, color: "#0d9488" },
         { label: `Presentasi BOD Ulang (${listU.length})`, val: listU.length, color: "#dc2626" }
       ].filter(x => x.val > 0);
       const bodHasData = bodItems.length > 0;
@@ -1791,7 +1802,7 @@
           labels: bodHasData ? bodItems.map(x => x.label) : ["Belum Masuk BOD (0)"],
           datasets: [{ data: bodHasData ? bodItems.map(x => x.val) : [1], backgroundColor: bodHasData ? bodItems.map(x => x.color) : ["#e2e8f0"], borderColor: "#fff", borderWidth: 3 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } } } } }
+        options: { responsive: true, maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "right", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, padding: 10, font: { size: 11, weight: "600" } } } } }
       });
 
 
@@ -2099,7 +2110,18 @@
     });
 
     document.getElementById("navPldp").addEventListener("click", () => switchMainTab("pldp"));
-    document.getElementById("navAgl").addEventListener("click", () => switchMainTab("agl"));
+    document.getElementById("navAgl").addEventListener("click", () => {
+      switchMainTab("agl");
+      const list = document.getElementById("sidebarAglTermins");
+      if (list) list.classList.toggle("hidden");
+    });
+    document.getElementById("sidebarAglTermins").addEventListener("click", e => {
+      const btn = e.target.closest("[data-side-agl]");
+      if (!btn) return;
+      dbStore.agl.active = btn.dataset.sideAgl;
+      syncActiveRefs();
+      switchMainTab("agl");
+    });
     document.getElementById("navMpp2026").addEventListener("click", () => switchMainTab("mpp2026"));
     document.getElementById("navMpp2027").addEventListener("click", () => switchMainTab("mpp2027"));
 
