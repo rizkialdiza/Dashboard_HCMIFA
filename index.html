@@ -396,6 +396,23 @@
                   </div>
                 </div>
 
+                <div id="pldpPjoSection" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                  <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-violet-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Waiting Berkas PJO</span>
+                      <span id="pldpCntPjoW" class="text-[11px] font-bold bg-violet-900/60 px-2 py-0.5 rounded-full">0 Peserta</span>
+                    </div>
+                    <div id="pldpListPjoW" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-cyan-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Dijadwalkan PJO</span>
+                      <span id="pldpCntPjoJ" class="text-[11px] font-bold bg-cyan-900/60 px-2 py-0.5 rounded-full">0 Peserta</span>
+                    </div>
+                    <div id="pldpListPjoJ" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                  </div>
+                </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                   <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
                     <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
@@ -663,6 +680,23 @@
                     <div class="relative h-48">
                       <canvas id="aglDeptChart"></canvas>
                     </div>
+                  </div>
+                </div>
+
+                <div id="aglPjoSection" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                  <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-violet-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Waiting Berkas PJO</span>
+                      <span id="aglCntPjoW" class="text-[11px] font-bold bg-violet-900/60 px-2 py-0.5 rounded-full">0 Peserta</span>
+                    </div>
+                    <div id="aglListPjoW" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-cyan-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Dijadwalkan PJO</span>
+                      <span id="aglCntPjoJ" class="text-[11px] font-bold bg-cyan-900/60 px-2 py-0.5 rounded-full">0 Peserta</span>
+                    </div>
+                    <div id="aglListPjoJ" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                   </div>
                 </div>
 
@@ -1240,8 +1274,26 @@
     // =========================================================================
     const deptBarLabelPlugin = {
       id: "deptBarLabels",
+      beforeDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.y) return;
+        ctx.save();
+        const len = (chart.data.labels || []).length;
+        const barH = len <= 2 ? 26 : 22;
+        for (let idx = 0; idx < len; idx++) {
+          const yPos = scales.y.getPixelForValue(idx);
+          const xStart = chartArea.left;
+          const fullW = chartArea.right - chartArea.left;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(xStart, yPos - barH / 2, fullW, barH, 8);
+          else ctx.rect(xStart, yPos - barH / 2, fullW, barH);
+          ctx.fillStyle = "#f1f5f9";
+          ctx.fill();
+        }
+        ctx.restore();
+      },
       afterDatasetsDraw(chart) {
-        const { ctx } = chart;
+        const { ctx, chartArea } = chart;
         ctx.save();
         const metas = chart.data.datasets.map((_, i) => chart.getDatasetMeta(i));
         const len = (chart.data.labels || []).length;
@@ -1263,18 +1315,19 @@
                 ctx.font = "bold 10px Inter, sans-serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
-                ctx.fillText(String(val), (bar.x + bar.base) / 2, bar.y);
+                ctx.fillText(String(val), (bar.x + bar.base) / 2, bar.y + 0.5);
               }
             }
           });
           if (total > 0 && maxX !== null && barY !== null) {
-            const labelTxt = `${total}`;
+            const labelTxt = `${total} Org`;
             ctx.font = "bold 10px Inter, sans-serif";
             const tw = ctx.measureText(labelTxt).width;
-            const pw = Math.max(20, tw + 10), ph = 16;
-            const px = maxX + 6, py = barY - ph / 2;
+            const pw = tw + 12, ph = 18;
+            const px = Math.min(maxX + 8, (chartArea ? chartArea.right - pw - 2 : maxX + 8));
+            const py = barY - ph / 2;
             ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 8);
+            if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 9);
             else ctx.rect(px, py, pw, ph);
             ctx.fillStyle = "#0f172a";
             ctx.fill();
@@ -1291,7 +1344,8 @@
     function buildDeptChartConfig(dLabels, dm) {
       const totals = dLabels.map(d => (dm[d].DIJADWALKAN + dm[d].SELESAI + dm[d]["WAITING BERKAS"] + dm[d]["BOD ULANG"]));
       const maxTot = Math.max(...totals, 2);
-      const commonDs = { maxBarThickness: 28, borderRadius: 6, borderSkipped: false, borderColor: "#ffffff", borderWidth: 2 };
+      const barH = dLabels.length <= 2 ? 26 : 22;
+      const commonDs = { barThickness: barH, borderRadius: 6, borderSkipped: false, borderColor: "#ffffff", borderWidth: 1.5 };
       return {
         type: "bar",
         plugins: [deptBarLabelPlugin],
@@ -1308,16 +1362,23 @@
           indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 24 } },
+          layout: { padding: { right: 10, top: 4, bottom: 2 } },
           scales: {
-            x: { stacked: true, beginAtZero: true, suggestedMax: maxTot + Math.max(1, Math.ceil(maxTot * 0.25)), ticks: { stepSize: 1, font: { size: 10 }, color: "#64748b" }, grid: { color: "#e2e8f0", borderDash: [3, 3] } },
-            y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: "bold" }, color: "#1e293b" } }
+            x: { stacked: true, beginAtZero: true, suggestedMax: maxTot + Math.max(1, Math.ceil(maxTot * 0.35)), ticks: { stepSize: 1, font: { size: 10 }, color: "#64748b" }, grid: { display: false }, border: { display: false } },
+            y: { stacked: true, grid: { display: false }, border: { display: false }, ticks: { font: { size: 11, weight: "bold" }, color: "#0f172a", padding: 6 } }
           },
           plugins: {
             legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, padding: 12, font: { size: 10, weight: "600" } } }
           }
         }
       };
+    }
+
+    function normPjo(val) {
+      const s = (val || "").toUpperCase().trim();
+      if (s.includes("WAITING") || s.includes("BERKAS") || s === "BELUM") return "WAITING BERKAS";
+      if (s.includes("JADWAL")) return "DIJADWALKAN";
+      return "SELESAI";
     }
 
     function normDeptChart(dept) {
@@ -1345,10 +1406,14 @@
       const pjoPct = Math.round((pjoDone / total) * 100);
       document.getElementById("pldpPjoBadge").textContent = `Presentasi PJO : ${pjoDone}/${pldpData.length} Selesai (${pjoPct}%)`;
 
-      const listJ = pldpData.filter(p => normBod(p.bod) === "DIJADWALKAN");
-      const listS = pldpData.filter(p => normBod(p.bod) === "SELESAI");
-      const listW = pldpData.filter(p => normBod(p.bod) === "WAITING BERKAS");
-      const listU = pldpData.filter(p => normBod(p.bod) === "BOD ULANG");
+      const pjoW = pldpData.filter(p => normPjo(p.pjo) === "WAITING BERKAS");
+      const pjoJ = pldpData.filter(p => normPjo(p.pjo) === "DIJADWALKAN");
+      const pjoDoneList = pldpData.filter(p => normPjo(p.pjo) === "SELESAI");
+
+      const listJ = pjoDoneList.filter(p => normBod(p.bod) === "DIJADWALKAN");
+      const listS = pjoDoneList.filter(p => normBod(p.bod) === "SELESAI");
+      const listW = pjoDoneList.filter(p => normBod(p.bod) === "WAITING BERKAS");
+      const listU = pjoDoneList.filter(p => normBod(p.bod) === "BOD ULANG");
 
       const bodPct = Math.round((listS.length / total) * 100);
       document.getElementById("pldpBodBadge").textContent = `Presentasi BOD : ${listS.length}/${pldpData.length} Selesai (${bodPct}%)`;
@@ -1385,6 +1450,16 @@
           </div>`;
         }).join("") : '<div class="py-2.5 text-xs text-slate-400 italic">Tidak ada peserta</div>';
       };
+      const pjoSec = document.getElementById("pldpPjoSection");
+      if (pjoW.length || pjoJ.length) {
+        pjoSec.classList.remove("hidden");
+        document.getElementById("pldpCntPjoW").textContent = `${pjoW.length} Peserta`;
+        document.getElementById("pldpCntPjoJ").textContent = `${pjoJ.length} Peserta`;
+        fillRows("pldpListPjoW", pjoW);
+        fillRows("pldpListPjoJ", pjoJ);
+      } else {
+        pjoSec.classList.add("hidden");
+      }
       fillRows("pldpListJ", listJ);
       fillRows("pldpListS", listS);
       fillRows("pldpListU", listU);
@@ -1615,10 +1690,14 @@
       const pjoPct = Math.round((pjoDone / total) * 100);
       document.getElementById("aglPjoBadge").textContent = `Presentasi PJO : ${pjoDone}/${aglData.length} Selesai (${pjoPct}%)`;
 
-      const listJ = aglData.filter(p => normBod(p.bod) === "DIJADWALKAN");
-      const listS = aglData.filter(p => normBod(p.bod) === "SELESAI");
-      const listW = aglData.filter(p => normBod(p.bod) === "WAITING BERKAS");
-      const listU = aglData.filter(p => normBod(p.bod) === "BOD ULANG");
+      const pjoW = aglData.filter(p => normPjo(p.pjo) === "WAITING BERKAS");
+      const pjoJ = aglData.filter(p => normPjo(p.pjo) === "DIJADWALKAN");
+      const pjoDoneList = aglData.filter(p => normPjo(p.pjo) === "SELESAI");
+
+      const listJ = pjoDoneList.filter(p => normBod(p.bod) === "DIJADWALKAN");
+      const listS = pjoDoneList.filter(p => normBod(p.bod) === "SELESAI");
+      const listW = pjoDoneList.filter(p => normBod(p.bod) === "WAITING BERKAS");
+      const listU = pjoDoneList.filter(p => normBod(p.bod) === "BOD ULANG");
 
       const bodPct = Math.round((listS.length / total) * 100);
       document.getElementById("aglBodBadge").textContent = `Presentasi BOD : ${listS.length}/${aglData.length} Selesai (${bodPct}%)`;
@@ -1655,6 +1734,16 @@
           </div>`;
         }).join("") : '<div class="py-2.5 text-xs text-slate-400 italic">Tidak ada peserta</div>';
       };
+      const aglPjoSec = document.getElementById("aglPjoSection");
+      if (pjoW.length || pjoJ.length) {
+        aglPjoSec.classList.remove("hidden");
+        document.getElementById("aglCntPjoW").textContent = `${pjoW.length} Peserta`;
+        document.getElementById("aglCntPjoJ").textContent = `${pjoJ.length} Peserta`;
+        fillAglRows("aglListPjoW", pjoW);
+        fillAglRows("aglListPjoJ", pjoJ);
+      } else {
+        aglPjoSec.classList.add("hidden");
+      }
       fillAglRows("aglListJ", listJ);
       fillAglRows("aglListS", listS);
       fillAglRows("aglListU", listU);
@@ -1710,8 +1799,9 @@
           <td class="py-1.5 px-3"><input type="text" data-field="dept" value="${escapeHtml(p.dept)}" class="w-28 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
           <td class="py-1.5 px-3">
             <select data-field="pjo" class="border border-slate-200 rounded px-2 py-1 text-xs">
-              <option value="SELESAI" ${p.pjo === "SELESAI" ? "selected" : ""}>SELESAI</option>
-              <option value="BELUM" ${p.pjo !== "SELESAI" ? "selected" : ""}>BELUM</option>
+              <option value="WAITING BERKAS" ${normPjo(p.pjo) === "WAITING BERKAS" ? "selected" : ""}>WAITING BERKAS</option>
+              <option value="DIJADWALKAN" ${normPjo(p.pjo) === "DIJADWALKAN" ? "selected" : ""}>DIJADWALKAN</option>
+              <option value="SELESAI" ${normPjo(p.pjo) === "SELESAI" ? "selected" : ""}>SELESAI</option>
             </select>
           </td>
           <td class="py-1.5 px-3">
@@ -2284,8 +2374,8 @@
             const nama = String(row[cNama >= 0 ? cNama : 1] || row[0] || "").trim();
             if (!nama || /^(no|total|jumlah)$/i.test(nama)) continue;
             const dept = String(cDept >= 0 ? row[cDept] : (row[2] || "")).trim().toUpperCase() || "PRODUCTION";
-            const pjoRaw = String(cPjo >= 0 ? row[cPjo] : "SELESAI").trim().toUpperCase();
-            const pjo = pjoRaw.includes("BELUM") ? "BELUM" : "SELESAI";
+            const pjoRaw = String(cPjo >= 0 ? row[cPjo] : "SELESAI").trim();
+            const pjo = normPjo(pjoRaw);
             const bodRaw = String(cBod >= 0 ? row[cBod] : "DIJADWALKAN").trim();
             const bod = normBod(bodRaw);
             const note = String(cNote >= 0 ? row[cNote] : "").trim();
