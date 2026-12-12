@@ -74,6 +74,28 @@
     <span id="toastText">Siap!</span>
   </div>
 
+  <!-- Custom Modal for Tambah / Ubah Nama / Hapus Tab (works in all iframes & browsers) -->
+  <div id="batchActionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
+      <div id="batchModalHeader" class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="batchModalTitle" class="text-sm font-extrabold">Kelola Tab Database</h3>
+        <button id="batchModalCloseBtn" type="button" class="text-slate-300 hover:text-white text-lg leading-none px-1">&times;</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div id="batchModalCaution" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 leading-relaxed"></div>
+        <div id="batchModalInputWrap">
+          <label id="batchModalLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Tab</label>
+          <input id="batchModalInput" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div id="batchModalErr" class="hidden text-xs font-semibold text-red-600 mt-1.5"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button id="batchModalCancelBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border border-slate-300 text-slate-700 hover:bg-slate-100">Batal</button>
+        <button id="batchModalConfirmBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white">Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- VIEW 1: LOGIN SCREEN (Modern Biru Donker, Anak Muda & Mobile-Ready)    -->
   <!-- ===================================================================== -->
@@ -540,17 +562,29 @@
       <!-- TAB: ACTING GROUP LEADER                                          -->
       <!-- ================================================================= -->
       <section id="viewAgl" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-          <div class="flex flex-wrap items-end gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+          <div id="aglEditControls" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Termin Acting GL</label>
-              <select id="aglDashBatchSelect" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
+              <select id="aglDashBatchSelect" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
             </div>
-            <div class="text-xs text-slate-500 pb-1.5">Kelola data di menu <strong>Database Presentasi → Acting GL</strong> (Inject Excel atau isi manual).</div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Judul</label>
+              <input id="aglTitleIn" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — ACTING GL" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-800" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Sub Judul</label>
+              <input id="aglSubIn" type="text" value="PT Antareja Mahada Makmur • Site MIFA Bersaudara" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800" />
+            </div>
           </div>
-          <button id="downloadAglBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
-            Download PNG (HD)
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnUpdateAglDate" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+              Data Update
+            </button>
+            <button id="downloadAglBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-bold shadow-sm transition">
+              Download PNG (HD)
+            </button>
+          </div>
         </div>
 
         <div id="aglEmptyState" class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm max-w-2xl mx-auto">
@@ -566,40 +600,103 @@
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 poster-shadow">
               <div class="bg-gradient-to-r from-blue-950 to-blue-900 text-white px-4 sm:px-6 py-4 border-b-4 border-red-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                  <h1 id="aglTitleOut" class="text-base sm:text-xl font-extrabold tracking-wide">MONITORING PRESENTASI ACTING GROUP LEADER</h1>
-                  <p class="text-xs text-slate-300 mt-0.5">PT Antareja Mahada Makmur • Site MIFA Bersaudara</p>
+                  <h1 id="aglTitleOut" class="text-base sm:text-xl font-extrabold tracking-wide">MONITORING PRESENTASI PJO &amp; BOD — ACTING GL</h1>
+                  <p id="aglSubOut" class="text-xs text-slate-300 mt-0.5">PT Antareja Mahada Makmur • Site MIFA Bersaudara</p>
                 </div>
-                <div class="rounded-full bg-blue-800/80 border border-blue-400 px-3.5 py-1 text-xs font-bold text-blue-100 whitespace-nowrap">
-                  <span id="aglTotalBadge">Total: 0 Peserta</span>
+                <div class="flex flex-col items-start sm:items-end gap-1.5">
+                  <div class="rounded-full bg-green-900/70 border border-green-400 px-3.5 py-1 text-xs font-bold text-green-100 whitespace-nowrap">
+                    <span id="aglPjoBadge">Presentasi PJO : 0/0 Selesai (0%)</span>
+                  </div>
+                  <div class="rounded-full bg-blue-800/80 border border-blue-400 px-3.5 py-1 text-xs font-bold text-blue-100 whitespace-nowrap">
+                    <span id="aglBodBadge">Presentasi BOD : 0/0 Selesai (0%)</span>
+                  </div>
                 </div>
               </div>
+
               <div class="p-3 sm:p-5 space-y-4">
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
-                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Dijadwalkan</div></div>
-                    <div id="aglValJ" class="text-2xl font-extrabold text-blue-700">0</div>
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dijadwalkan BOD</div>
+                      <div id="aglSubJ" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (0%)</div>
+                    </div>
+                    <div id="aglValJ" class="text-3xl font-extrabold text-blue-700">0</div>
                   </div>
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-green-600 bg-green-50 px-4 py-3 flex items-center justify-between">
-                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Selesai</div></div>
-                    <div id="aglValS" class="text-2xl font-extrabold text-green-700">0</div>
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Selesai</div>
+                      <div id="aglSubS" class="text-xs text-slate-500 mt-0.5">Pengajuan SK GL (0%)</div>
+                    </div>
+                    <div id="aglValS" class="text-3xl font-extrabold text-green-700">0</div>
                   </div>
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
-                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Waiting Berkas</div></div>
-                    <div id="aglValW" class="text-2xl font-extrabold text-amber-700">0</div>
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas</div>
+                      <div id="aglSubW" class="text-xs text-slate-500 mt-0.5">Pendaftaran BOD (0%)</div>
+                    </div>
+                    <div id="aglValW" class="text-3xl font-extrabold text-amber-700">0</div>
                   </div>
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
-                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Ulang</div></div>
-                    <div id="aglValU" class="text-2xl font-extrabold text-red-700">0</div>
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Ulang</div>
+                      <div id="aglSubU" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (0%)</div>
+                    </div>
+                    <div id="aglValU" class="text-3xl font-extrabold text-red-700">0</div>
                   </div>
                 </div>
-                <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
-                  <div class="bg-slate-800 text-white px-3.5 py-2 flex items-center justify-between">
-                    <span class="text-xs font-bold">Daftar Peserta Acting Group Leader</span>
-                    <span id="aglListCnt" class="text-[11px] font-bold bg-slate-700 px-2 py-0.5 rounded-full">0 Peserta</span>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                  <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Proporsi Status BOD</h3>
+                    <div class="relative h-48">
+                      <canvas id="aglDonutChart"></canvas>
+                    </div>
                   </div>
-                  <div id="aglListBody" class="divide-y divide-dashed divide-slate-200 px-3.5 py-1"></div>
+                  <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Status Peserta per Departemen</h3>
+                    <div class="relative h-48">
+                      <canvas id="aglDeptChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                  <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Menunggu Jadwal BOD</span>
+                      <span id="aglCntJ" class="text-[11px] font-bold bg-blue-800/70 px-2 py-0.5 rounded-full">0 Peserta</span>
+                    </div>
+                    <div id="aglListJ" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                  </div>
+
+                  <div class="space-y-3.5">
+                    <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                      <div class="bg-green-700 text-white px-3.5 py-2 flex items-center justify-between">
+                        <span class="text-xs font-bold">BOD Selesai — Pengajuan SK GL</span>
+                        <span id="aglCntS" class="text-[11px] font-bold bg-green-800/70 px-2 py-0.5 rounded-full">0 Peserta</span>
+                      </div>
+                      <div id="aglListS" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                      <div class="bg-red-700 text-white px-3.5 py-2 flex items-center justify-between">
+                        <span class="text-xs font-bold">BOD Ulang — Menunggu Jadwal</span>
+                        <span id="aglCntU" class="text-[11px] font-bold bg-red-800/70 px-2 py-0.5 rounded-full">0 Peserta</span>
+                      </div>
+                      <div id="aglListU" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-2 rounded-xl border border-slate-200 overflow-hidden bg-white">
+                    <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
+                      <span class="text-xs font-bold">Waiting Berkas / Pendaftaran BOD</span>
+                      <span id="aglCntW" class="text-[11px] font-bold bg-amber-800/70 px-2 py-0.5 rounded-full">0 Peserta</span>
+                    </div>
+                    <div id="aglListW" class="p-3 grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+                  </div>
                 </div>
               </div>
+
               <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-slate-500 font-medium">
                 <span>Sumber: Recruitment &amp; People Development HC AMM Jobsite MIFA</span>
                 <span id="aglDateOut">Update: 12 Desember 2026</span>
@@ -609,7 +706,6 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
       <!-- TAB: MPP 2027 (Siap untuk data Excel Anda)                        -->
       <!-- ================================================================= -->
       <section id="viewMpp2027" class="hidden">
@@ -642,9 +738,14 @@
                 +
               </button>
             </div>
-            <button id="resetAllDataBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-600 hover:bg-slate-50">
-              Reset Data Awal
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button id="renameBatchBtn" type="button" title="Ubah nama tab aktif" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+                ✎ Ubah Nama
+              </button>
+              <button id="deleteBatchBtn" type="button" title="Hapus tab & seluruh datanya" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-red-200 text-red-700 bg-red-50 hover:bg-red-100 transition">
+                Hapus Tab
+              </button>
+            </div>
           </div>
 
           <!-- Hidden Excel file inputs -->
@@ -844,6 +945,8 @@
 
     let pldpDonutInst = null;
     let pldpDeptInst = null;
+    let aglDonutInst = null;
+    let aglDeptInst = null;
     let mppCatInst = null;
     let mppDeptInst = null;
 
@@ -927,6 +1030,8 @@
       const mppEdit = document.getElementById("mppEditControls");
       const btnUpPldp = document.getElementById("btnUpdatePldpDate");
       const btnUpMpp = document.getElementById("btnUpdateMppDate");
+      const aglEdit = document.getElementById("aglEditControls");
+      const btnUpAgl = document.getElementById("btnUpdateAglDate");
 
       if (isGuestMode) {
         dbGroup.classList.add("hidden");
@@ -935,6 +1040,8 @@
         mppEdit.classList.add("hidden");
         btnUpPldp.classList.add("hidden");
         btnUpMpp.classList.add("hidden");
+        if (aglEdit) aglEdit.classList.add("hidden");
+        if (btnUpAgl) btnUpAgl.classList.add("hidden");
       } else {
         dbGroup.classList.remove("hidden");
         railDbBtn.classList.remove("hidden");
@@ -942,6 +1049,8 @@
         mppEdit.classList.remove("hidden");
         btnUpPldp.classList.remove("hidden");
         btnUpMpp.classList.remove("hidden");
+        if (aglEdit) aglEdit.classList.remove("hidden");
+        if (btnUpAgl) btnUpAgl.classList.remove("hidden");
       }
     }
 
@@ -1048,6 +1157,7 @@
       const txt = formatTodayId();
       if (type === "pldp" || type === "all") document.getElementById("pldpDateOut").textContent = txt;
       if (type === "mpp" || type === "all") document.getElementById("mppDateOut").textContent = txt;
+      if (type === "agl" || type === "all") { const el = document.getElementById("aglDateOut"); if (el) el.textContent = txt; }
       if (showMsg) showToast(`Tanggal diperbarui: ${txt}`);
     }
 
@@ -1415,7 +1525,7 @@
     }
 
     // =========================================================================
-    // RENDER ACTING GL DASHBOARD
+    // RENDER ACTING GL DASHBOARD (Identik dengan Dashboard PLDP)
     // =========================================================================
     function renderAgl() {
       const emptyEl = document.getElementById("aglEmptyState");
@@ -1428,41 +1538,102 @@
       emptyEl.classList.add("hidden");
       wrapEl.classList.remove("hidden");
 
+      const total = aglData.length || 1;
+      const pjoDone = aglData.filter(p => (p.pjo || "").toUpperCase().includes("SELESAI")).length;
+      const pjoPct = Math.round((pjoDone / total) * 100);
+      document.getElementById("aglPjoBadge").textContent = `Presentasi PJO : ${pjoDone}/${aglData.length} Selesai (${pjoPct}%)`;
+
       const listJ = aglData.filter(p => normBod(p.bod) === "DIJADWALKAN");
       const listS = aglData.filter(p => normBod(p.bod) === "SELESAI");
       const listW = aglData.filter(p => normBod(p.bod) === "WAITING BERKAS");
       const listU = aglData.filter(p => normBod(p.bod) === "BOD ULANG");
 
-      document.getElementById("aglTitleOut").textContent = `MONITORING PRESENTASI ACTING GROUP LEADER (${dbStore.agl.active.toUpperCase()})`;
-      document.getElementById("aglTotalBadge").textContent = `Total: ${aglData.length} Peserta`;
-      document.getElementById("aglValJ").textContent = listJ.length;
-      document.getElementById("aglValS").textContent = listS.length;
-      document.getElementById("aglValW").textContent = listW.length;
-      document.getElementById("aglValU").textContent = listU.length;
-      document.getElementById("aglListCnt").textContent = `${aglData.length} Peserta`;
+      const bodPct = Math.round((listS.length / total) * 100);
+      document.getElementById("aglBodBadge").textContent = `Presentasi BOD : ${listS.length}/${aglData.length} Selesai (${bodPct}%)`;
 
-      const badgeMap = {
-        "SELESAI": "bg-green-100 text-green-800 border-green-200",
-        "DIJADWALKAN": "bg-blue-100 text-blue-800 border-blue-200",
-        "WAITING BERKAS": "bg-amber-100 text-amber-800 border-amber-200",
-        "BOD ULANG": "bg-red-100 text-red-800 border-red-200"
-      };
-      document.getElementById("aglListBody").innerHTML = aglData.map((p, i) => {
-        const st = normBod(p.bod);
-        const bc = badgeMap[st] || "bg-slate-100 text-slate-700 border-slate-200";
-        const noteText = (p.note || "").trim();
-        return `
-          <div class="py-2 flex items-start justify-between gap-2 text-xs">
+      const pct = n => aglData.length ? Math.round((n / aglData.length) * 100) : 0;
+      document.getElementById("aglValJ").textContent = listJ.length;
+      document.getElementById("aglSubJ").textContent = `Menunggu jadwal (${pct(listJ.length)}%)`;
+      document.getElementById("aglValS").textContent = listS.length;
+      document.getElementById("aglSubS").textContent = `Pengajuan SK GL (${pct(listS.length)}%)`;
+      document.getElementById("aglValW").textContent = listW.length;
+      document.getElementById("aglSubW").textContent = `Pendaftaran BOD (${pct(listW.length)}%)`;
+      document.getElementById("aglValU").textContent = listU.length;
+      document.getElementById("aglSubU").textContent = `Menunggu jadwal (${pct(listU.length)}%)`;
+
+      document.getElementById("aglCntJ").textContent = `${listJ.length} Peserta`;
+      document.getElementById("aglCntS").textContent = `${listS.length} Peserta`;
+      document.getElementById("aglCntW").textContent = `${listW.length} Peserta`;
+      document.getElementById("aglCntU").textContent = `${listU.length} Peserta`;
+
+      const fillAglRows = (id, arr) => {
+        const el = document.getElementById(id);
+        el.innerHTML = arr.length ? arr.map((p, i) => {
+          const noteText = (p.note || "").trim();
+          const noteHtml = noteText
+            ? `<div class="text-[11px] text-slate-500 mt-0.5 pl-3.5 leading-snug">${escapeHtml(noteText)}</div>`
+            : "";
+          return `
+          <div class="py-1.5 flex items-start justify-between gap-2 text-xs">
             <div class="min-w-0">
-              <div class="font-semibold text-slate-900">${i + 1}. ${escapeHtml(p.nama)}</div>
-              ${noteText ? `<div class="text-[11px] text-slate-500 mt-0.5 pl-3.5">${escapeHtml(noteText)}</div>` : ""}
+              <div class="font-semibold text-slate-900 leading-snug">${i + 1}. ${escapeHtml(p.nama)}</div>
+              ${noteHtml}
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${bc}">${escapeHtml(st)}</span>
-              <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md whitespace-nowrap">${escapeHtml(p.dept)}</span>
-            </div>
+            <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 mt-0.5">${escapeHtml(p.dept)}</span>
           </div>`;
-      }).join("");
+        }).join("") : '<div class="py-2.5 text-xs text-slate-400 italic">Tidak ada peserta</div>';
+      };
+      fillAglRows("aglListJ", listJ);
+      fillAglRows("aglListS", listS);
+      fillAglRows("aglListU", listU);
+
+      document.getElementById("aglListW").innerHTML = listW.length ? listW.map((p, i) => `
+        <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-slate-900">${i + 1}. ${escapeHtml(p.nama)}</div>
+            <div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(p.note || "Waiting dokumen pendaftaran BOD")}</div>
+          </div>
+          <span class="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded whitespace-nowrap">${escapeHtml(p.dept)}</span>
+        </div>
+      `).join("") : '<div class="text-xs text-slate-400 italic">Tidak ada peserta waiting berkas</div>';
+
+      const ctxD = document.getElementById("aglDonutChart").getContext("2d");
+      if (aglDonutInst) aglDonutInst.destroy();
+      aglDonutInst = new Chart(ctxD, {
+        type: "doughnut",
+        data: {
+          labels: [`Menunggu Jadwal (${listJ.length})`, `BOD Selesai (${listS.length})`, `Waiting Berkas (${listW.length})`, `BOD Ulang (${listU.length})`],
+          datasets: [{ data: [listJ.length, listS.length, listW.length, listU.length], backgroundColor: ["#2563eb", "#16a34a", "#d97706", "#dc2626"], borderColor: "#fff", borderWidth: 3 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } } } } }
+      });
+
+      const dm = {};
+      aglData.forEach(p => {
+        const d = normDeptChart(p.dept);
+        if (!dm[d]) dm[d] = { DIJADWALKAN: 0, SELESAI: 0, "WAITING BERKAS": 0, "BOD ULANG": 0 };
+        dm[d][normBod(p.bod)] += 1;
+      });
+      const dLabels = Object.keys(dm).sort((a, b) => Object.values(dm[b]).reduce((x, y) => x + y, 0) - Object.values(dm[a]).reduce((x, y) => x + y, 0));
+      const ctxB = document.getElementById("aglDeptChart").getContext("2d");
+      if (aglDeptInst) aglDeptInst.destroy();
+      aglDeptInst = new Chart(ctxB, {
+        type: "bar",
+        data: {
+          labels: dLabels,
+          datasets: [
+            { label: "Menunggu Jadwal", data: dLabels.map(d => dm[d].DIJADWALKAN), backgroundColor: "#2563eb" },
+            { label: "BOD Selesai", data: dLabels.map(d => dm[d].SELESAI), backgroundColor: "#16a34a" },
+            { label: "Waiting Berkas", data: dLabels.map(d => dm[d]["WAITING BERKAS"]), backgroundColor: "#d97706" },
+            { label: "BOD Ulang", data: dLabels.map(d => dm[d]["BOD ULANG"]), backgroundColor: "#dc2626" }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: "bold" } } }, y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1, font: { size: 10 } } } },
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10, weight: "600" } } } }
+        }
+      });
     }
 
     // =========================================================================
@@ -1547,6 +1718,9 @@
         if (elId === "posterPldp") {
           if (pldpDonutInst) { pldpDonutInst.resize(); pldpDonutInst.update("none"); }
           if (pldpDeptInst) { pldpDeptInst.resize(); pldpDeptInst.update("none"); }
+        } else if (elId === "posterAgl") {
+          if (aglDonutInst) { aglDonutInst.resize(); aglDonutInst.update("none"); }
+          if (aglDeptInst) { aglDeptInst.resize(); aglDeptInst.update("none"); }
         } else {
           if (mppCatInst) { mppCatInst.resize(); mppCatInst.update("none"); }
           if (mppDeptInst) { mppDeptInst.resize(); mppDeptInst.update("none"); }
@@ -1777,24 +1951,81 @@
       if (currentDbCategory === "mpp") renderMpp();
     });
 
+    let modalConfirmCb = null;
+    function openBatchModal({ title, label, defaultValue, cautionHtml, confirmText, confirmClass, showInput, onConfirm }) {
+      const modal = document.getElementById("batchActionModal");
+      document.getElementById("batchModalTitle").textContent = title;
+      document.getElementById("batchModalLabel").textContent = label || "Nama Tab";
+      const inpWrap = document.getElementById("batchModalInputWrap");
+      const inp = document.getElementById("batchModalInput");
+      const err = document.getElementById("batchModalErr");
+      const caut = document.getElementById("batchModalCaution");
+      const btn = document.getElementById("batchModalConfirmBtn");
+
+      err.classList.add("hidden");
+      if (cautionHtml) {
+        caut.innerHTML = cautionHtml;
+        caut.classList.remove("hidden");
+      } else {
+        caut.classList.add("hidden");
+      }
+      if (showInput) {
+        inpWrap.classList.remove("hidden");
+        inp.value = defaultValue || "";
+        setTimeout(() => { inp.focus(); inp.select(); }, 50);
+      } else {
+        inpWrap.classList.add("hidden");
+      }
+      btn.textContent = confirmText || "Simpan";
+      btn.className = `px-4 py-1.5 rounded-lg text-xs font-bold text-white ${confirmClass || "bg-blue-600 hover:bg-blue-700"}`;
+      modalConfirmCb = onConfirm;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeBatchModal() {
+      const modal = document.getElementById("batchActionModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modalConfirmCb = null;
+    }
+    document.getElementById("batchModalCloseBtn").addEventListener("click", closeBatchModal);
+    document.getElementById("batchModalCancelBtn").addEventListener("click", closeBatchModal);
+    document.getElementById("batchModalConfirmBtn").addEventListener("click", () => {
+      if (modalConfirmCb) modalConfirmCb();
+    });
+    document.getElementById("batchModalInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); if (modalConfirmCb) modalConfirmCb(); }
+    });
+
     document.getElementById("addBatchBtn").addEventListener("click", () => {
       const store = dbStore[currentDbCategory];
       const defName = currentDbCategory === "pldp"
         ? `Batch ${store.batches.length + 8}`
         : (currentDbCategory === "agl" ? `Termin ${store.batches.length + 1}` : String(2026 + store.batches.length));
       const label = currentDbCategory === "pldp" ? "Nama Batch PLDP baru:" : (currentDbCategory === "agl" ? "Nama Termin Acting GL baru:" : "Tahun / Periode MPP baru:");
-      const input = prompt(label, defName);
-      if (!input || !input.trim()) return;
-      const name = input.trim();
-      if (!store.batches.includes(name)) {
-        store.batches.push(name);
-        store.data[name] = [];
-      }
-      store.active = name;
-      syncActiveRefs();
-      saveLocal();
-      renderAll();
-      showToast(`${name} dibuat! Silakan Inject Excel atau isi manual.`);
+      openBatchModal({
+        title: "Tambah Database Baru",
+        label,
+        defaultValue: defName,
+        showInput: true,
+        confirmText: "Buat Database",
+        confirmClass: "bg-blue-600 hover:bg-blue-700",
+        onConfirm: () => {
+          const name = document.getElementById("batchModalInput").value.trim();
+          const err = document.getElementById("batchModalErr");
+          if (!name) { err.textContent = "Nama tidak boleh kosong."; err.classList.remove("hidden"); return; }
+          if (!store.batches.includes(name)) {
+            store.batches.push(name);
+            store.data[name] = [];
+          }
+          store.active = name;
+          syncActiveRefs();
+          saveLocal();
+          renderAll();
+          closeBatchModal();
+          showToast(`${name} dibuat! Silakan Inject Excel atau isi manual.`);
+        }
+      });
     });
 
     document.getElementById("pldpDashBatchSelect").addEventListener("change", e => {
@@ -1822,6 +2053,9 @@
 
     document.getElementById("mppTitleIn").addEventListener("input", e => { document.getElementById("mppTitleOut").textContent = e.target.value; });
     document.getElementById("mppSubIn").addEventListener("input", e => { document.getElementById("mppSubOut").textContent = e.target.value; });
+    document.getElementById("aglTitleIn").addEventListener("input", e => { document.getElementById("aglTitleOut").textContent = e.target.value; });
+    document.getElementById("aglSubIn").addEventListener("input", e => { document.getElementById("aglSubOut").textContent = e.target.value; });
+    document.getElementById("btnUpdateAglDate").addEventListener("click", () => refreshUpdateDates("agl", true));
 
     document.getElementById("btnUpdatePldpDate").addEventListener("click", () => refreshUpdateDates("pldp", true));
     document.getElementById("btnUpdateMppDate").addEventListener("click", () => refreshUpdateDates("mpp", true));
@@ -2256,16 +2490,61 @@
       }
     });
 
-    document.getElementById("resetAllDataBtn").addEventListener("click", () => {
-      dbStore = {
-        pldp: { batches: ["Batch 8"], active: "Batch 8", data: { "Batch 8": JSON.parse(JSON.stringify(DEFAULT_PLDP)) } },
-        agl:  { batches: ["Termin 1"], active: "Termin 1", data: { "Termin 1": [] } },
-        mpp:  { batches: ["2026"], active: "2026", data: { "2026": JSON.parse(JSON.stringify(DEFAULT_MPP)) } }
-      };
-      syncActiveRefs();
-      saveLocal();
-      renderAll();
-      showToast("Data dikembalikan ke kondisi awal.");
+    document.getElementById("renameBatchBtn").addEventListener("click", () => {
+      const store = dbStore[currentDbCategory];
+      const oldName = store.active;
+      openBatchModal({
+        title: "Ubah Nama Tab Database",
+        label: `Ubah nama "${oldName}" menjadi:`,
+        defaultValue: oldName,
+        showInput: true,
+        confirmText: "Simpan Nama",
+        confirmClass: "bg-slate-900 hover:bg-slate-800",
+        onConfirm: () => {
+          const newName = document.getElementById("batchModalInput").value.trim();
+          const err = document.getElementById("batchModalErr");
+          if (!newName) { err.textContent = "Nama tidak boleh kosong."; err.classList.remove("hidden"); return; }
+          if (newName === oldName) { closeBatchModal(); return; }
+          if (store.batches.includes(newName)) { err.textContent = `Nama "${newName}" sudah digunakan.`; err.classList.remove("hidden"); return; }
+          const idx = store.batches.indexOf(oldName);
+          if (idx >= 0) store.batches[idx] = newName;
+          store.data[newName] = store.data[oldName] || [];
+          delete store.data[oldName];
+          store.active = newName;
+          syncActiveRefs();
+          saveLocal();
+          renderAll();
+          closeBatchModal();
+          showToast(`Nama berhasil diubah menjadi "${newName}".`);
+        }
+      });
+    });
+
+    document.getElementById("deleteBatchBtn").addEventListener("click", () => {
+      const store = dbStore[currentDbCategory];
+      if (store.batches.length <= 1) {
+        showToast("Minimal harus ada 1 tab database aktif.");
+        return;
+      }
+      const targetName = store.active;
+      const rowCount = (store.data[targetName] || []).length;
+      openBatchModal({
+        title: "Hapus Tab & Seluruh Data",
+        cautionHtml: `<strong>PERINGATAN:</strong> Anda akan menghapus tab <strong>${escapeHtml(targetName)}</strong> beserta seluruh isi datanya (<strong>${rowCount} baris</strong>) secara permanen. Tindakan ini tidak dapat dibatalkan.`,
+        showInput: false,
+        confirmText: "Ya, Hapus Permanen",
+        confirmClass: "bg-red-600 hover:bg-red-700",
+        onConfirm: () => {
+          store.batches = store.batches.filter(b => b !== targetName);
+          delete store.data[targetName];
+          store.active = store.batches[0];
+          syncActiveRefs();
+          saveLocal();
+          renderAll();
+          closeBatchModal();
+          showToast(`"${targetName}" dan seluruh datanya telah dihapus.`);
+        }
+      });
     });
 
     window.addEventListener("DOMContentLoaded", () => {
