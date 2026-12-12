@@ -283,7 +283,11 @@
       <!-- ================================================================= -->
       <section id="viewPldp" class="space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-          <div id="pldpEditControls" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+          <div id="pldpEditControls" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Batch PLDP</label>
+              <select id="pldpDashBatchSelect" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
+            </div>
             <div>
               <label for="pldpTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul</label>
               <input id="pldpTitleIn" type="text" value="MONITORING PRESENTASI PJO &amp; BOD — PLDP" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
@@ -419,7 +423,11 @@
       <!-- ================================================================= -->
       <section id="viewMpp" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
-          <div id="mppEditControls" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
+          <div id="mppEditControls" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Tahun / Periode MPP</label>
+              <select id="mppDashBatchSelect" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
+            </div>
             <div>
               <label for="mppTitleIn" class="block text-[11px] font-bold text-slate-600 mb-0.5">Judul</label>
               <input id="mppTitleIn" type="text" value="MONITORING MANPOWER PLANNING (MPP) — SITE MIFA" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
@@ -529,15 +537,75 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- TAB: ACTING GROUP LEADER (Siap untuk data Excel Anda)             -->
+      <!-- TAB: ACTING GROUP LEADER                                          -->
       <!-- ================================================================= -->
-      <section id="viewAgl" class="hidden">
-        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm max-w-2xl mx-auto mt-6">
+      <section id="viewAgl" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div class="flex flex-wrap items-end gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Termin Acting GL</label>
+              <select id="aglDashBatchSelect" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-800 bg-white"></select>
+            </div>
+            <div class="text-xs text-slate-500 pb-1.5">Kelola data di menu <strong>Database Presentasi → Acting GL</strong> (Inject Excel atau isi manual).</div>
+          </div>
+          <button id="downloadAglBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white text-xs font-bold shadow-sm transition whitespace-nowrap">
+            Download PNG (HD)
+          </button>
+        </div>
+
+        <div id="aglEmptyState" class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm max-w-2xl mx-auto">
           <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 font-extrabold text-xl border border-blue-200 mb-4">AGL</div>
-          <h2 class="text-lg font-extrabold text-slate-900">Dashboard Acting Group Leader</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
-            Kerangka menu <strong>Acting Group Leader</strong> sudah siap di bawah kategori <em>Dashboard Presentasi Kenaikan Jabatan</em>. Silakan kirimkan file Excel data Acting Group Leader Anda nanti agar langsung dibuatkan tampilan dashboard &amp; grafiknya yang seragam.
+          <h2 class="text-base font-extrabold text-slate-900">Data Acting Group Leader Belum Diisi</h2>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            Klik <strong>Input &amp; Kelola Database → Database Presentasi → Acting GL</strong> untuk <strong>Inject Excel</strong> atau menambahkan peserta secara manual.
           </p>
+        </div>
+
+        <div id="aglPosterWrap" class="hidden overflow-x-auto pb-2">
+          <div id="posterAgl" class="w-full max-w-5xl mx-auto bg-slate-100 p-2 sm:p-4 rounded-2xl">
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 poster-shadow">
+              <div class="bg-gradient-to-r from-blue-950 to-blue-900 text-white px-4 sm:px-6 py-4 border-b-4 border-red-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <h1 id="aglTitleOut" class="text-base sm:text-xl font-extrabold tracking-wide">MONITORING PRESENTASI ACTING GROUP LEADER</h1>
+                  <p class="text-xs text-slate-300 mt-0.5">PT Antareja Mahada Makmur • Site MIFA Bersaudara</p>
+                </div>
+                <div class="rounded-full bg-blue-800/80 border border-blue-400 px-3.5 py-1 text-xs font-bold text-blue-100 whitespace-nowrap">
+                  <span id="aglTotalBadge">Total: 0 Peserta</span>
+                </div>
+              </div>
+              <div class="p-3 sm:p-5 space-y-4">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
+                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Dijadwalkan</div></div>
+                    <div id="aglValJ" class="text-2xl font-extrabold text-blue-700">0</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-green-600 bg-green-50 px-4 py-3 flex items-center justify-between">
+                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Selesai</div></div>
+                    <div id="aglValS" class="text-2xl font-extrabold text-green-700">0</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
+                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Waiting Berkas</div></div>
+                    <div id="aglValW" class="text-2xl font-extrabold text-amber-700">0</div>
+                  </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
+                    <div><div class="text-[11px] font-bold uppercase text-slate-600">Ulang</div></div>
+                    <div id="aglValU" class="text-2xl font-extrabold text-red-700">0</div>
+                  </div>
+                </div>
+                <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                  <div class="bg-slate-800 text-white px-3.5 py-2 flex items-center justify-between">
+                    <span class="text-xs font-bold">Daftar Peserta Acting Group Leader</span>
+                    <span id="aglListCnt" class="text-[11px] font-bold bg-slate-700 px-2 py-0.5 rounded-full">0 Peserta</span>
+                  </div>
+                  <div id="aglListBody" class="divide-y divide-dashed divide-slate-200 px-3.5 py-1"></div>
+                </div>
+              </div>
+              <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-slate-500 font-medium">
+                <span>Sumber: Recruitment &amp; People Development HC AMM Jobsite MIFA</span>
+                <span id="aglDateOut">Update: 12 Desember 2026</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -567,19 +635,22 @@
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-            <div class="flex flex-wrap gap-2">
-              <button id="subTabPldp" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">
-                Database PLDP
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="dbCategoryBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200">PLDP</span>
+              <div id="dbBatchTabs" class="flex flex-wrap items-center gap-1.5"></div>
+              <button id="addBatchBtn" type="button" title="Tambah Database Baru" class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+                +
               </button>
-              <button id="subTabMpp" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
-                Database MPP
-              </button>
-
             </div>
             <button id="resetAllDataBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-600 hover:bg-slate-50">
               Reset Data Awal
             </button>
           </div>
+
+          <!-- Hidden Excel file inputs -->
+          <input id="injectPldpFile" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+          <input id="injectAglFile" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+          <input id="injectMppFile" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
 
           <!-- Sub-view: Database PLDP -->
           <div id="dbPldpPanel" class="mt-4 space-y-3">
@@ -594,7 +665,10 @@
                   <option value="BOD ULANG">BOD ULANG</option>
                 </select>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="injectPldpBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+                  Inject Excel
+                </button>
                 <button id="addPldpBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
                   + Tambah Peserta
                 </button>
@@ -624,11 +698,63 @@
             </div>
           </div>
 
+          <!-- Sub-view: Database Acting GL -->
+          <div id="dbAglPanel" class="hidden mt-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="aglSearch" type="text" placeholder="Cari nama / departemen..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs w-52" />
+                <select id="aglFilterStatus" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
+                  <option value="ALL">Semua Status</option>
+                  <option value="DIJADWALKAN">DIJADWALKAN</option>
+                  <option value="SELESAI">SELESAI</option>
+                  <option value="WAITING BERKAS">WAITING BERKAS</option>
+                  <option value="BOD ULANG">ULANG</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="injectAglBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+                  Inject Excel
+                </button>
+                <button id="addAglBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+                  + Tambah Peserta
+                </button>
+                <button id="exportAglXlsxBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+                  Export Excel
+                </button>
+                <button id="saveAglDbBtn" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                  Simpan Database Acting GL
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full min-w-[640px] text-left text-xs">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="py-2 px-3 font-bold">Nama Peserta</th>
+                    <th class="py-2 px-3 font-bold">Departemen</th>
+                    <th class="py-2 px-3 font-bold">Status PJO</th>
+                    <th class="py-2 px-3 font-bold">Status Presentasi</th>
+                    <th class="py-2 px-3 font-bold">Tindak Lanjut / Catatan</th>
+                    <th class="py-2 px-3 font-bold text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="dbAglBody" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
           <!-- Sub-view: Database MPP -->
           <div id="dbMppPanel" class="hidden mt-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs text-slate-600">Ubah angka Aktual atau Plan per departemen di bawah ini, lalu klik <strong>Simpan Database MPP</strong>.</p>
+              <p class="text-xs text-slate-600">Inject file Excel MPP atau isi manual angka Aktual &amp; Plan per departemen di bawah ini.</p>
               <div class="flex flex-wrap items-center gap-2">
+                <button id="injectMppBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+                  Inject Excel
+                </button>
+                <button id="addMppDeptBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+                  + Tambah Departemen
+                </button>
                 <button id="exportMppXlsxBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
                   Export Excel
                 </button>
@@ -638,7 +764,7 @@
               </div>
             </div>
             <div class="overflow-x-auto border border-slate-200 rounded-xl">
-              <table class="w-full min-w-[640px] text-left text-xs">
+              <table class="w-full min-w-[680px] text-left text-xs">
                 <thead class="bg-slate-100 text-slate-700">
                   <tr>
                     <th class="py-2 px-3 font-bold">Departemen</th>
@@ -647,23 +773,12 @@
                     <th class="py-2 px-3 font-bold">Non-Staff Aktual</th>
                     <th class="py-2 px-3 font-bold">Non-Staff Plan</th>
                     <th class="py-2 px-3 font-bold">Total Selisih</th>
+                    <th class="py-2 px-3 font-bold text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="dbMppBody" class="divide-y divide-slate-100 bg-white"></tbody>
               </table>
             </div>
-          </div>
-
-          <!-- Sub-view: Database Acting GL -->
-          <div id="dbAglPanel" class="hidden mt-4 p-6 text-center bg-slate-50 rounded-xl border border-slate-200">
-            <div class="text-sm font-bold text-slate-800">Database Acting Group Leader</div>
-            <p class="text-xs text-slate-500 mt-1">Siap dihubungkan setelah Anda mengirimkan data Excel Acting Group Leader.</p>
-          </div>
-
-          <!-- Sub-view: Database MPP 2027 -->
-          <div id="dbMpp2027Panel" class="hidden mt-4 p-6 text-center bg-slate-50 rounded-xl border border-slate-200">
-            <div class="text-sm font-bold text-slate-800">Database MPP 2027</div>
-            <p class="text-xs text-slate-500 mt-1">Siap dihubungkan setelah Anda mengirimkan data Excel MPP 2027.</p>
           </div>
 
         </div>
@@ -704,11 +819,28 @@
     const STORAGE_DATA_KEY = "hc_mifa_portal_data_v1";
     const STORAGE_CFG_KEY = "hc_mifa_supabase_cfg_v1";
 
-    let pldpData = JSON.parse(JSON.stringify(DEFAULT_PLDP));
-    let mppData = JSON.parse(JSON.stringify(DEFAULT_MPP));
-    let nextPldpId = 14;
+    const STORAGE_BATCHES_KEY = "hc_mifa_batches_v1";
+    let currentDbCategory = "pldp";
+    let dbStore = {
+      pldp: { batches: ["Batch 8"], active: "Batch 8", data: { "Batch 8": JSON.parse(JSON.stringify(DEFAULT_PLDP)) } },
+      agl:  { batches: ["Termin 1"], active: "Termin 1", data: { "Termin 1": [] } },
+      mpp:  { batches: ["2026"], active: "2026", data: { "2026": JSON.parse(JSON.stringify(DEFAULT_MPP)) } }
+    };
+    let pldpData = dbStore.pldp.data["Batch 8"];
+    let aglData = dbStore.agl.data["Termin 1"];
+    let mppData = dbStore.mpp.data["2026"];
+    let nextPldpId = 100;
     let isCloudMode = false;
     let sbClient = null;
+
+    function syncActiveRefs() {
+      if (!dbStore.pldp.data[dbStore.pldp.active]) dbStore.pldp.data[dbStore.pldp.active] = [];
+      if (!dbStore.agl.data[dbStore.agl.active]) dbStore.agl.data[dbStore.agl.active] = [];
+      if (!dbStore.mpp.data[dbStore.mpp.active]) dbStore.mpp.data[dbStore.mpp.active] = [];
+      pldpData = dbStore.pldp.data[dbStore.pldp.active];
+      aglData = dbStore.agl.data[dbStore.agl.active];
+      mppData = dbStore.mpp.data[dbStore.mpp.active];
+    }
 
     let pldpDonutInst = null;
     let pldpDeptInst = null;
@@ -738,22 +870,30 @@
 
     function saveLocal() {
       try {
-        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify({ pldpData, mppData }));
+        localStorage.setItem(STORAGE_BATCHES_KEY, JSON.stringify(dbStore));
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify({ pldpData: dbStore.pldp.data["Batch 8"] || pldpData, mppData: dbStore.mpp.data["2026"] || mppData }));
       } catch (e) {}
     }
 
     function loadLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_DATA_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.pldpData) && parsed.pldpData.length) {
-          pldpData = parsed.pldpData;
-          nextPldpId = Math.max(...pldpData.map(x => Number(x.id) || 0), 13) + 1;
+        const rawB = localStorage.getItem(STORAGE_BATCHES_KEY);
+        if (rawB) {
+          const parsedB = JSON.parse(rawB);
+          if (parsedB && parsedB.pldp && parsedB.agl && parsedB.mpp) {
+            dbStore = parsedB;
+          }
+        } else {
+          const raw = localStorage.getItem(STORAGE_DATA_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.pldpData) && parsed.pldpData.length) dbStore.pldp.data["Batch 8"] = parsed.pldpData;
+            if (Array.isArray(parsed.mppData) && parsed.mppData.length) dbStore.mpp.data["2026"] = parsed.mppData;
+          }
         }
-        if (Array.isArray(parsed.mppData) && parsed.mppData.length) {
-          mppData = parsed.mppData;
-        }
+        syncActiveRefs();
+        const allIds = [...Object.values(dbStore.pldp.data).flat(), ...Object.values(dbStore.agl.data).flat()].map(x => Number(x.id) || 0);
+        nextPldpId = Math.max(...allIds, 99) + 1;
       } catch (e) {}
     }
 
@@ -828,14 +968,15 @@
           sbClient.from("mpp_departemen").select("*").order("id", { ascending: true })
         ]);
         if (resPldp.data && resPldp.data.length) {
-          pldpData = resPldp.data;
-          nextPldpId = Math.max(...pldpData.map(x => Number(x.id) || 0), 13) + 1;
+          dbStore.pldp.data["Batch 8"] = resPldp.data;
+          nextPldpId = Math.max(...resPldp.data.map(x => Number(x.id) || 0), nextPldpId, 99) + 1;
         }
         if (resMpp.data && resMpp.data.length) {
-          mppData = resMpp.data.map(r => ({
+          dbStore.mpp.data["2026"] = resMpp.data.map(r => ({
             dept: r.dept, staffAkt: r.staff_akt, staffPlan: r.staff_plan, nsAkt: r.ns_akt, nsPlan: r.ns_plan
           }));
         }
+        syncActiveRefs();
         renderAll();
       } catch (e) {
         showToast("Gagal memuat data dari Supabase. Menampilkan data lokal.");
@@ -864,17 +1005,31 @@
       if (tab === "pldp") {
         document.getElementById("viewPldp").classList.remove("hidden");
         document.getElementById("navPldp").className = "w-full text-left px-3 py-2 rounded-lg font-bold bg-blue-600 text-white transition";
+        renderBatchSelectors();
         renderPldp();
       } else if (tab === "agl") {
         document.getElementById("viewAgl").classList.remove("hidden");
         document.getElementById("navAgl").className = "w-full text-left px-3 py-2 rounded-lg font-bold bg-blue-600 text-white transition";
+        renderBatchSelectors();
+        renderAgl();
       } else if (tab === "mpp2026") {
+        dbStore.mpp.active = "2026";
+        syncActiveRefs();
         document.getElementById("viewMpp").classList.remove("hidden");
         document.getElementById("navMpp2026").className = "w-full text-left px-3 py-2 rounded-lg font-bold bg-blue-600 text-white transition";
+        renderBatchSelectors();
         renderMpp();
       } else if (tab === "mpp2027") {
-        document.getElementById("viewMpp2027").classList.remove("hidden");
+        if (!dbStore.mpp.batches.includes("2027")) {
+          dbStore.mpp.batches.push("2027");
+          dbStore.mpp.data["2027"] = [];
+        }
+        dbStore.mpp.active = "2027";
+        syncActiveRefs();
+        document.getElementById("viewMpp").classList.remove("hidden");
         document.getElementById("navMpp2027").className = "w-full text-left px-3 py-2 rounded-lg font-bold bg-blue-600 text-white transition";
+        renderBatchSelectors();
+        renderMpp();
       } else {
         document.getElementById("viewDb").classList.remove("hidden");
         switchSubTab(dbSub);
@@ -896,30 +1051,72 @@
       if (showMsg) showToast(`Tanggal diperbarui: ${txt}`);
     }
 
+    function renderBatchSelectors() {
+      const pSel = document.getElementById("pldpDashBatchSelect");
+      if (pSel) {
+        pSel.innerHTML = dbStore.pldp.batches.map(b => `<option value="${escapeHtml(b)}" ${b === dbStore.pldp.active ? "selected" : ""}>${escapeHtml(b)}</option>`).join("");
+      }
+      const aSel = document.getElementById("aglDashBatchSelect");
+      if (aSel) {
+        aSel.innerHTML = dbStore.agl.batches.map(b => `<option value="${escapeHtml(b)}" ${b === dbStore.agl.active ? "selected" : ""}>${escapeHtml(b)}</option>`).join("");
+      }
+      const mSel = document.getElementById("mppDashBatchSelect");
+      if (mSel) {
+        mSel.innerHTML = dbStore.mpp.batches.map(b => `<option value="${escapeHtml(b)}" ${b === dbStore.mpp.active ? "selected" : ""}>${escapeHtml(b)}</option>`).join("");
+      }
+      renderDbBatchTabs();
+    }
+
+    function renderDbBatchTabs() {
+      const cat = currentDbCategory;
+      const store = dbStore[cat];
+      const badge = document.getElementById("dbCategoryBadge");
+      if (badge) {
+        badge.textContent = cat === "pldp" ? "PLDP" : (cat === "agl" ? "ACTING GL" : "MPP");
+      }
+      const wrap = document.getElementById("dbBatchTabs");
+      if (!wrap || !store) return;
+      wrap.innerHTML = store.batches.map(name => {
+        const isAct = name === store.active;
+        const cls = isAct
+          ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition"
+          : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+        return `<button type="button" data-batch-tab="${escapeHtml(name)}" class="${cls}">${escapeHtml(name)}</button>`;
+      }).join("");
+    }
+
     function switchSubTab(sub) {
-      ["dbPldpPanel", "dbMppPanel", "dbAglPanel", "dbMpp2027Panel"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      ["subTabPldp", "subTabMpp"].forEach(id => {
-        document.getElementById(id).className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700";
-      });
+      ["dbPldpPanel", "dbMppPanel", "dbAglPanel"].forEach(id => document.getElementById(id).classList.add("hidden"));
       ["navDbPldp", "navDbAgl", "navDbMpp2026", "navDbMpp2027"].forEach(id => {
         document.getElementById(id).className = "w-full text-left px-2.5 py-1.5 rounded-md font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition";
       });
 
       if (sub === "pldp") {
+        currentDbCategory = "pldp";
         document.getElementById("dbPldpPanel").classList.remove("hidden");
-        document.getElementById("subTabPldp").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
         document.getElementById("navDbPldp").className = "w-full text-left px-2.5 py-1.5 rounded-md font-bold bg-blue-600 text-white transition";
       } else if (sub === "agl") {
+        currentDbCategory = "agl";
         document.getElementById("dbAglPanel").classList.remove("hidden");
         document.getElementById("navDbAgl").className = "w-full text-left px-2.5 py-1.5 rounded-md font-bold bg-blue-600 text-white transition";
       } else if (sub === "mpp2027") {
-        document.getElementById("dbMpp2027Panel").classList.remove("hidden");
+        currentDbCategory = "mpp";
+        if (!dbStore.mpp.batches.includes("2027")) {
+          dbStore.mpp.batches.push("2027");
+          dbStore.mpp.data["2027"] = [];
+        }
+        dbStore.mpp.active = "2027";
+        document.getElementById("dbMppPanel").classList.remove("hidden");
         document.getElementById("navDbMpp2027").className = "w-full text-left px-2.5 py-1.5 rounded-md font-bold bg-blue-600 text-white transition";
       } else {
+        currentDbCategory = "mpp";
+        if (dbStore.mpp.active === "2027" && sub === "mpp") dbStore.mpp.active = "2026";
         document.getElementById("dbMppPanel").classList.remove("hidden");
-        document.getElementById("subTabMpp").className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white";
         document.getElementById("navDbMpp2026").className = "w-full text-left px-2.5 py-1.5 rounded-md font-bold bg-blue-600 text-white transition";
       }
+      syncActiveRefs();
+      renderBatchSelectors();
+      renderDbTables();
     }
 
     // =========================================================================
@@ -1218,18 +1415,69 @@
     }
 
     // =========================================================================
+    // RENDER ACTING GL DASHBOARD
+    // =========================================================================
+    function renderAgl() {
+      const emptyEl = document.getElementById("aglEmptyState");
+      const wrapEl = document.getElementById("aglPosterWrap");
+      if (!aglData || aglData.length === 0) {
+        emptyEl.classList.remove("hidden");
+        wrapEl.classList.add("hidden");
+        return;
+      }
+      emptyEl.classList.add("hidden");
+      wrapEl.classList.remove("hidden");
+
+      const listJ = aglData.filter(p => normBod(p.bod) === "DIJADWALKAN");
+      const listS = aglData.filter(p => normBod(p.bod) === "SELESAI");
+      const listW = aglData.filter(p => normBod(p.bod) === "WAITING BERKAS");
+      const listU = aglData.filter(p => normBod(p.bod) === "BOD ULANG");
+
+      document.getElementById("aglTitleOut").textContent = `MONITORING PRESENTASI ACTING GROUP LEADER (${dbStore.agl.active.toUpperCase()})`;
+      document.getElementById("aglTotalBadge").textContent = `Total: ${aglData.length} Peserta`;
+      document.getElementById("aglValJ").textContent = listJ.length;
+      document.getElementById("aglValS").textContent = listS.length;
+      document.getElementById("aglValW").textContent = listW.length;
+      document.getElementById("aglValU").textContent = listU.length;
+      document.getElementById("aglListCnt").textContent = `${aglData.length} Peserta`;
+
+      const badgeMap = {
+        "SELESAI": "bg-green-100 text-green-800 border-green-200",
+        "DIJADWALKAN": "bg-blue-100 text-blue-800 border-blue-200",
+        "WAITING BERKAS": "bg-amber-100 text-amber-800 border-amber-200",
+        "BOD ULANG": "bg-red-100 text-red-800 border-red-200"
+      };
+      document.getElementById("aglListBody").innerHTML = aglData.map((p, i) => {
+        const st = normBod(p.bod);
+        const bc = badgeMap[st] || "bg-slate-100 text-slate-700 border-slate-200";
+        const noteText = (p.note || "").trim();
+        return `
+          <div class="py-2 flex items-start justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-900">${i + 1}. ${escapeHtml(p.nama)}</div>
+              ${noteText ? `<div class="text-[11px] text-slate-500 mt-0.5 pl-3.5">${escapeHtml(noteText)}</div>` : ""}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${bc}">${escapeHtml(st)}</span>
+              <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-md whitespace-nowrap">${escapeHtml(p.dept)}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // =========================================================================
     // RENDER DATABASE TABLES (TAB 3)
     // =========================================================================
-    function renderDbTables() {
-      const q = (document.getElementById("pldpSearch").value || "").toLowerCase();
-      const st = document.getElementById("pldpFilterStatus").value;
-      const filtered = pldpData.filter(p => {
-        const matchQ = !q || p.nama.toLowerCase().includes(q) || p.dept.toLowerCase().includes(q);
+    function renderPersonTable(arr, bodyId, searchId, filterId) {
+      const q = (document.getElementById(searchId).value || "").toLowerCase();
+      const st = document.getElementById(filterId).value;
+      const filtered = arr.filter(p => {
+        const matchQ = !q || (p.nama || "").toLowerCase().includes(q) || (p.dept || "").toLowerCase().includes(q);
         const matchS = st === "ALL" || normBod(p.bod) === st;
         return matchQ && matchS;
       });
 
-      document.getElementById("dbPldpBody").innerHTML = filtered.map(p => `
+      document.getElementById(bodyId).innerHTML = filtered.length ? filtered.map(p => `
         <tr data-id="${p.id}">
           <td class="py-1.5 px-3"><input type="text" data-field="nama" value="${escapeHtml(p.nama)}" class="w-full border border-slate-200 rounded px-2 py-1 text-xs" /></td>
           <td class="py-1.5 px-3"><input type="text" data-field="dept" value="${escapeHtml(p.dept)}" class="w-28 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
@@ -1247,30 +1495,41 @@
               <option value="BOD ULANG" ${normBod(p.bod) === "BOD ULANG" ? "selected" : ""}>BOD ULANG</option>
             </select>
           </td>
-          <td class="py-1.5 px-3"><input type="text" data-field="note" value="${escapeHtml(p.note)}" class="w-full border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+          <td class="py-1.5 px-3"><input type="text" data-field="note" value="${escapeHtml(p.note || "")}" class="w-full border border-slate-200 rounded px-2 py-1 text-xs" /></td>
           <td class="py-1.5 px-3 text-center">
-            <button type="button" data-action="delete-pldp" class="text-red-600 hover:text-red-800 font-bold text-xs">Hapus</button>
+            <button type="button" data-del="${p.id}" class="text-red-600 hover:text-red-800 font-bold text-xs px-2 py-1 rounded hover:bg-red-50">Hapus</button>
           </td>
         </tr>
-      `).join("");
+      `).join("") : `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400 italic">Belum ada data. Klik <strong>Inject Excel</strong> atau <strong>+ Tambah Peserta</strong>.</td></tr>`;
+    }
 
-      document.getElementById("dbMppBody").innerHTML = mppData.map((r, i) => {
-        const totSel = (Number(r.staffAkt) + Number(r.nsAkt)) - (Number(r.staffPlan) + Number(r.nsPlan));
+    function renderDbTables() {
+      syncActiveRefs();
+      renderPersonTable(pldpData, "dbPldpBody", "pldpSearch", "pldpFilterStatus");
+      renderPersonTable(aglData, "dbAglBody", "aglSearch", "aglFilterStatus");
+
+      document.getElementById("dbMppBody").innerHTML = mppData.length ? mppData.map((r, idx) => {
+        const diff = (Number(r.staffAkt) + Number(r.nsAkt)) - (Number(r.staffPlan) + Number(r.nsPlan));
         return `
-          <tr data-idx="${i}">
-            <td class="py-1.5 px-3 font-bold text-slate-800">${r.dept}</td>
-            <td class="py-1.5 px-3"><input type="number" data-field="staffAkt" value="${r.staffAkt}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
-            <td class="py-1.5 px-3"><input type="number" data-field="staffPlan" value="${r.staffPlan}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
-            <td class="py-1.5 px-3"><input type="number" data-field="nsAkt" value="${r.nsAkt}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
-            <td class="py-1.5 px-3"><input type="number" data-field="nsPlan" value="${r.nsPlan}" class="w-24 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
-            <td class="py-1.5 px-3 font-bold ${totSel < 0 ? "text-red-600" : "text-green-700"}">${fmtSigned(totSel)}</td>
-          </tr>
-        `;
-      }).join("");
+          <tr data-idx="${idx}">
+            <td class="py-1.5 px-3"><input type="text" data-mpp="dept" value="${escapeHtml(r.dept)}" class="w-32 border border-slate-200 rounded px-2 py-1 text-xs font-bold" /></td>
+            <td class="py-1.5 px-3"><input type="number" data-mpp="staffAkt" value="${r.staffAkt}" class="w-20 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3"><input type="number" data-mpp="staffPlan" value="${r.staffPlan}" class="w-20 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3"><input type="number" data-mpp="nsAkt" value="${r.nsAkt}" class="w-20 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3"><input type="number" data-mpp="nsPlan" value="${r.nsPlan}" class="w-20 border border-slate-200 rounded px-2 py-1 text-xs" /></td>
+            <td class="py-1.5 px-3 font-extrabold ${diff < 0 ? "text-red-600" : "text-green-700"}">${fmtSigned(diff)}</td>
+            <td class="py-1.5 px-3 text-center">
+              <button type="button" data-del-mpp="${idx}" class="text-red-600 hover:text-red-800 font-bold text-xs px-2 py-1 rounded hover:bg-red-50">Hapus</button>
+            </td>
+          </tr>`;
+      }).join("") : `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400 italic">Belum ada data departemen. Klik <strong>Inject Excel</strong> atau <strong>+ Tambah Departemen</strong>.</td></tr>`;
     }
 
     function renderAll() {
+      syncActiveRefs();
+      renderBatchSelectors();
       renderPldp();
+      renderAgl();
       renderMpp();
       renderDbTables();
     }
@@ -1505,8 +1764,58 @@
     document.getElementById("navDbMpp2026").addEventListener("click", () => switchMainTab("db", "mpp"));
     document.getElementById("navDbMpp2027").addEventListener("click", () => switchMainTab("db", "mpp2027"));
 
-    document.getElementById("subTabPldp").addEventListener("click", () => switchSubTab("pldp"));
-    document.getElementById("subTabMpp").addEventListener("click", () => switchSubTab("mpp"));
+    document.getElementById("dbBatchTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-batch-tab]");
+      if (!btn) return;
+      const name = btn.dataset.batchTab;
+      dbStore[currentDbCategory].active = name;
+      syncActiveRefs();
+      renderBatchSelectors();
+      renderDbTables();
+      if (currentDbCategory === "pldp") renderPldp();
+      if (currentDbCategory === "agl") renderAgl();
+      if (currentDbCategory === "mpp") renderMpp();
+    });
+
+    document.getElementById("addBatchBtn").addEventListener("click", () => {
+      const store = dbStore[currentDbCategory];
+      const defName = currentDbCategory === "pldp"
+        ? `Batch ${store.batches.length + 8}`
+        : (currentDbCategory === "agl" ? `Termin ${store.batches.length + 1}` : String(2026 + store.batches.length));
+      const label = currentDbCategory === "pldp" ? "Nama Batch PLDP baru:" : (currentDbCategory === "agl" ? "Nama Termin Acting GL baru:" : "Tahun / Periode MPP baru:");
+      const input = prompt(label, defName);
+      if (!input || !input.trim()) return;
+      const name = input.trim();
+      if (!store.batches.includes(name)) {
+        store.batches.push(name);
+        store.data[name] = [];
+      }
+      store.active = name;
+      syncActiveRefs();
+      saveLocal();
+      renderAll();
+      showToast(`${name} dibuat! Silakan Inject Excel atau isi manual.`);
+    });
+
+    document.getElementById("pldpDashBatchSelect").addEventListener("change", e => {
+      dbStore.pldp.active = e.target.value;
+      syncActiveRefs();
+      renderPldp();
+      renderDbTables();
+    });
+    document.getElementById("aglDashBatchSelect").addEventListener("change", e => {
+      dbStore.agl.active = e.target.value;
+      syncActiveRefs();
+      renderAgl();
+      renderDbTables();
+    });
+    document.getElementById("mppDashBatchSelect").addEventListener("change", e => {
+      dbStore.mpp.active = e.target.value;
+      syncActiveRefs();
+      renderMpp();
+      renderDbTables();
+    });
+    document.getElementById("downloadAglBtn").addEventListener("click", () => exportPosterPng("posterAgl", "Monitoring_ActingGL_MIFA.png"));
 
     document.getElementById("pldpTitleIn").addEventListener("input", e => { document.getElementById("pldpTitleOut").textContent = e.target.value; });
     document.getElementById("pldpSubIn").addEventListener("input", e => { document.getElementById("pldpSubOut").textContent = e.target.value; });
@@ -1659,53 +1968,241 @@
       }
     });
 
+    function parsePeopleExcel(file, targetArr, onDone) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+          let hdrIdx = 0;
+          for (let i = 0; i < Math.min(12, aoa.length); i++) {
+            const rowStr = aoa[i].map(c => String(c || "").toLowerCase()).join("|");
+            if (rowStr.includes("nama") || rowStr.includes("name") || rowStr.includes("peserta")) { hdrIdx = i; break; }
+          }
+          const headers = (aoa[hdrIdx] || []).map(h => String(h || "").trim().toLowerCase());
+          const findCol = keys => headers.findIndex(h => keys.some(k => h.includes(k)));
+          const cNama = findCol(["nama", "name", "peserta", "karyawan"]);
+          const cDept = findCol(["dept", "departemen", "department", "divisi"]);
+          const cPjo  = findCol(["pjo"]);
+          const cBod  = findCol(["bod", "status presentasi", "status"]);
+          const cNote = findCol(["keterangan", "ket", "catatan", "note", "tindak lanjut", "remark"]);
+
+          const parsed = [];
+          for (let r = hdrIdx + 1; r < aoa.length; r++) {
+            const row = aoa[r] || [];
+            const nama = String(row[cNama >= 0 ? cNama : 1] || row[0] || "").trim();
+            if (!nama || /^(no|total|jumlah)$/i.test(nama)) continue;
+            const dept = String(cDept >= 0 ? row[cDept] : (row[2] || "")).trim().toUpperCase() || "PRODUCTION";
+            const pjoRaw = String(cPjo >= 0 ? row[cPjo] : "SELESAI").trim().toUpperCase();
+            const pjo = pjoRaw.includes("BELUM") ? "BELUM" : "SELESAI";
+            const bodRaw = String(cBod >= 0 ? row[cBod] : "DIJADWALKAN").trim();
+            const bod = normBod(bodRaw);
+            const note = String(cNote >= 0 ? row[cNote] : "").trim();
+            parsed.push({ id: nextPldpId++, nama, dept, pjo, bod, note });
+          }
+          if (!parsed.length) {
+            showToast("Tidak ada baris peserta terbaca di Excel. Pastikan ada kolom Nama.");
+            return;
+          }
+          targetArr.length = 0;
+          parsed.forEach(x => targetArr.push(x));
+          onDone(parsed.length);
+        } catch (err) {
+          showToast("Gagal membaca file Excel.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function parseMppExcel(file, targetArr, onDone) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+          let hdrIdx = 0;
+          for (let i = 0; i < Math.min(15, aoa.length); i++) {
+            const rowStr = aoa[i].map(c => String(c || "").toLowerCase()).join("|");
+            if (rowStr.includes("departemen") || rowStr.includes("dept") || rowStr.includes("department")) { hdrIdx = i; break; }
+          }
+          const headers = (aoa[hdrIdx] || []).map(h => String(h || "").trim().toLowerCase());
+          const findCol = keys => headers.findIndex(h => keys.some(k => h.includes(k)));
+          const cDept = findCol(["departemen", "dept", "department"]);
+          const cSA = findCol(["staff akt", "staff up akt", "staff aktual", "staff_akt"]);
+          const cSP = findCol(["staff plan", "staff up plan", "staff_plan"]);
+          const cNA = findCol(["non staff akt", "non-staff akt", "non staff aktual", "ns akt", "ns_akt"]);
+          const cNP = findCol(["non staff plan", "non-staff plan", "ns plan", "ns_plan"]);
+
+          const toInt = v => parseInt(String(v || "0").replace(/[^0-9-]/g, ""), 10) || 0;
+          const parsed = [];
+          for (let r = hdrIdx + 1; r < aoa.length; r++) {
+            const row = aoa[r] || [];
+            const dept = String(row[cDept >= 0 ? cDept : 0] || "").trim();
+            if (!dept || /^(no|total|jumlah|grand total)$/i.test(dept)) continue;
+            let staffAkt = cSA >= 0 ? toInt(row[cSA]) : toInt(row[1]);
+            let staffPlan = cSP >= 0 ? toInt(row[cSP]) : toInt(row[2]);
+            let nsAkt = cNA >= 0 ? toInt(row[cNA]) : toInt(row[3]);
+            let nsPlan = cNP >= 0 ? toInt(row[cNP]) : toInt(row[4]);
+            parsed.push({ dept, staffAkt, staffPlan, nsAkt, nsPlan });
+          }
+          if (!parsed.length) {
+            showToast("Tidak ada baris departemen terbaca di Excel MPP.");
+            return;
+          }
+          targetArr.length = 0;
+          parsed.forEach(x => targetArr.push(x));
+          onDone(parsed.length);
+        } catch (err) {
+          showToast("Gagal membaca file Excel MPP.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    document.getElementById("injectPldpBtn").addEventListener("click", () => document.getElementById("injectPldpFile").click());
+    document.getElementById("injectAglBtn").addEventListener("click", () => document.getElementById("injectAglFile").click());
+    document.getElementById("injectMppBtn").addEventListener("click", () => document.getElementById("injectMppFile").click());
+
+    document.getElementById("injectPldpFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      parsePeopleExcel(f, pldpData, count => {
+        saveLocal(); renderAll();
+        showToast(`${count} peserta di-inject ke ${dbStore.pldp.active}!`);
+      });
+      e.target.value = "";
+    });
+    document.getElementById("injectAglFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      parsePeopleExcel(f, aglData, count => {
+        saveLocal(); renderAll();
+        showToast(`${count} peserta di-inject ke ${dbStore.agl.active}!`);
+      });
+      e.target.value = "";
+    });
+    document.getElementById("injectMppFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      parseMppExcel(f, mppData, count => {
+        saveLocal(); renderAll();
+        showToast(`${count} departemen di-inject ke MPP ${dbStore.mpp.active}!`);
+      });
+      e.target.value = "";
+    });
+
     document.getElementById("pldpSearch").addEventListener("input", renderDbTables);
     document.getElementById("pldpFilterStatus").addEventListener("change", renderDbTables);
+    document.getElementById("aglSearch").addEventListener("input", renderDbTables);
+    document.getElementById("aglFilterStatus").addEventListener("change", renderDbTables);
+
+    function bindPersonTableEvents(bodyId, getArr, onUpdateDash) {
+      document.getElementById(bodyId).addEventListener("input", e => {
+        const tr = e.target.closest("tr"); if (!tr) return;
+        const p = getArr().find(x => String(x.id) === String(tr.dataset.id));
+        if (p && e.target.dataset.field) {
+          p[e.target.dataset.field] = e.target.value;
+          saveLocal();
+          onUpdateDash();
+        }
+      });
+      document.getElementById(bodyId).addEventListener("change", e => {
+        const tr = e.target.closest("tr"); if (!tr) return;
+        const p = getArr().find(x => String(x.id) === String(tr.dataset.id));
+        if (p && e.target.dataset.field) {
+          p[e.target.dataset.field] = e.target.value;
+          saveLocal();
+          onUpdateDash();
+        }
+      });
+      document.getElementById(bodyId).addEventListener("click", e => {
+        const delId = e.target.dataset.del;
+        if (!delId) return;
+        const arr = getArr();
+        const idx = arr.findIndex(x => String(x.id) === String(delId));
+        if (idx >= 0) arr.splice(idx, 1);
+        saveLocal();
+        renderDbTables();
+        onUpdateDash();
+        showToast("Peserta dihapus.");
+      });
+    }
+    bindPersonTableEvents("dbPldpBody", () => pldpData, renderPldp);
+    bindPersonTableEvents("dbAglBody", () => aglData, renderAgl);
 
     document.getElementById("addPldpBtn").addEventListener("click", () => {
-      pldpData.push({ id: nextPldpId++, nama: "Peserta Baru", dept: "PRODUCTION", pjo: "SELESAI", bod: "DIJADWALKAN", note: "Menunggu jadwal BOD" });
-      renderAll();
-      saveLocal();
-      showToast("Peserta baru ditambahkan.");
+      pldpData.unshift({ id: nextPldpId++, nama: "Peserta Baru", dept: "PRODUCTION", pjo: "SELESAI", bod: "DIJADWALKAN", note: "" });
+      saveLocal(); renderDbTables(); renderPldp();
+      showToast(`Baris peserta ditambahkan ke ${dbStore.pldp.active}.`);
     });
-
-    document.getElementById("dbPldpBody").addEventListener("input", e => {
-      const tr = e.target.closest("tr");
-      if (!tr) return;
-      const item = pldpData.find(p => p.id === Number(tr.dataset.id));
-      if (item && e.target.dataset.field) {
-        item[e.target.dataset.field] = e.target.value;
-        renderPldp();
-        refreshUpdateDates("pldp", false);
-        saveLocal();
-      }
+    document.getElementById("addAglBtn").addEventListener("click", () => {
+      aglData.unshift({ id: nextPldpId++, nama: "Kandidat Baru", dept: "PRODUCTION", pjo: "SELESAI", bod: "DIJADWALKAN", note: "" });
+      saveLocal(); renderDbTables(); renderAgl();
+      showToast(`Baris peserta ditambahkan ke ${dbStore.agl.active}.`);
     });
-
-    document.getElementById("dbPldpBody").addEventListener("click", e => {
-      if (e.target.dataset.action === "delete-pldp") {
-        const id = Number(e.target.closest("tr").dataset.id);
-        pldpData = pldpData.filter(p => p.id !== id);
-        renderAll();
-        saveLocal();
-        showToast("Peserta dihapus.");
-      }
+    document.getElementById("addMppDeptBtn").addEventListener("click", () => {
+      mppData.push({ dept: "Departemen Baru", staffAkt: 0, staffPlan: 0, nsAkt: 0, nsPlan: 0 });
+      saveLocal(); renderDbTables(); renderMpp();
+      showToast(`Baris departemen ditambahkan ke MPP ${dbStore.mpp.active}.`);
     });
 
     document.getElementById("dbMppBody").addEventListener("input", e => {
-      const tr = e.target.closest("tr");
-      if (!tr) return;
+      const tr = e.target.closest("tr"); if (!tr) return;
       const idx = Number(tr.dataset.idx);
-      if (mppData[idx] && e.target.dataset.field) {
-        mppData[idx][e.target.dataset.field] = Number(e.target.value || 0);
-        renderMpp();
-        refreshUpdateDates("mpp", false);
+      const field = e.target.dataset.mpp;
+      if (mppData[idx] && field) {
+        mppData[idx][field] = field === "dept" ? e.target.value : (parseInt(e.target.value, 10) || 0);
+        const diff = (mppData[idx].staffAkt + mppData[idx].nsAkt) - (mppData[idx].staffPlan + mppData[idx].nsPlan);
+        const diffCell = tr.querySelector("td:nth-child(6)");
+        if (diffCell) {
+          diffCell.textContent = fmtSigned(diff);
+          diffCell.className = `py-1.5 px-3 font-extrabold ${diff < 0 ? "text-red-600" : "text-green-700"}`;
+        }
         saveLocal();
+        renderMpp();
+      }
+    });
+    document.getElementById("dbMppBody").addEventListener("click", e => {
+      const delIdx = e.target.dataset.delMpp;
+      if (delIdx === undefined) return;
+      mppData.splice(Number(delIdx), 1);
+      saveLocal(); renderDbTables(); renderMpp();
+      showToast("Departemen dihapus.");
+    });
+
+    document.getElementById("exportAglXlsxBtn").addEventListener("click", () => {
+      try {
+        const wb = XLSX.utils.book_new();
+        const wsData = [
+          [{ v: `LAPORAN MONITORING ACTING GROUP LEADER — ${dbStore.agl.active.toUpperCase()}`, s: xlsTitleStyle }, { v: "", s: xlsTitleStyle }, { v: "", s: xlsTitleStyle }, { v: "", s: xlsTitleStyle }, { v: "", s: xlsTitleStyle }, { v: "", s: xlsTitleStyle }],
+          [{ v: "PT Antareja Mahada Makmur • Site MIFA Bersaudara", s: xlsSubStyle }, { v: "", s: xlsSubStyle }, { v: "", s: xlsSubStyle }, { v: "", s: xlsSubStyle }, { v: formatTodayId(), s: { ...xlsSubStyle, alignment: { horizontal: "right", vertical: "center" } } }, { v: "", s: xlsSubStyle }],
+          [],
+          ["NO", "NAMA PESERTA", "DEPARTEMEN", "STATUS PJO", "STATUS PRESENTASI", "TINDAK LANJUT / CATATAN"].map(h => ({ v: h, s: xlsHdrStyle }))
+        ];
+        aglData.forEach((p, i) => {
+          const base = { font: { name: "Calibri", sz: 10.5 }, border: xlsBorder, alignment: { vertical: "center", horizontal: "left" } };
+          wsData.push([
+            { v: i + 1, s: { ...base, alignment: { vertical: "center", horizontal: "center" } } },
+            { v: p.nama, s: { ...base, font: { name: "Calibri", sz: 10.5, bold: true } } },
+            { v: p.dept, s: { ...base, alignment: { vertical: "center", horizontal: "center" } } },
+            { v: p.pjo, s: { ...base, alignment: { vertical: "center", horizontal: "center" } } },
+            { v: normBod(p.bod), s: { ...base, alignment: { vertical: "center", horizontal: "center" } } },
+            { v: p.note || "-", s: base }
+          ]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        ws["!cols"] = [{ wch: 6 }, { wch: 30 }, { wch: 16 }, { wch: 14 }, { wch: 18 }, { wch: 38 }];
+        ws["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 5 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 3 } }, { s: { r: 1, c: 4 }, e: { r: 1, c: 5 } }];
+        XLSX.utils.book_append_sheet(wb, ws, "Acting_GL");
+        XLSX.writeFile(wb, `Laporan_ActingGL_${dbStore.agl.active.replace(/\s+/g, "_")}.xlsx`);
+        showToast("Excel Acting GL berhasil diekspor!");
+      } catch (err) {
+        showToast("Gagal mengekspor Excel Acting GL.");
       }
     });
 
     document.getElementById("savePldpDbBtn").addEventListener("click", async () => {
       saveLocal();
-      if (sbClient && isCloudMode) {
+      if (sbClient && isCloudMode && dbStore.pldp.active === "Batch 8") {
         try {
           const { error: delErr } = await sbClient.from("pldp_peserta").delete().not("id", "is", null);
           if (delErr) throw delErr;
@@ -1714,7 +2211,7 @@
           if (error) throw error;
           document.getElementById("dbSyncErrorBox").classList.add("hidden");
           refreshUpdateDates("pldp", false);
-          showToast("Database PLDP berhasil disimpan ke Supabase Cloud!");
+          showToast("Database PLDP (Batch 8) berhasil disimpan ke Supabase Cloud!");
         } catch (e) {
           console.error("Supabase PLDP save error:", e);
           const parts = [e && e.code ? `[${e.code}]` : "", e && e.message ? e.message : "", e && e.details ? e.details : "", e && e.hint ? e.hint : ""].filter(Boolean);
@@ -1724,20 +2221,27 @@
           showToast(`Gagal ke Supabase: ${msg}`, 8000);
         }
       } else {
-        showToast("Database PLDP tersimpan!");
+        refreshUpdateDates("pldp", false);
+        showToast(`Database PLDP (${dbStore.pldp.active}) tersimpan!`);
       }
+    });
+
+    document.getElementById("saveAglDbBtn").addEventListener("click", () => {
+      saveLocal();
+      document.getElementById("aglDateOut").textContent = formatTodayId();
+      showToast(`Database Acting GL (${dbStore.agl.active}) tersimpan!`);
     });
 
     document.getElementById("saveMppDbBtn").addEventListener("click", async () => {
       saveLocal();
-      if (sbClient && isCloudMode) {
+      if (sbClient && isCloudMode && dbStore.mpp.active === "2026") {
         try {
           const rows = mppData.map(r => ({ dept: r.dept, staff_akt: r.staffAkt, staff_plan: r.staffPlan, ns_akt: r.nsAkt, ns_plan: r.nsPlan }));
           const { error } = await sbClient.from("mpp_departemen").upsert(rows, { onConflict: "dept" });
           if (error) throw error;
           document.getElementById("dbSyncErrorBox").classList.add("hidden");
           refreshUpdateDates("mpp", false);
-          showToast("Database MPP berhasil disimpan ke Supabase Cloud!");
+          showToast("Database MPP 2026 berhasil disimpan ke Supabase Cloud!");
         } catch (e) {
           console.error("Supabase MPP save error:", e);
           const parts = [e && e.code ? `[${e.code}]` : "", e && e.message ? e.message : "", e && e.details ? e.details : "", e && e.hint ? e.hint : ""].filter(Boolean);
@@ -1747,19 +2251,22 @@
           showToast(`Gagal ke Supabase: ${msg}`, 8000);
         }
       } else {
-        showToast("Database MPP tersimpan!");
+        refreshUpdateDates("mpp", false);
+        showToast(`Database MPP (${dbStore.mpp.active}) tersimpan!`);
       }
     });
 
     document.getElementById("resetAllDataBtn").addEventListener("click", () => {
-      pldpData = JSON.parse(JSON.stringify(DEFAULT_PLDP));
-      mppData = JSON.parse(JSON.stringify(DEFAULT_MPP));
+      dbStore = {
+        pldp: { batches: ["Batch 8"], active: "Batch 8", data: { "Batch 8": JSON.parse(JSON.stringify(DEFAULT_PLDP)) } },
+        agl:  { batches: ["Termin 1"], active: "Termin 1", data: { "Termin 1": [] } },
+        mpp:  { batches: ["2026"], active: "2026", data: { "2026": JSON.parse(JSON.stringify(DEFAULT_MPP)) } }
+      };
+      syncActiveRefs();
       saveLocal();
       renderAll();
       showToast("Data dikembalikan ke kondisi awal.");
     });
-
-
 
     window.addEventListener("DOMContentLoaded", () => {
       loadLocal();
