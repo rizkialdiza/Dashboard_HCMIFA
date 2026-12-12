@@ -390,7 +390,7 @@
                   </div>
                   <div class="rounded-xl border border-slate-200 bg-white p-3.5">
                     <h3 class="text-xs font-bold text-slate-900 mb-1.5">Status Peserta per Departemen</h3>
-                    <div class="relative h-48">
+                    <div id="pldpDeptWrap" class="relative h-48">
                       <canvas id="pldpDeptChart"></canvas>
                     </div>
                   </div>
@@ -676,14 +676,20 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                   <div class="rounded-xl border border-slate-200 bg-white p-3.5">
-                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Proporsi Status BOD</h3>
-                    <div class="relative h-48">
-                      <canvas id="aglDonutChart"></canvas>
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Grafik 1 — Progress Presentasi PJO</h3>
+                    <div class="relative h-44">
+                      <canvas id="aglPjoChart"></canvas>
                     </div>
                   </div>
                   <div class="rounded-xl border border-slate-200 bg-white p-3.5">
-                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Status Peserta per Departemen</h3>
-                    <div class="relative h-48">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Grafik 2 — Progress Presentasi BOD</h3>
+                    <div class="relative h-44">
+                      <canvas id="aglBodChart"></canvas>
+                    </div>
+                  </div>
+                  <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-3.5">
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Distribusi Status Peserta per Departemen</h3>
+                    <div id="aglDeptWrap" class="relative" style="height: 150px;">
                       <canvas id="aglDeptChart"></canvas>
                     </div>
                   </div>
@@ -997,7 +1003,8 @@
 
     let pldpDonutInst = null;
     let pldpDeptInst = null;
-    let aglDonutInst = null;
+    let aglPjoInst = null;
+    let aglBodInst = null;
     let aglDeptInst = null;
     let mppCatInst = null;
     let mppDeptInst = null;
@@ -1510,6 +1517,9 @@
       if (pldpDonutInst) pldpDonutInst.destroy();
       pldpDonutInst = new Chart(ctxD, buildDonutChartConfig(pldpData));
 
+      const pldpDepts = new Set(pldpData.map(p => normDeptChart(p.dept))).size;
+      const pldpWrap = document.getElementById("pldpDeptWrap");
+      if (pldpWrap) pldpWrap.style.height = `${Math.max(130, Math.min(220, pldpDepts * 36 + 54))}px`;
       const ctxB = document.getElementById("pldpDeptChart").getContext("2d");
       if (pldpDeptInst) pldpDeptInst.destroy();
       pldpDeptInst = new Chart(ctxB, buildDeptChartConfig(pldpData));
@@ -1773,10 +1783,44 @@
         </div>
       `).join("") : '<div class="text-xs text-slate-400 italic">Tidak ada peserta waiting berkas</div>';
 
-      const ctxD = document.getElementById("aglDonutChart").getContext("2d");
-      if (aglDonutInst) aglDonutInst.destroy();
-      aglDonutInst = new Chart(ctxD, buildDonutChartConfig(aglData));
+      const pjoSelesaiCnt = pjoDoneList.length;
+      const pjoItems = [
+        { label: `Waiting Berkas (${pjoW.length})`, val: pjoW.length, color: "#7c3aed" },
+        { label: `Dijadwalkan (${pjoJ.length})`, val: pjoJ.length, color: "#0891b2" },
+        { label: `Selesai PJO (${pjoSelesaiCnt})`, val: pjoSelesaiCnt, color: "#16a34a" }
+      ].filter(x => x.val > 0);
+      const ctxPjo = document.getElementById("aglPjoChart").getContext("2d");
+      if (aglPjoInst) aglPjoInst.destroy();
+      aglPjoInst = new Chart(ctxPjo, {
+        type: "doughnut",
+        data: {
+          labels: pjoItems.map(x => x.label),
+          datasets: [{ data: pjoItems.map(x => x.val), backgroundColor: pjoItems.map(x => x.color), borderColor: "#fff", borderWidth: 3 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } } } } }
+      });
 
+      const bodItems = [
+        { label: `Dijadwalkan (${listJ.length})`, val: listJ.length, color: "#2563eb" },
+        { label: `BOD Selesai (${listS.length})`, val: listS.length, color: "#16a34a" },
+        { label: `Waiting Berkas (${listW.length})`, val: listW.length, color: "#d97706" },
+        { label: `BOD Ulang (${listU.length})`, val: listU.length, color: "#dc2626" }
+      ].filter(x => x.val > 0);
+      const bodHasData = bodItems.length > 0;
+      const ctxBod = document.getElementById("aglBodChart").getContext("2d");
+      if (aglBodInst) aglBodInst.destroy();
+      aglBodInst = new Chart(ctxBod, {
+        type: "doughnut",
+        data: {
+          labels: bodHasData ? bodItems.map(x => x.label) : ["Belum Masuk BOD (0)"],
+          datasets: [{ data: bodHasData ? bodItems.map(x => x.val) : [1], backgroundColor: bodHasData ? bodItems.map(x => x.color) : ["#e2e8f0"], borderColor: "#fff", borderWidth: 3 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10, font: { size: 11, weight: "600" } } } } }
+      });
+
+      const aglDepts = new Set(aglData.map(p => normDeptChart(p.dept))).size;
+      const aglWrap = document.getElementById("aglDeptWrap");
+      if (aglWrap) aglWrap.style.height = `${Math.max(126, Math.min(240, aglDepts * 36 + 54))}px`;
       const ctxB = document.getElementById("aglDeptChart").getContext("2d");
       if (aglDeptInst) aglDeptInst.destroy();
       aglDeptInst = new Chart(ctxB, buildDeptChartConfig(aglData));
@@ -1870,7 +1914,8 @@
           if (pldpDonutInst) { pldpDonutInst.resize(); pldpDonutInst.update("none"); }
           if (pldpDeptInst) { pldpDeptInst.resize(); pldpDeptInst.update("none"); }
         } else if (elId === "posterAgl") {
-          if (aglDonutInst) { aglDonutInst.resize(); aglDonutInst.update("none"); }
+          if (aglPjoInst) { aglPjoInst.resize(); aglPjoInst.update("none"); }
+          if (aglBodInst) { aglBodInst.resize(); aglBodInst.update("none"); }
           if (aglDeptInst) { aglDeptInst.resize(); aglDeptInst.update("none"); }
         } else {
           if (mppCatInst) { mppCatInst.resize(); mppCatInst.update("none"); }
