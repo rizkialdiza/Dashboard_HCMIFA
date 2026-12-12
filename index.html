@@ -353,28 +353,28 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
                     <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dijadwalkan BOD</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dijadwalkan Presentasi BOD</div>
                       <div id="pldpSubJ" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (46%)</div>
                     </div>
                     <div id="pldpValJ" class="text-3xl font-extrabold text-blue-700">6</div>
                   </div>
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-green-600 bg-green-50 px-4 py-3 flex items-center justify-between">
                     <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Selesai</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Presentasi BOD Selesai</div>
                       <div id="pldpSubS" class="text-xs text-slate-500 mt-0.5">Pengajuan SK GL (23%)</div>
                     </div>
                     <div id="pldpValS" class="text-3xl font-extrabold text-green-700">3</div>
                   </div>
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
                     <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas Presentasi BOD</div>
                       <div id="pldpSubW" class="text-xs text-slate-500 mt-0.5">Pendaftaran BOD (23%)</div>
                     </div>
                     <div id="pldpValW" class="text-3xl font-extrabold text-amber-700">3</div>
                   </div>
                   <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
                     <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Ulang</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Presentasi BOD Ulang</div>
                       <div id="pldpSubU" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (8%)</div>
                     </div>
                     <div id="pldpValU" class="text-3xl font-extrabold text-red-700">1</div>
@@ -383,7 +383,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                   <div class="rounded-xl border border-slate-200 bg-white p-3.5">
-                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Proporsi Status BOD</h3>
+                    <h3 class="text-xs font-bold text-slate-900 mb-1.5">Proporsi Status Presentasi</h3>
                     <div class="relative h-48">
                       <canvas id="pldpDonutChart"></canvas>
                     </div>
@@ -398,20 +398,20 @@
 
                 <div id="pldpPjoSection" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
                   <div class="bg-slate-800 text-white px-3.5 py-2 flex items-center justify-between">
-                    <span class="text-xs font-bold">Proses Tahap PJO (Menunggu Selesai)</span>
+                    <span class="text-xs font-bold">Proses Tahap Presentasi PJO (Menunggu Selesai)</span>
                     <span id="pldpCntPjoTotal" class="text-[11px] font-bold bg-slate-700 px-2 py-0.5 rounded-full">0 Peserta</span>
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
                     <div class="p-3">
                       <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Waiting Berkas PJO</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Waiting Berkas Presentasi kepada PJO</span>
                         <span id="pldpCntPjoW" class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">0</span>
                       </div>
                       <div id="pldpListPjoW" class="divide-y divide-dashed divide-slate-200"></div>
                     </div>
                     <div class="p-3">
                       <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Dijadwalkan PJO</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Dijadwalkan Presentasi kepada PJO</span>
                         <span id="pldpCntPjoJ" class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">0</span>
                       </div>
                       <div id="pldpListPjoJ" class="divide-y divide-dashed divide-slate-200"></div>
@@ -422,7 +422,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
                   <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
                     <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
-                      <span class="text-xs font-bold">Menunggu Jadwal BOD</span>
+                      <span class="text-xs font-bold">Menunggu Jadwal Presentasi BOD</span>
                       <span id="pldpCntJ" class="text-[11px] font-bold bg-blue-800/70 px-2 py-0.5 rounded-full">6 Peserta</span>
                     </div>
                     <div id="pldpListJ" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
@@ -431,7 +431,7 @@
                   <div class="space-y-3.5">
                     <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-green-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">BOD Selesai — Pengajuan SK GL</span>
+                        <span class="text-xs font-bold">Presentasi BOD Selesai — Pengajuan SK GL</span>
                         <span id="pldpCntS" class="text-[11px] font-bold bg-green-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
                       </div>
                       <div id="pldpListS" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
@@ -439,7 +439,7 @@
 
                     <div class="rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-red-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">BOD Ulang — Menunggu Jadwal</span>
+                        <span class="text-xs font-bold">Presentasi BOD Ulang — Menunggu Jadwal</span>
                         <span id="pldpCntU" class="text-[11px] font-bold bg-red-800/70 px-2 py-0.5 rounded-full">1 Peserta</span>
                       </div>
                       <div id="pldpListU" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
@@ -448,7 +448,7 @@
 
                   <div class="lg:col-span-2 rounded-xl border border-slate-200 overflow-hidden bg-white">
                     <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
-                      <span class="text-xs font-bold">Waiting Berkas / Pendaftaran BOD</span>
+                      <span class="text-xs font-bold">Waiting Berkas Presentasi BOD</span>
                       <span id="pldpCntW" class="text-[11px] font-bold bg-amber-800/70 px-2 py-0.5 rounded-full">3 Peserta</span>
                     </div>
                     <div id="pldpListW" class="p-3 grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
@@ -504,39 +504,37 @@
                   <h1 id="mppTitleOut" class="text-base sm:text-xl font-extrabold tracking-wide">MONITORING MANPOWER PLANNING (MPP) — SITE MIFA</h1>
                   <p id="mppSubOut" class="text-xs text-slate-300 mt-0.5">Perbandingan Aktual MP vs Plan 2026</p>
                 </div>
-                <div class="rounded-full bg-blue-900/90 border border-blue-400 px-4 py-1.5 text-xs font-bold text-blue-50 whitespace-nowrap">
-                  <span id="mppBadgeAch">Achievement MP: 95,3%</span>
+                <div class="rounded-full bg-blue-950/80 border border-blue-400 px-4 py-1 text-xs font-bold text-blue-100 whitespace-nowrap">
+                  <span id="mppBadgeAch">Achievement Total : 95,3%</span>
                 </div>
               </div>
 
               <div class="p-3 sm:p-5 space-y-4">
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-3.5 py-3 flex items-center justify-between">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
                     <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">AKTUAL MP</div>
-                      <div id="mppKpiSubA" class="text-[11px] text-slate-500 mt-1">Staff 342 | Non-Staff 1.398</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Total Aktual</div>
+                      <div id="mppKpiSubA" class="text-xs text-slate-500 mt-0.5">95,3% tercapai</div>
                     </div>
                     <div id="mppKpiValA" class="text-2xl font-extrabold text-blue-700">1.740</div>
                   </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-slate-900 bg-slate-50 px-3.5 py-3 flex items-center justify-between">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-slate-700 bg-slate-50 px-4 py-3 flex items-center justify-between">
                     <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">PLAN 2026</div>
-                      <div id="mppKpiSubP" class="text-[11px] text-slate-500 mt-1">Staff 392 | Non-Staff 1.433</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Total Plan 2026</div>
+                      <div id="mppKpiSubP" class="text-xs text-slate-500 mt-0.5">Target manpower</div>
                     </div>
                     <div id="mppKpiValP" class="text-2xl font-extrabold text-slate-900">1.825</div>
                   </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-3.5 py-3 flex items-center justify-between">
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
                     <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">SELISIH (AKTUAL-PLAN)</div>
-                      <div id="mppKpiSubS" class="text-[11px] text-slate-500 mt-1">Staff -50 | Non-Staff -35</div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Total Selisih</div>
+                      <div id="mppKpiSubD" class="text-xs text-slate-500 mt-0.5">Kekurangan MP</div>
                     </div>
                     <div id="mppKpiValS" class="text-2xl font-extrabold text-red-700">-85</div>
                   </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-3.5 py-3 flex items-center justify-between">
-                    <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">DEFISIT DEPT TERBESAR</div>
-                      <div id="mppKpiSubD" class="text-[11px] text-slate-500 mt-1">Production (-44) &amp; Plant (-12)</div>
-                    </div>
+                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Rincian Kekurangan</div>
+                    <div id="mppKpiSubS" class="text-xs font-bold text-amber-800 mt-1.5 leading-snug">Staff: -50 • Non Staff: -35</div>
                   </div>
                 </div>
 
@@ -643,36 +641,7 @@
               </div>
 
               <div class="p-3 sm:p-5 space-y-4">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-blue-600 bg-blue-50 px-4 py-3 flex items-center justify-between">
-                    <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Dijadwalkan BOD</div>
-                      <div id="aglSubJ" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (0%)</div>
-                    </div>
-                    <div id="aglValJ" class="text-3xl font-extrabold text-blue-700">0</div>
-                  </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-green-600 bg-green-50 px-4 py-3 flex items-center justify-between">
-                    <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Selesai</div>
-                      <div id="aglSubS" class="text-xs text-slate-500 mt-0.5">Pengajuan SK GL (0%)</div>
-                    </div>
-                    <div id="aglValS" class="text-3xl font-extrabold text-green-700">0</div>
-                  </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-amber-600 bg-amber-50 px-4 py-3 flex items-center justify-between">
-                    <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Waiting Berkas</div>
-                      <div id="aglSubW" class="text-xs text-slate-500 mt-0.5">Pendaftaran BOD (0%)</div>
-                    </div>
-                    <div id="aglValW" class="text-3xl font-extrabold text-amber-700">0</div>
-                  </div>
-                  <div class="rounded-xl border border-slate-200 border-l-4 border-l-red-600 bg-red-50 px-4 py-3 flex items-center justify-between">
-                    <div>
-                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">BOD Ulang</div>
-                      <div id="aglSubU" class="text-xs text-slate-500 mt-0.5">Menunggu jadwal (0%)</div>
-                    </div>
-                    <div id="aglValU" class="text-3xl font-extrabold text-red-700">0</div>
-                  </div>
-                </div>
+                <div id="aglKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch">
                   <div class="space-y-3.5">
@@ -701,14 +670,14 @@
                   <div id="aglPjoCol" class="space-y-3.5">
                     <div id="aglCardPjoW" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">Waiting Berkas PJO</span>
+                        <span class="text-xs font-bold">Waiting Berkas Presentasi kepada PJO</span>
                         <span id="aglCntPjoW" class="text-[11px] font-bold bg-amber-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListPjoW" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                     </div>
                     <div id="aglCardPjoJ" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">Dijadwalkan PJO</span>
+                        <span class="text-xs font-bold">Dijadwalkan Presentasi kepada PJO</span>
                         <span id="aglCntPjoJ" class="text-[11px] font-bold bg-blue-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListPjoJ" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
@@ -718,28 +687,28 @@
                   <div id="aglBodCol" class="space-y-3.5">
                     <div id="aglCardBodJ" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-blue-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">Menunggu Jadwal BOD</span>
+                        <span class="text-xs font-bold">Menunggu Jadwal Presentasi BOD</span>
                         <span id="aglCntJ" class="text-[11px] font-bold bg-blue-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListJ" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                     </div>
                     <div id="aglCardBodS" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-green-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">BOD Selesai — Pengajuan SK GL</span>
+                        <span class="text-xs font-bold">Presentasi BOD Selesai — Pengajuan SK GL</span>
                         <span id="aglCntS" class="text-[11px] font-bold bg-green-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListS" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                     </div>
                     <div id="aglCardBodW" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-amber-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">Waiting Berkas / Pendaftaran BOD</span>
+                        <span class="text-xs font-bold">Waiting Berkas Presentasi BOD</span>
                         <span id="aglCntW" class="text-[11px] font-bold bg-amber-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListW" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
                     </div>
                     <div id="aglCardBodU" class="hidden rounded-xl border border-slate-200 overflow-hidden bg-white">
                       <div class="bg-red-700 text-white px-3.5 py-2 flex items-center justify-between">
-                        <span class="text-xs font-bold">BOD Ulang — Menunggu Jadwal</span>
+                        <span class="text-xs font-bold">Presentasi BOD Ulang — Menunggu Jadwal</span>
                         <span id="aglCntU" class="text-[11px] font-bold bg-red-900/50 px-2 py-0.5 rounded-full">0 Peserta</span>
                       </div>
                       <div id="aglListU" class="divide-y divide-dashed divide-slate-200 px-3.5 py-0.5"></div>
@@ -1285,12 +1254,12 @@
     // RENDER PLDP DASHBOARD
     // =========================================================================
     const STAGE_META = [
-      { key: "PJO_W", label: "Waiting Berkas PJO",  color: "#d97706" },
-      { key: "PJO_J", label: "Dijadwalkan PJO",     color: "#2563eb" },
-      { key: "BOD_J", label: "Menunggu Jadwal BOD", color: "#2563eb" },
-      { key: "BOD_S", label: "BOD Selesai",         color: "#16a34a" },
-      { key: "BOD_W", label: "Waiting Berkas BOD",  color: "#d97706" },
-      { key: "BOD_U", label: "BOD Ulang",           color: "#dc2626" }
+      { key: "PJO_W", label: "Waiting Berkas Presentasi kepada PJO", color: "#d97706" },
+      { key: "PJO_J", label: "Dijadwalkan Presentasi kepada PJO",    color: "#2563eb" },
+      { key: "BOD_J", label: "Dijadwalkan Presentasi BOD",           color: "#2563eb" },
+      { key: "BOD_S", label: "Presentasi BOD Selesai",               color: "#16a34a" },
+      { key: "BOD_W", label: "Waiting Berkas Presentasi BOD",        color: "#d97706" },
+      { key: "BOD_U", label: "Presentasi BOD Ulang",                 color: "#dc2626" }
     ];
 
     function getParticipantStage(p) {
@@ -1720,14 +1689,26 @@
       document.getElementById("aglBodBadge").textContent = `Presentasi BOD : ${listS.length}/${aglData.length} Selesai (${bodPct}%)`;
 
       const pct = n => aglData.length ? Math.round((n / aglData.length) * 100) : 0;
-      document.getElementById("aglValJ").textContent = listJ.length;
-      document.getElementById("aglSubJ").textContent = `Menunggu jadwal (${pct(listJ.length)}%)`;
-      document.getElementById("aglValS").textContent = listS.length;
-      document.getElementById("aglSubS").textContent = `Pengajuan SK GL (${pct(listS.length)}%)`;
-      document.getElementById("aglValW").textContent = listW.length;
-      document.getElementById("aglSubW").textContent = `Pendaftaran BOD (${pct(listW.length)}%)`;
-      document.getElementById("aglValU").textContent = listU.length;
-      document.getElementById("aglSubU").textContent = `Menunggu jadwal (${pct(listU.length)}%)`;
+      const kpiCards = [
+        { title: "Waiting Berkas Presentasi kepada PJO", sub: `Tahap PJO (${pct(pjoW.length)}%)`, val: pjoW.length, border: "border-l-amber-600", bg: "bg-amber-50", text: "text-amber-700" },
+        { title: "Dijadwalkan Presentasi kepada PJO", sub: `Menunggu jadwal PJO (${pct(pjoJ.length)}%)`, val: pjoJ.length, border: "border-l-blue-600", bg: "bg-blue-50", text: "text-blue-700" },
+        { title: "Dijadwalkan Presentasi BOD", sub: `Menunggu jadwal (${pct(listJ.length)}%)`, val: listJ.length, border: "border-l-blue-600", bg: "bg-blue-50", text: "text-blue-700" },
+        { title: "Presentasi BOD Selesai", sub: `Pengajuan SK GL (${pct(listS.length)}%)`, val: listS.length, border: "border-l-green-600", bg: "bg-green-50", text: "text-green-700" },
+        { title: "Waiting Berkas Presentasi BOD", sub: `Pendaftaran BOD (${pct(listW.length)}%)`, val: listW.length, border: "border-l-amber-600", bg: "bg-amber-50", text: "text-amber-700" },
+        { title: "Presentasi BOD Ulang", sub: `Menunggu jadwal (${pct(listU.length)}%)`, val: listU.length, border: "border-l-red-600", bg: "bg-red-50", text: "text-red-700" }
+      ].filter(c => c.val > 0);
+      const kpiGrid = document.getElementById("aglKpiGrid");
+      const colsCls = kpiCards.length <= 1 ? "grid-cols-1" : (kpiCards.length === 2 ? "grid-cols-1 sm:grid-cols-2" : (kpiCards.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 lg:grid-cols-4"));
+      kpiGrid.className = `grid ${colsCls} gap-2.5 sm:gap-3`;
+      kpiGrid.innerHTML = kpiCards.map(c => `
+        <div class="rounded-xl border border-slate-200 border-l-4 ${c.border} ${c.bg} px-4 py-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-700 leading-snug">${c.title}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${c.sub}</div>
+          </div>
+          <div class="text-3xl font-extrabold ${c.text} shrink-0">${c.val}</div>
+        </div>
+      `).join("");
 
       document.getElementById("aglCntJ").textContent = `${listJ.length} Peserta`;
       document.getElementById("aglCntS").textContent = `${listS.length} Peserta`;
@@ -1780,9 +1761,9 @@
 
       const pjoSelesaiCnt = pjoDoneList.length;
       const pjoItems = [
-        { label: `Waiting Berkas (${pjoW.length})`, val: pjoW.length, color: "#d97706" },
-        { label: `Dijadwalkan (${pjoJ.length})`, val: pjoJ.length, color: "#2563eb" },
-        { label: `Selesai PJO (${pjoSelesaiCnt})`, val: pjoSelesaiCnt, color: "#16a34a" }
+        { label: `Waiting Berkas Presentasi PJO (${pjoW.length})`, val: pjoW.length, color: "#d97706" },
+        { label: `Dijadwalkan Presentasi PJO (${pjoJ.length})`, val: pjoJ.length, color: "#2563eb" },
+        { label: `Presentasi PJO Selesai (${pjoSelesaiCnt})`, val: pjoSelesaiCnt, color: "#16a34a" }
       ].filter(x => x.val > 0);
       const ctxPjo = document.getElementById("aglPjoChart").getContext("2d");
       if (aglPjoInst) aglPjoInst.destroy();
@@ -1796,10 +1777,10 @@
       });
 
       const bodItems = [
-        { label: `Dijadwalkan (${listJ.length})`, val: listJ.length, color: "#2563eb" },
-        { label: `BOD Selesai (${listS.length})`, val: listS.length, color: "#16a34a" },
-        { label: `Waiting Berkas (${listW.length})`, val: listW.length, color: "#d97706" },
-        { label: `BOD Ulang (${listU.length})`, val: listU.length, color: "#dc2626" }
+        { label: `Dijadwalkan Presentasi BOD (${listJ.length})`, val: listJ.length, color: "#2563eb" },
+        { label: `Presentasi BOD Selesai (${listS.length})`, val: listS.length, color: "#16a34a" },
+        { label: `Waiting Berkas Presentasi BOD (${listW.length})`, val: listW.length, color: "#d97706" },
+        { label: `Presentasi BOD Ulang (${listU.length})`, val: listU.length, color: "#dc2626" }
       ].filter(x => x.val > 0);
       const bodHasData = bodItems.length > 0;
       const ctxBod = document.getElementById("aglBodChart").getContext("2d");
